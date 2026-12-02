@@ -186,7 +186,7 @@ function SellIcon({ kind }: { kind: IconKind }) {
 /** le quattro tappe di chi vende, sotto il ripiano */
 const SELL_STEPS: { img: string; icon: IconKind; title: string; text: string; badge?: string }[] = [
   { icon: "valuta", img: "/vendi/valutazione.webp", title: "Valutazione gratuita", text: "Mi mandi le foto o me lo porti: ti dico quanto vale oggi, e quanto può valere dopo." },
-  { icon: "restauro", img: "/vendi/restauro.webp", title: "Restauro, se vuoi", text: "Puoi venderlo così com'è, oppure farlo restaurare prima: movimento, lucidatura, ricambi. Vale di più.", badge: "Solo da me" },
+  { icon: "restauro", img: "/vendi/restauro.webp", title: "Restauro, se vuoi", text: "Puoi venderlo così com'è, oppure farlo restaurare prima: movimento, lucidatura, ricambi: ne aumenta il valore.", badge: "Solo da me" },
   { icon: "vetrina", img: "/vendi/vetrina.webp", title: "In vetrina", text: "Foto curate e scheda completa sul sito, con la vetrina online da gennaio 2027." },
   { icon: "canali", img: "/vendi/canali.webp", title: "Su ogni mio canale", text: "Lo promuovo su Instagram, su Facebook e sul sito, finché non trova il suo nuovo polso." },
 ];
@@ -204,7 +204,7 @@ const SPEED = 0.032;
 export default function Showcase({
   eyebrow = "Compravendita · vetrina da gennaio 2027",
   title = "",
-  intro = "Ogni orologio in vetrina è aperto, controllato e revisionato da me. Gli orologi in vendita arrivano a gennaio 2027. Vuoi vendere il tuo? Lo metto in vendita così com'è, oppure, se vuoi, prima lo restauro: vale di più.",
+  intro = "Ogni orologio in vetrina è aperto, controllato e revisionato da me. Gli orologi in vendita arrivano a gennaio 2027. Vuoi vendere il tuo? Lo metto in vendita così com'è, oppure, se vuoi, prima lo restauro per aumentarne il valore.",
   cta,
   locked = true,
 }: {

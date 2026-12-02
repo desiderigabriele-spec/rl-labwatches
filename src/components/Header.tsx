@@ -44,7 +44,9 @@ export default function Header() {
       raf = 0;
       const h = ref.current;
       if (!h) return;
-      const y = h.getBoundingClientRect().height / 2;
+      // si guarda subito sotto il bordo dell'intestazione: è lì che si vede il passaggio tra una parte chiara e una scura
+      // (a metà altezza, al confine con il piè di pagina, restava il velo chiaro sopra il verde)
+      const y = Math.min(h.getBoundingClientRect().height + 6, window.innerHeight - 1);
       let tone = -1;
       for (const el of document.elementsFromPoint(Math.min(40, window.innerWidth / 4), y)) {
         if (h.contains(el)) continue;

@@ -10,7 +10,7 @@ import { breadcrumbLd, pageMeta } from "@/lib/seo";
 export const metadata = pageMeta({
   title: "Contatti e orari: orologiaio a Pistoia",
   description:
-    "Laboratorio in Via Padre Giovanni Antonelli 69 a Pistoia, aperto dal lunedì al venerdì 9–18. Chiama, scrivi su WhatsApp o mandami una foto dell'orologio.",
+    "Laboratorio in Via Padre Giovanni Antonelli 69 a Pistoia, aperto dal lunedì al sabato 10–13 e 16–19:30. Chiama, scrivi su WhatsApp o mandami una foto.",
   path: "/contatti",
 });
 

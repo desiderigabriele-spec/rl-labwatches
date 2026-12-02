@@ -55,9 +55,9 @@ export const localBusinessLd = {
   geo: { "@type": "GeoCoordinates", latitude: site.geo.lat, longitude: site.geo.lng },
   // la scheda Google del laboratorio
   hasMap: GOOGLE_REVIEWS_URL,
-  openingHoursSpecification: site.hours
-    .filter((h) => "schema" in h)
-    .map((h) => ({ "@type": "OpeningHoursSpecification", dayOfWeek: h.schema!.days, opens: h.schema!.opens, closes: h.schema!.closes })),
+  openingHoursSpecification: site.hours.flatMap((h) =>
+    "schema" in h ? h.schema.map((f) => ({ "@type": "OpeningHoursSpecification", dayOfWeek: f.days, opens: f.opens, closes: f.closes })) : []
+  ),
   areaServed: [{ "@type": "City", name: "Pistoia" }, { "@type": "Country", name: "Italia" }],
   founder: { "@type": "Person", name: site.owner, jobTitle: "Artigiano orologiaio" },
   knowsAbout: ["Restauro orologi di lusso", "Riparazione orologi", ...brands.map((b) => `Orologi ${b.name}`)],
