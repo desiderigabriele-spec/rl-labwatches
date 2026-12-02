@@ -31,6 +31,14 @@ function ChatIcon({ className = "h-6 w-6" }: { className?: string }) {
   );
 }
 
+function LineIcon({ d }: { d: string }) {
+  return (
+    <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+      <path d={d} />
+    </svg>
+  );
+}
+
 export default function Chat() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
@@ -103,12 +111,8 @@ export default function Chat() {
     <>
       {/* invito, una volta per visita */}
       {hint && !open && (
-        <button
-          type="button"
-          onClick={() => setOpen(true)}
-          className="chat-hint fixed bottom-[calc(5.25rem+env(safe-area-inset-bottom))] right-4 z-40 max-w-[15rem] rounded-2xl rounded-br-md border border-gold-3/30 bg-night px-4 py-3 text-left text-sm leading-snug text-cream shadow-[0_14px_30px_rgba(0,0,0,0.35)] sm:right-6"
-        >
-          Un orologio da sistemare, vendere o trovare? <span className="text-gold-3">Scrivimi qui.</span>
+        <button type="button" onClick={() => setOpen(true)} className="chat-hint chat-invito">
+          Un orologio da sistemare, vendere o trovare? <span className="text-gold">Scrivimi qui.</span>
         </button>
       )}
 
@@ -118,62 +122,61 @@ export default function Chat() {
         aria-expanded={open}
         aria-controls="chat-roberto"
         aria-label={open ? "Chiudi la chat" : "Scrivi a Roberto"}
-        className="fixed bottom-[calc(1rem+env(safe-area-inset-bottom))] right-4 z-50 flex h-14 items-center gap-2.5 rounded-full border border-gold-3/60 bg-green-2 pl-4 pr-5 text-cream shadow-[0_12px_28px_rgba(20,19,17,0.4)] transition-colors hover:border-gold-3 hover:bg-night sm:right-6"
+        className={`chat-fab${open ? " is-open" : ""}`}
       >
-        {open ? <span className="grid h-6 w-6 place-items-center text-lg leading-none">✕</span> : <ChatIcon />}
-        <span className="text-sm font-medium tracking-[0.04em]">{open ? "Chiudi" : "Scrivimi"}</span>
+        {open ? (
+          <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden>
+            <path d="M6 6l12 12M18 6 6 18" />
+          </svg>
+        ) : (
+          <ChatIcon className="h-[22px] w-[22px]" />
+        )}
+        <span>{open ? "Chiudi" : "Scrivimi"}</span>
       </button>
 
       {open && (
-        <div
-          id="chat-roberto"
-          role="dialog"
-          aria-label="Chat con Roberto"
-          data-lenis-prevent
-          className="chat-panel fixed inset-x-3 bottom-[calc(5.5rem+env(safe-area-inset-bottom))] z-50 flex max-h-[min(34rem,calc(100dvh-8rem))] flex-col overflow-hidden rounded-2xl border border-gold-3/25 bg-night text-cream shadow-[0_30px_60px_rgba(0,0,0,0.5)] sm:inset-x-auto sm:right-6 sm:w-[22rem]"
-        >
-          <div className="flex items-center gap-3 border-b border-cream/10 px-4 py-3">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/roberto-chat.webp" alt="" width={40} height={40} className="h-10 w-10 rounded-full bg-green-2 object-cover" onError={(e) => (e.currentTarget.style.visibility = "hidden")} />
+        <div id="chat-roberto" role="dialog" aria-label="Chat con Roberto" data-lenis-prevent className="chat-panel">
+          <div className="flex items-center gap-3 px-5 pb-3.5 pt-4">
+            <span className="chat-foto">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/roberto-chat.webp" alt="" width={44} height={44} onError={(e) => (e.currentTarget.style.visibility = "hidden")} />
+            </span>
             <div className="min-w-0 flex-1">
-              <p className="font-display text-lg leading-tight">Roberto Landi</p>
-              <p className="text-xs text-cream/65">Orologiaio a Pistoia · rispondo io, di persona</p>
+              <p className="font-display text-xl leading-tight text-fg">Roberto Landi</p>
+              <p className="mt-0.5 text-xs tracking-[0.04em] text-mute">Orologiaio a Pistoia · rispondo io</p>
             </div>
             {topic && (
-              <button type="button" onClick={restart} className="text-xs text-cream/65 underline underline-offset-2 hover:text-gold-3">
+              <button type="button" onClick={restart} className="text-xs text-mute underline decoration-gold-2 underline-offset-4 hover:text-fg">
                 Ricomincia
               </button>
             )}
           </div>
+          <div className="chat-filo" aria-hidden />
 
           {/* subito, senza domande: chi sa già cosa vuole */}
-          <div className="grid grid-cols-4 gap-1.5 border-b border-cream/10 px-3 py-2.5">
+          <div className="grid grid-cols-4 gap-1 px-3 py-2.5">
             <a href={whatsappLink(text)} target="_blank" rel="noopener noreferrer" className="chat-quick">
-              <WhatsAppIcon className="h-[18px] w-[18px]" />
+              <WhatsAppIcon className="h-5 w-5" />
               WhatsApp
             </a>
             <a href={`tel:${site.phone.replace(/\s/g, "")}`} className="chat-quick">
-              <span aria-hidden className="text-base leading-[18px]">☏</span>
+              <LineIcon d="M5 4h3.5l1.5 4-2 1.5a11 11 0 0 0 6.5 6.5l1.5-2 4 1.5V19a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1Z" />
               Chiama
             </a>
             <a href={mail} className="chat-quick">
-              <span aria-hidden className="text-base leading-[18px]">✉</span>
+              <LineIcon d="M3.5 6.5h17v11h-17zM3.5 7l8.5 6.5L20.5 7" />
               Email
             </a>
             <Link href="/preventivo" onClick={() => setOpen(false)} className="chat-quick">
-              <span aria-hidden className="text-base leading-[18px]">✎</span>
+              <LineIcon d="M14.5 5.5l4 4M4 20l1-4.5L15.5 5a1.4 1.4 0 0 1 2 0l1.5 1.5a1.4 1.4 0 0 1 0 2L8.5 19 4 20Z" />
               Preventivo
             </Link>
           </div>
+          <div className="mx-5 h-px bg-line" aria-hidden />
 
           <div ref={body} className="flex-1 space-y-2.5 overflow-y-auto overscroll-contain px-4 py-4">
             {msgs.map((m, i) => (
-              <p
-                key={i}
-                className={`chat-msg max-w-[85%] rounded-2xl px-3.5 py-2.5 text-base leading-snug ${
-                  m.from === "you" ? "rounded-bl-md bg-cream/[0.07]" : "ml-auto rounded-br-md bg-green-2 text-cream"
-                }`}
-              >
+              <p key={i} className={`chat-msg ${m.from === "you" ? "chat-lui" : "chat-tu"}`}>
                 {m.text}
               </p>
             ))}
@@ -190,16 +193,16 @@ export default function Chat() {
 
             {topic && watch !== null && (
               <div className="grid gap-2 pt-1">
-                <a href={whatsappLink(text)} target="_blank" rel="noopener noreferrer" className="chat-go chat-go-oro">
+                <a href={whatsappLink(text)} target="_blank" rel="noopener noreferrer" className="btn-wa w-full">
                   <WhatsAppIcon className="h-5 w-5" /> Continua su WhatsApp
                 </a>
-                <a href={mail} className="chat-go border border-gold-3/50 hover:bg-gold-3/10">
-                  <span aria-hidden>✉</span> Scrivimi un&apos;email
+                <a href={mail} className="btn w-full text-fg">
+                  Scrivimi un&apos;email
                 </a>
-                <a href={`tel:${site.phone.replace(/\s/g, "")}`} className="chat-go border border-cream/20 hover:bg-cream/5">
-                  <span aria-hidden>☏</span> Chiamami · {site.phone}
+                <a href={`tel:${site.phone.replace(/\s/g, "")}`} className="chat-go">
+                  Chiamami · {site.phone}
                 </a>
-                <Link href="/preventivo" onClick={() => setOpen(false)} className="pt-1 text-center text-xs text-cream/65 underline underline-offset-2 hover:text-gold-3">
+                <Link href="/preventivo" onClick={() => setOpen(false)} className="pt-1 text-center text-xs text-mute underline decoration-gold-2 underline-offset-4 hover:text-fg">
                   Preferisci un preventivo con le foto? Compila il modulo
                 </Link>
               </div>
@@ -207,7 +210,7 @@ export default function Chat() {
           </div>
 
           {topic && watch === null && (
-            <form onSubmit={send} className="flex items-end gap-2 border-t border-cream/10 p-3">
+            <form onSubmit={send} className="flex items-end gap-2 border-t border-line p-3">
               <label htmlFor="chat-testo" className="sr-only">
                 Il tuo messaggio
               </label>
@@ -221,9 +224,9 @@ export default function Chat() {
                   if (e.key === "Enter" && !e.shiftKey) send(e);
                 }}
                 placeholder="Es. Rolex Submariner, si ferma dopo un giorno"
-                className="max-h-28 min-h-[2.75rem] flex-1 resize-none rounded-xl border border-cream/20 bg-cream/[0.05] px-3 py-2.5 text-base text-cream placeholder:text-cream/50 focus:border-gold-3 focus:outline-none sm:text-base"
+                className="chat-campo"
               />
-              <button type="submit" className="h-11 shrink-0 rounded-xl bg-gold-3 px-4 text-sm font-semibold text-night">
+              <button type="submit" className="chat-invia">
                 {draft.trim() ? "Invia" : "Salta"}
               </button>
             </form>
