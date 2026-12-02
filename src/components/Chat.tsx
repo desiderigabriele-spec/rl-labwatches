@@ -118,7 +118,7 @@ export default function Chat() {
         aria-expanded={open}
         aria-controls="chat-roberto"
         aria-label={open ? "Chiudi la chat" : "Scrivi a Roberto"}
-        className="fixed bottom-[calc(1rem+env(safe-area-inset-bottom))] right-4 z-50 flex h-14 items-center gap-2.5 rounded-full border border-gold-3/60 bg-green-2 pl-4 pr-5 text-cream shadow-[0_12px_28px_rgba(0,30,18,0.4)] transition-colors hover:bg-[#0d4a33] sm:right-6"
+        className="fixed bottom-[calc(1rem+env(safe-area-inset-bottom))] right-4 z-50 flex h-14 items-center gap-2.5 rounded-full border border-gold-3/60 bg-green-2 pl-4 pr-5 text-cream shadow-[0_12px_28px_rgba(20,19,17,0.4)] transition-colors hover:border-gold-3 hover:bg-night sm:right-6"
       >
         {open ? <span className="grid h-6 w-6 place-items-center text-lg leading-none">✕</span> : <ChatIcon />}
         <span className="text-sm font-medium tracking-[0.04em]">{open ? "Chiudi" : "Scrivimi"}</span>

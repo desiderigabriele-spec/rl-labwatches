@@ -236,7 +236,7 @@ export default function WorksArc() {
                 className="absolute left-[18%] top-[4%] aspect-square w-[64%] rounded-md will-change-transform"
               >
                 {/* stampa con il passe-partout avorio e il filo d'oro */}
-                <div className="absolute inset-0 overflow-hidden rounded-md border-[9px] border-[#f8f2e4] bg-paper-2 shadow-[0_34px_60px_-26px_rgba(18,32,26,0.5),0_2px_6px_rgba(18,32,26,0.08)]">
+                <div className="absolute inset-0 overflow-hidden rounded-md border-[9px] border-paper bg-paper-2 shadow-[0_34px_60px_-26px_rgba(18,32,26,0.5),0_2px_6px_rgba(18,32,26,0.08)]">
                   {near && (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img src={wk.after} srcSet={`${small(wk.after)} 480w, ${wk.after} 900w`} sizes="(min-width: 1024px) 340px, 60vw" loading="lazy" decoding="async" alt={`${wk.watch} dopo il lavoro: ${lower(wk.job)}`} draggable={false} className="pointer-events-none absolute inset-0 h-full w-full object-cover" />
@@ -257,7 +257,7 @@ export default function WorksArc() {
                     </>
                   )}
                   <span aria-hidden className="pointer-events-none absolute inset-0 shadow-[inset_0_0_0_1px_rgba(134,102,31,0.45)]" />
-                  <span data-shade aria-hidden className="pointer-events-none absolute inset-0 bg-[#f6efe0] opacity-0" />
+                  <span data-shade aria-hidden className="pointer-events-none absolute inset-0 bg-paper opacity-0" />
                 </div>
               </div>
             );
