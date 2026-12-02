@@ -1,28 +1,28 @@
 @import "tailwindcss";
 
-/* Palette del marchio (dal kit del logo, docs/brand): verde #00452a, fondo verde #003d27, oro #bd923c */
+/* Palette del marchio con il logo RL Lab Watches (nero e bianco): nero caldo, avorio e oro, un solo accento.
+   I nomi "green" restano per storia del codice: oggi sono il nero caldo (bottoni, bande, piè di pagina). */
 @theme {
-  /* fondo champagne caldo (al posto del bianco): pagina, sezioni alternate, dettagli */
-  --color-paper: #f1e9d8;
-  --color-paper-2: #e9dfca;
-  --color-paper-3: #ded2b9;
-  --color-line: #d8ccb2;
-  --color-fg: #12201a;
-  --color-mute: #5b625b;
-  --color-gold: #7a5c1b; /* oro scurito per testi piccoli sul champagne: contrasto ≥ 4,5 anche sul fondo più scuro */
-  --color-gold-2: #bd923c; /* oro del logo */
-  --color-gold-3: #d7b368; /* oro del logo su fondo scuro */
-  --color-green: #00452a;
-  --color-green-2: #003d27;
-  --color-cream: #f5f1e8;
+  /* fondo avorio (al posto del bianco): pagina, sezioni alternate, dettagli */
+  --color-paper: #f3eee5;
+  --color-paper-2: #e9e2d5;
+  --color-paper-3: #ddd4c4;
+  --color-line: #d9d0c0;
+  --color-fg: #141311;
+  --color-mute: #5f5a52;
+  --color-gold: #7d5e1f; /* oro scurito per testi piccoli sull'avorio: contrasto ≥ 4,5 anche sul fondo più scuro */
+  --color-gold-2: #bd923c; /* oro pieno */
+  --color-gold-3: #d2ad63; /* oro su fondo scuro */
+  --color-green: #141311; /* nero caldo: bottoni pieni, link scuri */
+  --color-green-2: #141311; /* nero caldo: bande, piè di pagina, menu */
+  --color-cream: #f3eee5; /* avorio sui fondi scuri */
+  /* stelle delle recensioni: oro scuro, si leggono sull'avorio (contrasto 3,4:1 come chiede un simbolo) */
+  --color-star: #a8740b;
   /* nero notte: vetrina, aperture scure, finestre di dialogo */
-  --color-night: #0b100d;
-  /* verde WhatsApp (pulsanti "Mandami una foto") e il suo tono al passaggio del mouse */
+  --color-night: #0e0d0b;
+  /* verde WhatsApp (pulsanti "Mandami una foto") e il suo tono al passaggio del mouse: l'unico verde rimasto */
   --color-wa: #1f7a4d;
   --color-wa-dark: #18663f;
-  /* stelle delle recensioni: oro scuro, si leggono sul champagne (contrasto 3,4:1 come chiede un simbolo) */
-  --color-star: #a8740b;
-
   /* scala dei caratteri: 12 · 14 · 16 · 18 (testi) · 24 · 30 · 36 · 40 · 48 · 72 (titoli). 40 = slogan d'apertura su telefono */
   --text-display: 2.5rem;
 
@@ -165,7 +165,7 @@ body {
 .btn-gold span { color: var(--color-gold-3); transition: transform 0.3s ease, color 0.3s ease; }
 .btn-gold:hover { background: rgb(215 179 104 / 0.12); }
 .btn-gold:hover span { transform: translateX(3px); }
-.btn-gold-quiet { border-color: rgb(245 241 232 / 0.3); }
+.btn-gold-quiet { border-color: rgb(243 238 229 / 0.3); }
 @media (min-width: 640px) { .btn-gold { padding: 0.85rem 1.4rem; } }
 .btn-gold-quiet:hover { border-color: var(--color-gold-3); }
 /* scelta acquistare / vendere nel modulo d'avviso */
@@ -175,10 +175,10 @@ body {
   gap: 0.6rem;
   cursor: pointer;
   border-radius: 0.8rem;
-  border: 1px solid rgb(245 241 232 / 0.2);
+  border: 1px solid rgb(243 238 229 / 0.2);
   padding: 0.75rem 0.85rem;
   font-size: 0.875rem;
-  color: rgb(245 241 232 / 0.8);
+  color: rgb(243 238 229 / 0.8);
   transition: border-color 0.25s ease, background-color 0.25s ease, color 0.25s ease;
 }
 .notify-pick.is-on { border-color: var(--color-gold-3); background: rgb(215 179 104 / 0.1); color: var(--color-cream); }
@@ -189,7 +189,7 @@ body {
   width: 1.1rem;
   height: 1.1rem;
   border-radius: 0.3rem;
-  border: 1px solid rgb(245 241 232 / 0.4);
+  border: 1px solid rgb(243 238 229 / 0.4);
   font-size: 0.75rem;
   color: var(--color-night);
 }
@@ -212,9 +212,9 @@ body {
   place-items: center;
   height: 3.4rem;
   border-radius: 0.9rem;
-  border: 1px solid rgb(245 241 232 / 0.14);
-  background: rgb(245 241 232 / 0.03);
-  color: rgb(245 241 232 / 0.65);
+  border: 1px solid rgb(243 238 229 / 0.14);
+  background: rgb(243 238 229 / 0.03);
+  color: rgb(243 238 229 / 0.65);
   transition: color 0.35s ease, border-color 0.35s ease, background-color 0.35s ease, box-shadow 0.35s ease;
 }
 .brand-chip:hover { color: var(--color-cream); border-color: rgb(215 179 104 / 0.5); }
@@ -230,7 +230,7 @@ body {
   display: grid;
   gap: 1.1rem;
   align-items: center;
-  border-top: 1px solid rgb(245 241 232 / 0.1);
+  border-top: 1px solid rgb(243 238 229 / 0.1);
   padding-top: 1.6rem;
 }
 @media (min-width: 1024px) {
@@ -242,7 +242,7 @@ body {
   gap: 0.7rem 1rem;
 }
 @media (min-width: 640px) { .sell-mini { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-.sell-mini li { display: flex; align-items: center; gap: 0.6rem; font-family: var(--font-display), serif; font-size: 1.125rem; line-height: 1.1; color: rgb(245 241 232 / 0.8); }
+.sell-mini li { display: flex; align-items: center; gap: 0.6rem; font-family: var(--font-display), serif; font-size: 1.125rem; line-height: 1.1; color: rgb(243 238 229 / 0.8); }
 .sell-mini-bead { flex: none; display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: 9999px; border: 1px solid rgb(215 179 104 / 0.6); color: var(--color-gold-3); background: radial-gradient(circle at 35% 25%, rgb(215 179 104 / 0.14), transparent 70%); }
 .sell-mini li.is-key { color: var(--color-gold-3); }
 .sell-mini li.is-key .sell-mini-bead { border-color: var(--color-gold-3); background: radial-gradient(circle at 35% 25%, rgb(215 179 104 / 0.3), rgb(215 179 104 / 0.06) 70%); box-shadow: 0 0 14px rgb(215 179 104 / 0.45); }
@@ -781,8 +781,8 @@ body {
   font: 600 14px/1 var(--font-plex-mono), monospace;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: #0d5c3b;
-  border: 3px solid #0d5c3b;
+  color: var(--color-fg);
+  border: 3px solid var(--color-fg);
   padding: 9px 13px;
   border-radius: 4px;
   opacity: 0;
@@ -951,10 +951,10 @@ body {
   mask-image: linear-gradient(to bottom, #000 0%, #000 45%, transparent 75%);
 }
 .veil i:nth-child(4) {
-  background: linear-gradient(to bottom, rgb(241 233 216 / 0.86) 0%, rgb(241 233 216 / 0.66) 45%, rgb(241 233 216 / 0) 100%);
+  background: linear-gradient(to bottom, rgb(243 238 229 / 0.86) 0%, rgb(243 238 229 / 0.66) 45%, rgb(243 238 229 / 0) 100%);
 }
 .veil.veil-dark i:nth-child(4) {
-  background: linear-gradient(to bottom, rgb(8 14 11 / 0.82) 0%, rgb(8 14 11 / 0.6) 45%, rgb(8 14 11 / 0) 100%);
+  background: linear-gradient(to bottom, rgb(20 19 17 / 0.82) 0%, rgb(20 19 17 / 0.6) 45%, rgb(20 19 17 / 0) 100%);
 }
 /* su telefono e tablet niente sfocature: tre sfocature mascherate sopra una pagina che scorre vanno ricalcolate a ogni
    fotogramma, ed è proprio quando scorri che il telefono deve fare il meno possibile. Resta il velo di colore, un po'
@@ -966,10 +966,10 @@ body {
     display: none;
   }
   .veil i:nth-child(4) {
-    background: linear-gradient(to bottom, rgb(241 233 216 / 0.94) 0%, rgb(241 233 216 / 0.78) 45%, rgb(241 233 216 / 0) 100%);
+    background: linear-gradient(to bottom, rgb(243 238 229 / 0.94) 0%, rgb(243 238 229 / 0.78) 45%, rgb(243 238 229 / 0) 100%);
   }
   .veil.veil-dark i:nth-child(4) {
-    background: linear-gradient(to bottom, rgb(8 14 11 / 0.92) 0%, rgb(8 14 11 / 0.72) 45%, rgb(8 14 11 / 0) 100%);
+    background: linear-gradient(to bottom, rgb(20 19 17 / 0.92) 0%, rgb(20 19 17 / 0.72) 45%, rgb(20 19 17 / 0) 100%);
   }
 }
 
@@ -1007,7 +1007,7 @@ body {
   font-size: 0.75rem;
   font-weight: 500;
   color: var(--color-cream);
-  background: rgb(245 241 232 / 0.05);
+  background: rgb(243 238 229 / 0.05);
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 .chat-quick:hover { background: rgb(215 179 104 / 0.15); color: var(--color-gold-3); }

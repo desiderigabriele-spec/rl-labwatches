@@ -8,8 +8,8 @@ const pick = (name) => JSON.parse(ts.match(new RegExp(`${name} = (".*");`))[1]);
 const VB = ts.match(/LOGO_VIEWBOX = "([^"]+)"/)[1].split(" ").map(Number);
 const FULL = pick("LOGO_SVG");
 const MONO = pick("LOGO_MONOGRAM_SVG");
-const VERDE = "#003d27";
-const CREMA = "#f5f1e8";
+const VERDE = "#141311"; // nero caldo della palette
+const CREMA = "#f3eee5";
 
 /** quadrato verde con il logo in crema al centro; `fill` = quota del lato occupata dal logo */
 function quadrato(size, inner, fill) {
@@ -43,7 +43,7 @@ await png(quadrato(512, FULL, 0.74), 512, "public/icona-512.png");
 
 // logo per Google (scheda dell'attività nei dati strutturati): verde su fondo chiaro, 600 px
 const [x, y, w, h] = VB;
-const logo = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${x - 40} ${y - 40} ${w + 80} ${h + 80}" width="${w + 80}" height="${h + 80}"><rect x="${x - 40}" y="${y - 40}" width="${w + 80}" height="${h + 80}" fill="#ffffff"/><g color="#00452a">${FULL}</g></svg>`;
+const logo = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${x - 40} ${y - 40} ${w + 80} ${h + 80}" width="${w + 80}" height="${h + 80}"><rect x="${x - 40}" y="${y - 40}" width="${w + 80}" height="${h + 80}" fill="#ffffff"/><g color="#141311">${FULL}</g></svg>`;
 await sharp(Buffer.from(logo)).resize(600).png().toFile("public/brand/rl-lab-watches-logo.png");
-writeFileSync("public/brand/rl-lab-watches.svg", `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${VB.join(" ")}"><g color="#00452a">${FULL}</g></svg>`);
+writeFileSync("public/brand/rl-lab-watches.svg", `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${VB.join(" ")}"><g color="#141311">${FULL}</g></svg>`);
 console.log("icone pronte");

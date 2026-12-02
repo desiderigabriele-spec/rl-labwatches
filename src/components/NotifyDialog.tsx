@@ -119,7 +119,7 @@ export default function NotifyDialog({
           aria-modal="true"
           aria-labelledby={`${id}-t`}
         >
-          <button type="button" aria-label="Chiudi" onClick={onClose} className="absolute inset-0 cursor-default bg-[#04120c]/65 backdrop-blur-[6px]" />
+          <button type="button" aria-label="Chiudi" onClick={onClose} className="absolute inset-0 cursor-default bg-night/70 backdrop-blur-[6px]" />
           <motion.div
             initial={{ y: 40, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
