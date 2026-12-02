@@ -5,7 +5,8 @@
 @theme {
   /* fondo avorio (al posto del bianco): pagina, sezioni alternate, dettagli */
   --color-paper: #f3eee5;
-  --color-paper-2: #e9e2d5;
+  /* un solo fondo chiaro in tutto il sito: le sezioni non cambiano più tono, si separano con un filetto */
+  --color-paper-2: #f3eee5;
   --color-paper-3: #ddd4c4;
   --color-line: #d9d0c0;
   --color-fg: #141311;
