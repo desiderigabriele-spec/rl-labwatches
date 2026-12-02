@@ -25,8 +25,8 @@ const SEEN = "rl-chat-hint";
 function ChatIcon({ className = "h-6 w-6" }: { className?: string }) {
   return (
     <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-      <path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.1A8 8 0 1 1 20 12Z" />
-      <path d="M8.5 10.5h7M8.5 13.5h4.5" />
+      <path d="M4 4.5h10.5A1.5 1.5 0 0 1 16 6v6.5a1.5 1.5 0 0 1-1.5 1.5H9l-3.5 3v-3H4a1.5 1.5 0 0 1-1.5-1.5V6A1.5 1.5 0 0 1 4 4.5Z" />
+      <path d="M16 8.5h4a1.5 1.5 0 0 1 1.5 1.5v6.5A1.5 1.5 0 0 1 20 18h-1.5v3L15 18h-4.5A1.5 1.5 0 0 1 9 16.5V14" />
     </svg>
   );
 }
@@ -93,7 +93,7 @@ export default function Chat() {
     setWatch(draft.trim());
   };
 
-  const msgs: Msg[] = [{ from: "you", text: "Ciao, sono Roberto. Di cosa hai bisogno? Rispondi qui sotto, oppure usa i pulsanti in alto." }];
+  const msgs: Msg[] = [{ from: "you", text: "Ciao, sono Roberto. Di cosa hai bisogno? Rispondi qui sotto, oppure scrivimi o chiamami dai pulsanti in alto." }];
   if (topic) {
     msgs.push({ from: "me", text: topic.label }, { from: "you", text: topic.ask });
     if (watch !== null) {
@@ -112,7 +112,7 @@ export default function Chat() {
       {/* invito, una volta per visita */}
       {hint && !open && (
         <button type="button" onClick={() => setOpen(true)} className="chat-hint chat-invito">
-          Un orologio da sistemare, vendere o trovare? <span className="text-gold">Scrivimi qui.</span>
+          Un orologio da sistemare, vendere o trovare? <span className="text-gold">Contattami qui.</span>
         </button>
       )}
 
@@ -121,7 +121,7 @@ export default function Chat() {
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
         aria-controls="chat-roberto"
-        aria-label={open ? "Chiudi la chat" : "Scrivi a Roberto"}
+        aria-label={open ? "Chiudi" : "Contatta Roberto"}
         className={`chat-fab${open ? " is-open" : ""}`}
       >
         {open ? (
@@ -131,11 +131,11 @@ export default function Chat() {
         ) : (
           <ChatIcon className="h-[22px] w-[22px]" />
         )}
-        <span>{open ? "Chiudi" : "Scrivimi"}</span>
+        <span>{open ? "Chiudi" : "Contattami"}</span>
       </button>
 
       {open && (
-        <div id="chat-roberto" role="dialog" aria-label="Chat con Roberto" data-lenis-prevent className="chat-panel">
+        <div id="chat-roberto" role="dialog" aria-label="Contatta Roberto" data-lenis-prevent className="chat-panel">
           <div className="flex items-center gap-3 px-5 pb-3.5 pt-4">
             <span className="chat-foto">
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -154,23 +154,19 @@ export default function Chat() {
           <div className="chat-filo" aria-hidden />
 
           {/* subito, senza domande: chi sa già cosa vuole */}
-          <div className="grid grid-cols-4 gap-1 px-3 py-2.5">
+          <div className="grid grid-cols-3 gap-1 px-3 py-2.5">
             <a href={whatsappLink(text)} target="_blank" rel="noopener noreferrer" className="chat-quick">
               <WhatsAppIcon className="h-5 w-5" />
               WhatsApp
-            </a>
-            <a href={`tel:${site.phone.replace(/\s/g, "")}`} className="chat-quick">
-              <LineIcon d="M5 4h3.5l1.5 4-2 1.5a11 11 0 0 0 6.5 6.5l1.5-2 4 1.5V19a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1Z" />
-              Chiama
             </a>
             <a href={mail} className="chat-quick">
               <LineIcon d="M3.5 6.5h17v11h-17zM3.5 7l8.5 6.5L20.5 7" />
               Email
             </a>
-            <Link href="/preventivo" onClick={() => setOpen(false)} className="chat-quick">
-              <LineIcon d="M14.5 5.5l4 4M4 20l1-4.5L15.5 5a1.4 1.4 0 0 1 2 0l1.5 1.5a1.4 1.4 0 0 1 0 2L8.5 19 4 20Z" />
-              Preventivo
-            </Link>
+            <a href={`tel:${site.phone.replace(/\s/g, "")}`} className="chat-quick">
+              <LineIcon d="M5 4h3.5l1.5 4-2 1.5a11 11 0 0 0 6.5 6.5l1.5-2 4 1.5V19a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1Z" />
+              Chiama
+            </a>
           </div>
           <div className="mx-5 h-px bg-line" aria-hidden />
 
