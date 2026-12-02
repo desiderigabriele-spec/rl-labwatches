@@ -23,11 +23,25 @@ export const site = {
   },
   // posizione del laboratorio (da Google Maps), per i dati strutturati
   geo: { lat: 43.940625, lng: 10.926392 },
-  // Orari della home del vecchio sito (la pagina Contatti riportava orari diversi: da confermare)
+  // Orari del laboratorio (confermati da Roberto). `schema`: le fasce per Google e per "Aperto ora" (ora italiana)
   hours: [
-    { days: "Lunedì – Venerdì", time: "9:00 – 18:00", schema: { days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "09:00", closes: "18:00" } },
-    { days: "Sabato", time: "Chiuso" },
-    { days: "Domenica", time: "Chiuso" },
+    {
+      days: "Lunedì – Venerdì",
+      time: "10:00 – 13:00 · 16:00 – 19:30",
+      schema: [
+        { days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "10:00", closes: "13:00" },
+        { days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "16:00", closes: "19:30" },
+      ],
+    },
+    {
+      days: "Sabato",
+      time: "10:00 – 13:00 · 16:00 – 19:00",
+      schema: [
+        { days: ["Saturday"], opens: "10:00", closes: "13:00" },
+        { days: ["Saturday"], opens: "16:00", closes: "19:00" },
+      ],
+    },
+    { days: "Domenica", time: "Chiuso, o su appuntamento" },
   ],
   social: {
     instagram: "https://www.instagram.com/rl_labwatches/",
