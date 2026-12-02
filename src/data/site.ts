@@ -45,7 +45,7 @@ export const site = {
   ],
   social: {
     instagram: "https://www.instagram.com/rl_labwatches/",
-    facebook: "https://www.facebook.com/share/14uYGxYugvU/",
+    facebook: "https://www.facebook.com/robertolandi.labwatches",
   },
   instagramHandle: "@rl_labwatches",
   // Dati fiscali della ditta individuale (obbligatori sul sito di un'attività): piè di pagina, note legali, dati per Google
