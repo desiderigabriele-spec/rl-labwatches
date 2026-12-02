@@ -40,7 +40,7 @@ export const metadata: Metadata = {
 };
 
 // viewport-fit=cover: la barra in basso arriva fino al bordo dello schermo (iPhone)
-export const viewport: Viewport = { themeColor: "#003d27", viewportFit: "cover" };
+export const viewport: Viewport = { themeColor: "#141311", viewportFit: "cover" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

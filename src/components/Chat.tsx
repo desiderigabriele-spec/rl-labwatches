@@ -118,7 +118,7 @@ export default function Chat() {
         aria-expanded={open}
         aria-controls="chat-roberto"
         aria-label={open ? "Chiudi la chat" : "Scrivi a Roberto"}
-        className="fixed bottom-[calc(1rem+env(safe-area-inset-bottom))] right-4 z-50 flex h-14 items-center gap-2.5 rounded-full border border-gold-3/60 bg-[#0b3424] pl-4 pr-5 text-cream shadow-[0_12px_28px_rgba(0,30,18,0.4)] transition-colors hover:bg-[#0d4a33] sm:right-6"
+        className="fixed bottom-[calc(1rem+env(safe-area-inset-bottom))] right-4 z-50 flex h-14 items-center gap-2.5 rounded-full border border-gold-3/60 bg-green-2 pl-4 pr-5 text-cream shadow-[0_12px_28px_rgba(0,30,18,0.4)] transition-colors hover:bg-[#0d4a33] sm:right-6"
       >
         {open ? <span className="grid h-6 w-6 place-items-center text-lg leading-none">✕</span> : <ChatIcon />}
         <span className="text-sm font-medium tracking-[0.04em]">{open ? "Chiudi" : "Scrivimi"}</span>
@@ -134,7 +134,7 @@ export default function Chat() {
         >
           <div className="flex items-center gap-3 border-b border-cream/10 px-4 py-3">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/roberto-chat.webp" alt="" width={40} height={40} className="h-10 w-10 rounded-full bg-[#1a2a22] object-cover" onError={(e) => (e.currentTarget.style.visibility = "hidden")} />
+            <img src="/roberto-chat.webp" alt="" width={40} height={40} className="h-10 w-10 rounded-full bg-green-2 object-cover" onError={(e) => (e.currentTarget.style.visibility = "hidden")} />
             <div className="min-w-0 flex-1">
               <p className="font-display text-lg leading-tight">Roberto Landi</p>
               <p className="text-xs text-cream/65">Orologiaio a Pistoia · rispondo io, di persona</p>
@@ -171,7 +171,7 @@ export default function Chat() {
               <p
                 key={i}
                 className={`chat-msg max-w-[85%] rounded-2xl px-3.5 py-2.5 text-base leading-snug ${
-                  m.from === "you" ? "rounded-bl-md bg-cream/[0.07]" : "ml-auto rounded-br-md bg-[#0b3424] text-cream"
+                  m.from === "you" ? "rounded-bl-md bg-cream/[0.07]" : "ml-auto rounded-br-md bg-green-2 text-cream"
                 }`}
               >
                 {m.text}

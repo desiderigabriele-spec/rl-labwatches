@@ -6,8 +6,25 @@ import { motion } from "motion/react";
 import Logo from "./Logo";
 import { nav, site } from "@/data/site";
 
-// Centro del cerchio da cui si apre il menu "a iride" (la posizione dell'icona del menu)
-const ORIGIN = "calc(100% - 2.25rem) 2.75rem";
+// Centro del cerchio da cui si apre il menu "a iride" (la posizione dell'icona del menu, in alto a sinistra)
+const ORIGIN = "2.5rem 2.75rem";
+
+function InstagramIcon() {
+  return (
+    <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden>
+      <rect x="3" y="3" width="18" height="18" rx="5" />
+      <circle cx="12" cy="12" r="4.2" />
+      <circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none" />
+    </svg>
+  );
+}
+function FacebookIcon() {
+  return (
+    <svg viewBox="0 0 24 24" className="h-5 w-5" fill="currentColor" aria-hidden>
+      <path d="M13.5 21v-7.2h2.4l.4-2.8h-2.8V9.2c0-.8.3-1.4 1.4-1.4h1.5V5.3c-.3 0-1.1-.1-2.1-.1-2.1 0-3.6 1.3-3.6 3.7V11H8.3v2.8h2.4V21h2.8z" />
+    </svg>
+  );
+}
 
 export default function Header() {
   const pathname = usePathname();
@@ -90,6 +107,9 @@ export default function Header() {
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
 
+  // colore di menu e social: chiaro sul menu aperto e sui fondi scuri, inchiostro sui fondi chiari
+  const tone = open || dark ? "text-cream" : "text-fg";
+
   const isActive = (href: string, also: readonly string[] = []) =>
     href === "/" ? pathname === "/" : [href, ...also].some((h) => pathname.startsWith(h));
 
@@ -110,73 +130,82 @@ export default function Header() {
       style={{ viewTransitionName: "site-header" }}
       className="fixed inset-x-0 top-0 z-50"
     >
-      <div className={`relative z-10 mx-auto flex max-w-7xl items-center justify-between px-4 transition-all duration-500 sm:px-8 ${scrolled ? "h-16" : "h-20 sm:h-28"}`}>
-        <Link href="/" aria-label="RL Lab Watches – Home" className={`relative transition-opacity duration-300 ${open ? "pointer-events-none opacity-0" : ""}`}>
-          {/* verde sui fondi chiari, crema su quelli scuri: il logo prende il colore del testo */}
-          <Logo className={`transition-[height,color] duration-500 ${scrolled ? "h-9 sm:h-10" : "h-11 sm:h-14"} ${dark ? "text-cream" : "text-green"}`} />
-        </Link>
-
-        <nav className="hidden items-center gap-8 lg:flex xl:gap-11" aria-label="Menu principale">
-          {nav.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className={`relative text-xs uppercase tracking-[0.2em] transition-colors duration-500 ${
-                isActive(item.href, item.also) ? (dark ? "text-gold-3" : "text-gold") : dark ? "text-cream/80 hover:text-cream" : "text-fg/75 hover:text-fg"
-              }`}
-            >
-              {item.label}
-              {isActive(item.href, item.also) && <motion.span layoutId="nav-underline" className={`absolute -bottom-2 left-0 right-0 h-px ${dark ? "bg-gold-3" : "bg-gold"}`} />}
-            </Link>
-          ))}
-          <Link href="/preventivo" className="btn btn-solid !px-4 !py-2.5 !text-xs">Preventivo</Link>
-        </nav>
-
+      {/* menu a sinistra, logo al centro, social a destra (su computer anche "Preventivo") */}
+      <div className={`relative z-10 mx-auto grid max-w-7xl grid-cols-[1fr_auto_1fr] items-center px-4 transition-all duration-500 sm:px-8 ${scrolled ? "h-16" : "h-20 sm:h-28"}`}>
         <button
-          className="relative -mr-2 flex h-12 w-12 flex-col items-center justify-center gap-1.5 lg:hidden"
+          className={`-ml-2 flex h-12 items-center gap-3 justify-self-start px-2 text-xs uppercase tracking-[0.2em] transition-colors duration-500 ${tone}`}
           aria-label={open ? "Chiudi il menu" : "Apri il menu"}
           aria-expanded={open}
-          aria-controls="menu-mobile"
+          aria-controls="menu-sito"
           onClick={() => setOpen((v) => !v)}
         >
-          <span className={`block h-px w-6 transition-all duration-500 ${open ? "translate-y-[3.5px] rotate-45 bg-cream" : dark ? "bg-cream" : "bg-fg"}`} />
-          <span className={`block h-px self-end transition-all duration-500 ${open ? "mr-3 w-6 -translate-y-[3.5px] -rotate-45 bg-cream" : `mr-3 w-4 ${dark ? "bg-cream" : "bg-fg"}`}`} />
+          <span className="relative flex h-3 w-6 flex-col justify-between" aria-hidden>
+            <span className={`block h-px w-6 bg-current transition-all duration-500 ${open ? "translate-y-[5.5px] rotate-45" : ""}`} />
+            <span className={`block h-px bg-current transition-all duration-500 ${open ? "w-6 -translate-y-[5.5px] -rotate-45" : "w-4"}`} />
+          </span>
+          <span className="hidden sm:inline">{open ? "Chiudi" : "Menu"}</span>
         </button>
+
+        <Link href="/" aria-label="RL Lab Watches – Home" className="justify-self-center">
+          {/* nero sui fondi chiari, bianco su quelli scuri (e sul menu aperto): il logo prende il colore del testo */}
+          <Logo className={`transition-[height,color] duration-500 ${scrolled ? "h-9 sm:h-10" : "h-11 sm:h-14"} ${open || dark ? "text-white" : "text-fg"}`} />
+        </Link>
+
+        <div className={`flex items-center gap-1 justify-self-end transition-colors duration-500 ${tone}`}>
+          <a href={site.social.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="grid h-11 w-11 place-items-center hover:opacity-70">
+            <InstagramIcon />
+          </a>
+          <a href={site.social.facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="grid h-11 w-11 place-items-center hover:opacity-70">
+            <FacebookIcon />
+          </a>
+          <Link href="/preventivo" className={`btn !ml-3 !hidden !px-4 !py-2.5 !text-xs lg:!inline-flex ${open || dark ? "!border-cream !text-cream hover:!bg-cream hover:!text-green-2" : "btn-solid"}`}>
+            Preventivo
+          </Link>
+        </div>
       </div>
 
-      {/* Menu da telefono: si apre "a iride" dall'icona, come un otturatore o un fondello che si svita */}
+      {/* Menu: si apre "a iride" dall'icona in alto a sinistra, come un otturatore o un fondello che si svita */}
       <motion.nav
-        id="menu-mobile"
+        id="menu-sito"
         aria-label="Menu"
         aria-hidden={!open}
         initial={false}
         animate={{ clipPath: open ? `circle(150% at ${ORIGIN})` : `circle(0% at ${ORIGIN})` }}
         transition={{ duration: 0.75, ease: [0.76, 0, 0.24, 1] }}
-        className={`guilloche fixed inset-0 flex flex-col bg-green-2 px-6 pb-[calc(2rem+env(safe-area-inset-bottom))] pt-24 text-cream lg:hidden ${open ? "" : "pointer-events-none"}`}
+        className={`guilloche fixed inset-0 flex flex-col bg-green-2 pb-[calc(2rem+env(safe-area-inset-bottom))] pt-24 text-cream sm:pt-32 ${open ? "" : "pointer-events-none"}`}
       >
-        <ul className="flex flex-1 flex-col justify-center gap-1">
-          {nav.map((item, i) => (
-            <motion.li
-              key={item.href}
-              initial={false}
-              animate={open ? { opacity: 1, y: 0 } : { opacity: 0, y: 14 }}
-              transition={{ delay: open ? 0.25 + i * 0.05 : 0, duration: 0.45 }}
-            >
-              <Link href={item.href} tabIndex={open ? 0 : -1} className={`block py-1.5 font-display text-4xl ${isActive(item.href, item.also) ? "text-gold-3" : "text-cream"}`}>
-                {item.label}
-              </Link>
-            </motion.li>
-          ))}
-        </ul>
-        {/* le pagine secondarie, piccole: marche e domande frequenti */}
-        <motion.p initial={false} animate={{ opacity: open ? 1 : 0 }} transition={{ delay: open ? 0.5 : 0 }} className="mb-6 flex gap-6 text-sm uppercase tracking-[0.2em] text-cream/80">
-          <Link href="/marche" tabIndex={open ? 0 : -1} className="hover:text-gold-3">Marche</Link>
-          <Link href="/faq" tabIndex={open ? 0 : -1} className="hover:text-gold-3">FAQ</Link>
-        </motion.p>
-        <motion.div initial={false} animate={{ opacity: open ? 1 : 0 }} transition={{ delay: open ? 0.55 : 0 }} className="space-y-4 border-t border-cream/15 pt-6">
-          <Link href="/preventivo" tabIndex={open ? 0 : -1} className="btn w-full justify-center !border-gold-3 !bg-gold-3 !text-green-2">Richiedi un preventivo</Link>
-          <p className="tag-mono text-center text-xs text-cream/65">{site.address.street} · {site.address.city}</p>
-        </motion.div>
+        <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col px-6 sm:px-8 lg:grid lg:grid-cols-[1.4fr_1fr] lg:gap-16">
+          <ul className="flex flex-1 flex-col justify-center gap-1">
+            {nav.map((item, i) => (
+              <motion.li
+                key={item.href}
+                initial={false}
+                animate={open ? { opacity: 1, y: 0 } : { opacity: 0, y: 14 }}
+                transition={{ delay: open ? 0.25 + i * 0.05 : 0, duration: 0.45 }}
+              >
+                <Link href={item.href} tabIndex={open ? 0 : -1} className={`block py-1.5 font-display text-4xl sm:text-6xl ${isActive(item.href, item.also) ? "text-gold-3" : "text-cream hover:text-gold-3"}`}>
+                  {item.label}
+                </Link>
+              </motion.li>
+            ))}
+          </ul>
+          <motion.div initial={false} animate={{ opacity: open ? 1 : 0 }} transition={{ delay: open ? 0.5 : 0 }} className="flex flex-col justify-end gap-6 lg:justify-center">
+            {/* le pagine secondarie, piccole: marche e domande frequenti */}
+            <p className="flex gap-6 text-sm uppercase tracking-[0.2em] text-cream/80">
+              <Link href="/marche" tabIndex={open ? 0 : -1} className="hover:text-gold-3">Marche</Link>
+              <Link href="/faq" tabIndex={open ? 0 : -1} className="hover:text-gold-3">FAQ</Link>
+            </p>
+            <div className="space-y-4 border-t border-cream/15 pt-6">
+              <Link href="/preventivo" tabIndex={open ? 0 : -1} className="btn w-full justify-center !border-gold-3 !bg-gold-3 !text-green-2">Richiedi un preventivo</Link>
+              <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-cream/80">
+                <a href={`tel:${site.phone.replace(/\s/g, "")}`} tabIndex={open ? 0 : -1} className="inline-flex min-h-11 items-center hover:text-gold-3">{site.phone}</a>
+                <a href={site.social.instagram} target="_blank" rel="noopener noreferrer" tabIndex={open ? 0 : -1} className="inline-flex min-h-11 items-center hover:text-gold-3">Instagram</a>
+                <a href={site.social.facebook} target="_blank" rel="noopener noreferrer" tabIndex={open ? 0 : -1} className="inline-flex min-h-11 items-center hover:text-gold-3">Facebook</a>
+              </div>
+              <p className="tag-mono text-center text-xs text-cream/65">{site.address.street} · {site.address.city}</p>
+            </div>
+          </motion.div>
+        </div>
       </motion.nav>
     </header>
     </>
