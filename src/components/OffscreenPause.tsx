@@ -10,7 +10,7 @@ import { useEffect } from "react";
  * elemento con data-pause-offscreen. Gli elementi aggiunti dopo (cambio pagina, sezioni che si richiudono)
  * vengono trovati con un MutationObserver.
  */
-const SELECTOR = ".sheen, .marquee, .watch-done, .defect-pin, [data-pause-offscreen]";
+const SELECTOR = ".sheen, .marquee, .watch-done, .defect-pin, .btn, .btn-gold, .btn-solid, .btn-wa, [data-pause-offscreen]";
 
 export default function OffscreenPause() {
   useEffect(() => {

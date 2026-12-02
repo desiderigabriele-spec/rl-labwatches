@@ -126,7 +126,7 @@ export default function Consent() {
         </Link>
       </p>
       <div className="mt-3 flex gap-2.5">
-        <button type="button" onClick={() => choose("si")} className="btn-gold flex-1 justify-center !py-2.5">
+        <button type="button" onClick={() => choose("si")} className="btn-solid flex-1 justify-center !py-2.5">
           Accetta
         </button>
         <button type="button" onClick={() => choose("no")} className="btn-gold btn-gold-quiet flex-1 justify-center !py-2.5">

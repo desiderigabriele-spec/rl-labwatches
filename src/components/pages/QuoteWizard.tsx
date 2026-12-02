@@ -68,7 +68,7 @@ export default function QuoteWizard() {
         <p className="mx-auto mt-3 max-w-md text-mute">Ti rispondo entro la giornata lavorativa. Se vuoi, intanto mandami qualche foto: aiuta a darti una stima precisa.</p>
         <a href={whatsappLink(`Buongiorno Roberto, ti mando le foto per il preventivo (${watch || "il mio orologio"}).`)} target="_blank" rel="noopener noreferrer" className="btn-wa mt-6 inline-flex">
           <WhatsAppIcon className="h-5 w-5" />
-          <span><b>Mando le foto</b><small>su WhatsApp</small></span>
+          Mando le foto su WhatsApp
         </a>
       </div>
     );

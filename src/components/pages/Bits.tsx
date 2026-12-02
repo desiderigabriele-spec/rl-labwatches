@@ -58,15 +58,13 @@ export function DarkHero({
               {whatsapp && (
                 <a href={whatsappLink(whatsapp)} target="_blank" rel="noopener noreferrer" className="btn-wa whitespace-nowrap">
                   <WhatsAppIcon className="h-5 w-5" />
-                  <span>
-                    <b>Mandami una foto</b>
-                    <small>Rispondo io, su WhatsApp</small>
-                  </span>
+                  Scrivimi su WhatsApp
                 </a>
               )}
               {cta}
             </div>
           )}
+          {whatsapp && <p className="mt-3 text-sm text-cream/65">Mandami una foto dell&apos;orologio: rispondo io.</p>}
         </Reveal>
         {image && (
           <Reveal delay={0.15}>
@@ -119,10 +117,7 @@ export function EndCta({ title, text, whatsapp }: { title: React.ReactNode; text
         <div className="mt-8 flex flex-wrap justify-center gap-3">
           <a href={whatsappLink(whatsapp)} target="_blank" rel="noopener noreferrer" className="btn-wa whitespace-nowrap">
             <WhatsAppIcon className="h-5 w-5" />
-            <span>
-              <b>Scrivimi su WhatsApp</b>
-              <small>Rispondo io, di persona</small>
-            </span>
+            Scrivimi su WhatsApp
           </a>
           <Link href="/preventivo" className="btn self-center">Preventivo con le foto</Link>
         </div>

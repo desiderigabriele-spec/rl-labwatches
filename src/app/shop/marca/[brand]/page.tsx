@@ -113,10 +113,7 @@ export default async function BrandPage({ params }: Props) {
             <div className="mt-6 flex flex-wrap gap-3">
               <a href={whatsappLink(`Buongiorno Roberto, ho un ${b.name} da far vedere.`)} target="_blank" rel="noopener noreferrer" className="btn-wa whitespace-nowrap">
                 <WhatsAppIcon className="h-5 w-5" />
-                <span>
-                  <b>Ho un {b.name}</b>
-                  <small>Mandami una foto</small>
-                </span>
+                Ho un {b.name}: ti mando una foto
               </a>
               <Link href="/servizi" className="btn self-center">I lavori che faccio</Link>
             </div>

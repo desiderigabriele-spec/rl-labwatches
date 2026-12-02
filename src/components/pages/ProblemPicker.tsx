@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import { WhatsAppIcon } from "@/components/WhatsAppButton";
 import { useState } from "react";
 import { whatsappLink } from "@/data/site";
 
@@ -39,8 +40,8 @@ export default function ProblemPicker() {
             <p className="mt-2 font-display text-3xl font-light">{cur.s}</p>
             <p className="mt-2 max-w-2xl leading-relaxed text-mute">{cur.t} Tempi e costo te li dico dopo averlo visto: il preventivo è gratuito.</p>
             <div className="mt-5 flex flex-wrap gap-3">
-              <a href={whatsappLink(`Buongiorno Roberto, il mio orologio: ${cur.p.toLowerCase()}. Ti mando una foto.`)} target="_blank" rel="noopener noreferrer" className="btn btn-solid">
-                Mandami una foto
+              <a href={whatsappLink(`Buongiorno Roberto, il mio orologio: ${cur.p.toLowerCase()}. Ti mando una foto.`)} target="_blank" rel="noopener noreferrer" className="btn-wa">
+                <WhatsAppIcon className="h-5 w-5" /> Mandami una foto su WhatsApp
               </a>
               <Link href={`#${cur.a}`} className="btn">Leggi di più</Link>
             </div>

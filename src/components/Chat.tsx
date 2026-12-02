@@ -190,7 +190,7 @@ export default function Chat() {
 
             {topic && watch !== null && (
               <div className="grid gap-2 pt-1">
-                <a href={whatsappLink(text)} target="_blank" rel="noopener noreferrer" className="chat-go bg-wa text-white hover:bg-wa-dark">
+                <a href={whatsappLink(text)} target="_blank" rel="noopener noreferrer" className="chat-go chat-go-oro">
                   <WhatsAppIcon className="h-5 w-5" /> Continua su WhatsApp
                 </a>
                 <a href={mail} className="chat-go border border-gold-3/50 hover:bg-gold-3/10">

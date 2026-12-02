@@ -47,10 +47,7 @@ export function EmptyBrand({ brand }: { brand: Brand }) {
       </p>
       <a href={whatsappLink(`Buongiorno, cerco un orologio ${brand.name}.`)} target="_blank" rel="noopener noreferrer" className="btn-wa mt-8 inline-flex whitespace-nowrap">
         <WhatsAppIcon />
-        <span>
-          <b>Cerco un {brand.name}</b>
-          <small>Scrivimi su WhatsApp</small>
-        </span>
+        Cerco un {brand.name}
       </a>
     </div>
   );
