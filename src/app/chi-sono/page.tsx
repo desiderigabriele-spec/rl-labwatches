@@ -17,7 +17,8 @@ const STORY = [
   ["L'inizio", "La bottega di famiglia", "Mio padre era un abile restauratore e intarsiatore del legno: da lui ho imparato la pazienza e la cura per ogni dettaglio."],
   ["La scuola", "Il Liceo Artistico", "La manualità e la creatività mi hanno portato a specializzarmi nell'arte dei metalli."],
   ["La vocazione", "L'orologeria", "A rivelarmela è stato mio zio, orologiaio: in famiglia l'orologeria c'è da 40 anni. Da lì non ho più smesso."],
-  ["Oggi", "Il laboratorio di Pistoia", "Restauro e compravendita di orologi di lusso, insieme a un amico d'infanzia che in oltre dieci anni ha costruito un negozio tra i più importanti in Italia."],
+  ["L'esperienza", "Le collaborazioni", "Negli anni ho collaborato con diversi negozi di orologeria, mettendo le mani su pezzi importanti di ogni marca."],
+  ["Oggi", "Il mio laboratorio", "Oggi ho il mio laboratorio, poco fuori dal centro di Pistoia: è specializzato nel restauro di orologi di lusso, vintage e moderni. E al suo interno puoi provare al polso i marchi più prestigiosi."],
 ];
 
 export default function ChiSonoPage() {
