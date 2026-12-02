@@ -25,7 +25,6 @@ export default function Header() {
 
   // tono del fondo sotto l'intestazione: su fondo scuro logo chiaro, su fondo chiaro logo verde e oro
   const [dark, setDark] = useState(false);
-  const [everDark, setEverDark] = useState(false);
   const [noVeil, setNoVeil] = useState(false);
   const ref = useRef<HTMLElement>(null);
   useEffect(() => {
@@ -57,7 +56,6 @@ export default function Header() {
       setDark(d);
       // sotto l'intestazione c'è una scena ferma (es. il restauro): niente sfocatura, coprirebbe le scritte
       setNoVeil(document.elementsFromPoint(Math.min(40, window.innerWidth / 4), y).some((el) => !h.contains(el) && !!el.closest("[data-no-veil]")));
-      if (d) setEverDark(true);
     };
     // elementsFromPoint costa: mentre scorri al massimo ogni 120 ms, più un controllo quando ti fermi
     let lastCheck = 0;
@@ -113,11 +111,9 @@ export default function Header() {
       className="fixed inset-x-0 top-0 z-50"
     >
       <div className={`relative z-10 mx-auto flex max-w-7xl items-center justify-between px-4 transition-all duration-500 sm:px-8 ${scrolled ? "h-16" : "h-20 sm:h-28"}`}>
-        <Link href="/" aria-label="Roberto Landi Lab Watches – Home" className={`relative transition-opacity duration-300 ${open ? "pointer-events-none opacity-0" : ""}`}>
-          <Logo version="RL-orizzontale-metallo" animate="hover" priority className={`transition-[height,opacity] duration-500 ${scrolled ? "h-9 sm:h-10" : "h-11 sm:h-14"} ${dark ? "opacity-0" : ""}`} />
-          {everDark && (
-            <Logo version="RL-orizzontale-negativo" className={`!absolute left-0 top-0 transition-[height,opacity] duration-500 ${scrolled ? "h-9 sm:h-10" : "h-11 sm:h-14"} ${dark ? "" : "opacity-0"}`} />
-          )}
+        <Link href="/" aria-label="RL Lab Watches – Home" className={`relative transition-opacity duration-300 ${open ? "pointer-events-none opacity-0" : ""}`}>
+          {/* verde sui fondi chiari, crema su quelli scuri: il logo prende il colore del testo */}
+          <Logo className={`transition-[height,color] duration-500 ${scrolled ? "h-9 sm:h-10" : "h-11 sm:h-14"} ${dark ? "text-cream" : "text-green"}`} />
         </Link>
 
         <nav className="hidden items-center gap-8 lg:flex xl:gap-11" aria-label="Menu principale">
