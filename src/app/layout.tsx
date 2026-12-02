@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, Montserrat } from "next/font/google";
+import { Source_Serif_4 } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -16,13 +16,9 @@ import ContatoreVisite from "@/components/ContatoreVisite";
 import { localBusinessLd, OG_IMAGE, websiteLd } from "@/lib/seo";
 import { site } from "@/data/site";
 
-const cormorant = Cormorant_Garamond({
-  subsets: ["latin"],
-  weight: ["300", "400", "500"],
-  style: ["normal", "italic"],
-  variable: "--font-cormorant",
-});
-const montserrat = Montserrat({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-montserrat" });
+// Un solo carattere per tutto il sito: Source Serif, parente moderno del Times del logo RL. Variabile, con le "misure
+// ottiche" (opsz): il browser usa da solo il disegno da titolo per i caratteri grandi e quello da testo per i piccoli.
+const serif = Source_Serif_4({ subsets: ["latin"], style: ["normal", "italic"], axes: ["opsz"], variable: "--font-serif" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -42,7 +38,7 @@ export const viewport: Viewport = { themeColor: "#141311", viewportFit: "cover" 
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="it" data-scroll-behavior="smooth" className={`${cormorant.variable} ${montserrat.variable}`} suppressHydrationWarning>
+    <html lang="it" data-scroll-behavior="smooth" className={serif.variable} suppressHydrationWarning>
       <head>
         {/* nasconde il banner dei cookie, prima del primo disegno, a chi ha già scelto */}
         <script dangerouslySetInnerHTML={{ __html: CONSENT_HEAD }} />

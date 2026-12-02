@@ -23,13 +23,21 @@
   /* verde WhatsApp (pulsanti "Mandami una foto") e il suo tono al passaggio del mouse: l'unico verde rimasto */
   --color-wa: #1f7a4d;
   --color-wa-dark: #18663f;
-  /* scala dei caratteri: 12 · 14 · 16 · 18 (testi) · 24 · 30 · 36 · 40 · 48 · 72 (titoli). 40 = slogan d'apertura su telefono */
-  --text-display: 2.5rem;
+  /* scala dei caratteri: 12 · 14 · 16 · 18 (testi) · 24 · 28 · 32 · 34 · 42 · 52 · 62 (titoli). 34 = slogan d'apertura su
+     telefono. I titoli sono un po' più piccoli dei valori standard perché Source Serif ha le lettere più grandi a parità di misura */
+  --text-3xl: 1.75rem;
+  --text-4xl: 2rem;
+  --text-5xl: 2.625rem;
+  --text-6xl: 3.25rem;
+  --text-7xl: 3.875rem;
+  --text-display: 2.125rem;
+  /* "font-light" dei titoli: con Source Serif il peso 300 grande diventa troppo sottile e stretto, si usa il 400 */
+  --font-weight-light: 400;
 
-  --font-display: var(--font-cormorant), ui-serif, Georgia, serif;
-  --font-sans: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
-  /* due caratteri soli: Cormorant per i titoli, Montserrat per tutto il resto (anche referenze e prezzi, con cifre allineate) */
-  --font-mono: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-serif), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-serif), Georgia, "Times New Roman", serif;
+  /* un carattere solo, Source Serif, anche per referenze e prezzi (con cifre allineate) */
+  --font-mono: var(--font-serif), Georgia, "Times New Roman", serif;
 }
 
 html {
@@ -750,7 +758,7 @@ body {
   border: 2px solid #b8321f;
   background: rgba(251, 250, 247, 0.92);
   color: #b8321f;
-  font: 600 12px/26px var(--font-montserrat), sans-serif;
+  font: 600 12px/26px var(--font-serif), serif;
   font-variant-numeric: tabular-nums;
   text-align: center;
   transform: scale(0);
@@ -780,7 +788,7 @@ body {
   position: absolute;
   right: 2%;
   bottom: 6%;
-  font: 600 14px/1 var(--font-montserrat), sans-serif;
+  font: 600 14px/1 var(--font-serif), serif;
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--color-fg);

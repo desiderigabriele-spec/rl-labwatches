@@ -25,7 +25,7 @@ export default function Filigrana({ className = "" }: { className?: string }) {
       {ROMAN.map((r, i) => {
         const [x, y] = pt(i * 30, 72);
         return (
-          <text key={r} x={x} y={y + 3} textAnchor="middle" fontFamily="var(--font-cormorant), Georgia, serif" fontSize="9" fill={GOLD}>
+          <text key={r} x={x} y={y + 3} textAnchor="middle" fontFamily="var(--font-serif), Georgia, serif" fontSize="9" fill={GOLD}>
             {r}
           </text>
         );
