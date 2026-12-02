@@ -16,7 +16,7 @@ export const metadata = pageMeta({
 const STORY = [
   ["L'inizio", "La bottega di famiglia", "Mio padre era un abile restauratore e intarsiatore del legno: da lui ho imparato la pazienza e la cura per ogni dettaglio."],
   ["La scuola", "Il Liceo Artistico", "La manualità e la creatività mi hanno portato a specializzarmi nell'arte dei metalli."],
-  ["La vocazione", "L'orologeria", "A rivelarmela è stato mio zio, orologiaio. Da lì non ho più smesso."],
+  ["La vocazione", "L'orologeria", "A rivelarmela è stato mio zio, orologiaio: in famiglia l'orologeria c'è da 40 anni. Da lì non ho più smesso."],
   ["Oggi", "Il laboratorio di Pistoia", "Restauro e compravendita di orologi di lusso, insieme a un amico d'infanzia che in oltre dieci anni ha costruito un negozio tra i più importanti in Italia."],
 ];
 
@@ -49,7 +49,11 @@ export default function ChiSonoPage() {
       </section>
 
       <section className="guilloche bg-green-2 text-cream">
-        <div className="mx-auto grid max-w-7xl gap-8 px-4 py-14 text-center sm:grid-cols-3 sm:px-8">
+        <div className="mx-auto grid max-w-7xl gap-8 px-4 py-14 text-center sm:grid-cols-2 sm:px-8 lg:grid-cols-4">
+          <div>
+            <p className="font-display text-5xl font-light text-gold-3">40 anni</p>
+            <p className="mt-1 text-sm text-cream/80">di orologeria in famiglia</p>
+          </div>
           <div>
             <p className="font-display text-5xl font-light text-gold-3">12 mesi</p>
             <p className="mt-1 text-sm text-cream/80">di garanzia su ogni lavoro</p>
