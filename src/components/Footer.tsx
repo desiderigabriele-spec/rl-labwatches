@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Logo from "./Logo";
 import { legalNav, site, siteMap, whatsappLink } from "@/data/site";
 import { ConsentButton } from "./Consent";
 
@@ -7,8 +8,7 @@ export default function Footer() {
     <footer className="guilloche sheen relative bg-green-2 text-cream">
       <div className="mx-auto grid max-w-7xl grid-cols-2 gap-x-6 gap-y-10 px-4 py-12 sm:px-8 sm:py-16 lg:grid-cols-[1.4fr_1fr_1fr_1fr] lg:gap-12">
         <div className="col-span-2 space-y-5 lg:col-span-1">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/brand/parti/RL-completo-negativo-trasparente.svg" alt="Roberto Landi Lab Watches" loading="lazy" width={1080} height={595} className="h-20 w-auto sm:h-28" />
+          <Logo className="h-16 text-cream sm:h-20" />
           <p className="max-w-sm text-base leading-relaxed text-cream/65">
             Artigiano di orologi di lusso a Pistoia: restauro, revisione e riparazione con spedizione sicura in tutto il mondo.
           </p>

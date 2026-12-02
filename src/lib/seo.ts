@@ -43,7 +43,7 @@ export const localBusinessLd = {
   email: site.email,
   telephone: site.phone.replace(/\s/g, ""),
   image: [`${site.url}/images/roberto-landi-orologiaio-al-lavoro.jpg`, `${site.url}/og-image.png`],
-  logo: `${site.url}/brand/RL-completo-metallo.svg`,
+  logo: `${site.url}/brand/rl-lab-watches-logo.png`,
   address: {
     "@type": "PostalAddress",
     streetAddress: site.address.street,
