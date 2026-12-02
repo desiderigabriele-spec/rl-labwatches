@@ -235,18 +235,16 @@ body {
   }
   .btn-gold-quiet::before { animation: none; }
 }
-/* riquadro WhatsApp in Contatti e "Continua su WhatsApp" nella chat: oro spazzolato fermo (riquadro grande: niente
+/* riquadro WhatsApp in Contatti: oro spazzolato fermo (riquadro grande: niente
    animazione, che lo farebbe ridisegnare a ogni fotogramma) */
-.tile-oro,
-.chat-go-oro {
+.tile-oro {
   color: var(--color-fg);
   background: var(--oro-spazzolato);
   background-size: 250% 100%;
   background-position: 30% 50%;
   transition: color 0.35s, background-color 0.35s, background-position 1.2s ease;
 }
-.tile-oro:hover,
-.chat-go-oro:hover {
+.tile-oro:hover {
   background-position: 90% 50%;
 }
 .btn-link {
@@ -1052,41 +1050,177 @@ body {
 /* ---------------------------------------------------------------------------------------------
    Chat dei contatti (Chat.tsx): pulsante fermo, pannello montato solo quando si apre
    --------------------------------------------------------------------------------------------- */
-.chat-chip {
-  border: 1px solid rgb(215 179 104 / 0.45);
-  border-radius: 999px;
-  padding: 0.45rem 0.8rem;
-  font-size: 0.875rem;
-  color: var(--color-cream);
-  transition: background-color 0.2s ease, border-color 0.2s ease;
-}
-.chat-chip:hover { background: rgb(215 179 104 / 0.12); border-color: var(--color-gold-3); }
-.chat-go {
+/* pulsante fisso: nero con il filetto d'oro (come i secondari); al passaggio si riempie d'oro */
+.chat-fab {
+  position: fixed;
+  right: 1rem;
+  bottom: calc(1rem + env(safe-area-inset-bottom));
+  z-index: 50;
+  isolation: isolate;
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 0.55rem;
-  border-radius: 0.8rem;
-  padding: 0.75rem 1rem;
-  font-size: 0.875rem;
-  font-weight: 600;
-  color: var(--color-cream);
-  transition: background-color 0.2s ease;
+  gap: 0.6rem;
+  height: 3.5rem;
+  padding: 0 1.4rem 0 1.15rem;
+  border-radius: 999px;
+  background: var(--color-fg);
+  color: var(--color-gold-3);
+  box-shadow: 0 14px 30px rgb(20 19 17 / 0.28);
+  transition: color 0.35s, box-shadow 0.35s;
 }
+.chat-fab span { font-size: 0.875rem; font-weight: 600; letter-spacing: 0.06em; color: var(--color-cream); transition: color 0.35s; }
+.chat-fab::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: var(--oro-filetto);
+  background-size: 250% 100%;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+.chat-fab::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  border-radius: inherit;
+  background: var(--oro-spazzolato);
+  background-size: 250% 100%;
+  opacity: 0;
+  transition: opacity 0.35s;
+}
+/* solo con il mouse: sul telefono il tocco lascerebbe il pulsante "acceso" */
+@media (hover: hover) {
+  .chat-fab:not(.is-open):hover,
+  .chat-fab:not(.is-open):hover span { color: var(--color-fg); }
+  .chat-fab:not(.is-open):hover::after { opacity: 1; }
+}
+/* aperta: avorio, discreto, per non competere con il pannello */
+.chat-fab.is-open { background: var(--color-paper); color: var(--color-fg); box-shadow: 0 10px 24px rgb(20 19 17 / 0.18); }
+.chat-fab.is-open span { color: var(--color-fg); }
+@media (min-width: 640px) { .chat-fab { right: 1.5rem; } }
+@media (prefers-reduced-motion: no-preference) {
+  .chat-fab::before { animation: spazzolato 7s ease-in-out infinite alternate; }
+}
+.chat-invito {
+  position: fixed;
+  right: 1rem;
+  bottom: calc(5.25rem + env(safe-area-inset-bottom));
+  z-index: 40;
+  max-width: 15rem;
+  border: 1px solid var(--color-line);
+  border-radius: 1rem 1rem 0.35rem 1rem;
+  background: #fbf8f2;
+  padding: 0.75rem 1rem;
+  text-align: left;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  color: var(--color-fg);
+  box-shadow: 0 14px 30px rgb(20 19 17 / 0.16);
+}
+@media (min-width: 640px) { .chat-invito { right: 1.5rem; } }
+/* pannello: carta avorio, filo d'oro sotto il nome */
+.chat-panel {
+  position: fixed;
+  left: 0.75rem;
+  right: 0.75rem;
+  bottom: calc(5.5rem + env(safe-area-inset-bottom));
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  max-height: min(36rem, calc(100dvh - 8rem));
+  overflow: hidden;
+  border: 1px solid var(--color-line);
+  border-radius: 1.25rem;
+  background: #fbf8f2;
+  color: var(--color-fg);
+  box-shadow: 0 30px 70px rgb(20 19 17 / 0.25), 0 2px 6px rgb(20 19 17 / 0.06);
+}
+@media (min-width: 640px) { .chat-panel { left: auto; right: 1.5rem; width: 23rem; } }
+.chat-foto {
+  flex: none;
+  width: 2.9rem;
+  height: 2.9rem;
+  border-radius: 999px;
+  padding: 1.5px;
+  background: var(--oro-filetto);
+}
+.chat-foto img { width: 100%; height: 100%; border-radius: 999px; object-fit: cover; background: var(--color-paper); border: 2px solid #fbf8f2; }
+.chat-filo { height: 1px; margin: 0 1.25rem; background: linear-gradient(90deg, transparent, var(--color-gold-2), transparent); }
 .chat-quick {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.25rem;
-  border-radius: 0.7rem;
-  padding: 0.5rem 0.2rem;
+  gap: 0.3rem;
+  border-radius: 0.75rem;
+  padding: 0.55rem 0.2rem;
   font-size: 0.75rem;
   font-weight: 500;
-  color: var(--color-cream);
-  background: rgb(243 238 229 / 0.05);
+  color: var(--color-fg);
   transition: background-color 0.2s ease, color 0.2s ease;
 }
-.chat-quick:hover { background: rgb(215 179 104 / 0.15); color: var(--color-gold-3); }
+.chat-quick svg { color: var(--color-gold); }
+.chat-quick:hover { background: var(--color-paper); }
+.chat-msg {
+  max-width: 85%;
+  border-radius: 1rem;
+  padding: 0.6rem 0.9rem;
+  font-size: 1rem;
+  line-height: 1.4;
+}
+.chat-lui { border: 1px solid var(--color-line); border-bottom-left-radius: 0.35rem; background: var(--color-paper); }
+.chat-tu { margin-left: auto; border-bottom-right-radius: 0.35rem; background: var(--color-fg); color: var(--color-cream); }
+.chat-chip {
+  border: 1px solid rgb(189 146 60 / 0.7);
+  border-radius: 999px;
+  padding: 0.45rem 0.85rem;
+  font-size: 0.875rem;
+  color: var(--color-fg);
+  background-size: 250% 100%;
+  transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+.chat-chip:hover { background-image: var(--oro-spazzolato); border-color: transparent; }
+.chat-go {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  padding: 0.7rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-mute);
+  transition: color 0.2s ease;
+}
+.chat-go:hover { color: var(--color-fg); }
+.chat-campo {
+  min-height: 2.75rem;
+  max-height: 7rem;
+  flex: 1;
+  resize: none;
+  border: 1px solid var(--color-line);
+  border-radius: 0.85rem;
+  background: #fff;
+  padding: 0.6rem 0.75rem;
+  font-size: 1rem;
+  color: var(--color-fg);
+}
+.chat-campo::placeholder { color: rgb(95 90 82 / 0.75); }
+.chat-campo:focus { border-color: var(--color-gold-2); outline: none; }
+.chat-invia {
+  height: 2.75rem;
+  flex: none;
+  border-radius: 0.85rem;
+  background: var(--color-fg);
+  padding: 0 1.1rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-gold-3);
+}
 .chat-panel { transform-origin: bottom right; animation: chat-in 0.25s cubic-bezier(0.2, 0.8, 0.2, 1); }
 .chat-msg { animation: chat-in 0.25s ease both; }
 .chat-hint { animation: chat-in 0.4s ease both; }
