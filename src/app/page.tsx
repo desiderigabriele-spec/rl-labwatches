@@ -149,7 +149,7 @@ export default function Home() {
             />
             <Reveal delay={0.2}>
               <p className="mt-6 leading-relaxed text-mute">
-                Sono nato a Pistoia, in una famiglia di artigiani. Dopo gli studi artistici dedicati alla lavorazione dei metalli ho unito le forze con un amico d&apos;infanzia, con cui porto avanti un negozio di orologi di lusso riconosciuto a livello nazionale.
+                Sono nato a Pistoia, in una famiglia di artigiani dove l&apos;orologeria c&apos;è da 40 anni. Dopo gli studi artistici dedicati alla lavorazione dei metalli ho unito le forze con un amico d&apos;infanzia, con cui porto avanti un negozio di orologi di lusso riconosciuto a livello nazionale.
               </p>
               <p className="mt-4 leading-relaxed text-mute">
                 Dal restauro estetico alla riparazione meccanica, nulla è lasciato al caso: è così che risveglio la bellezza di ogni orologio che passa tra le mie mani.

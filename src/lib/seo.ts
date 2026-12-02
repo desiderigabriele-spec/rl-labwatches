@@ -38,7 +38,7 @@ export const localBusinessLd = {
   "@id": `${site.url}/#business`,
   name: site.name,
   alternateName: [site.shortName, "Roberto Landi orologiaio"],
-  description: site.description,
+  description: `${site.description} 40 anni di orologeria in famiglia.`,
   url: site.url,
   email: site.email,
   telephone: site.phone.replace(/\s/g, ""),
