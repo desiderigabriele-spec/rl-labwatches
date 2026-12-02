@@ -102,15 +102,15 @@ export function openZoom(
   const caption = el(
     "div",
     `position:absolute;left:0;right:0;bottom:${phone ? 92 : 44}px;text-align:center;color:#f3eee5;pointer-events:none;opacity:0;padding:0 16px`,
-    `<div style="font-family:var(--font-cormorant),Georgia,serif;font-weight:300;font-size:${phone ? 34 : 46}px;line-height:1">Orologi <em style="color:#d7b368">${o.name}</em></div>` +
+    `<div style="font-family:var(--font-serif),Georgia,serif;font-weight:300;font-size:${phone ? 34 : 46}px;line-height:1">Orologi <em style="color:#d7b368">${o.name}</em></div>` +
       (o.onTap
-        ? `<div style="margin-top:8px;font:600 ${phone ? 10 : 11}px/1.3 var(--font-montserrat),system-ui,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#d7b368">In vetrina da gennaio 2027</div>`
+        ? `<div style="margin-top:8px;font:600 ${phone ? 10 : 11}px/1.3 var(--font-serif),Georgia,serif;letter-spacing:.24em;text-transform:uppercase;color:#d7b368">In vetrina da gennaio 2027</div>`
         : "") +
       // invito ben visibile: bottone dorato che pulsa, con la mano che tocca
       (o.onTap
         ? // vetrina chiusa fino a gennaio: bottone "filetto d'oro" come nel resto della vetrina
-          `<button type="button" data-cta style="pointer-events:auto;margin-top:${phone ? 14 : 18}px;display:inline-flex;align-items:center;gap:10px;white-space:nowrap;border:1px solid #d7b368;border-radius:999px;background:rgba(11,16,13,.55);color:#f3eee5;padding:${phone ? "12px 18px" : "14px 24px"};font:500 ${phone ? 13 : 14}px/1.2 var(--font-montserrat),system-ui,sans-serif;letter-spacing:.04em;cursor:pointer;backdrop-filter:blur(6px)">`
-        : `<button type="button" data-cta class="zoom-cta" style="pointer-events:auto;margin-top:${phone ? 14 : 18}px;display:inline-flex;align-items:center;gap:10px;white-space:nowrap;border:0;border-radius:999px;background:var(--color-gold-3);color:var(--color-night);padding:${phone ? "12px 18px" : "14px 26px"};font:600 12px/1.2 var(--font-montserrat),system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;cursor:pointer">`) +
+          `<button type="button" data-cta style="pointer-events:auto;margin-top:${phone ? 14 : 18}px;display:inline-flex;align-items:center;gap:10px;white-space:nowrap;border:1px solid #d7b368;border-radius:999px;background:rgba(11,16,13,.55);color:#f3eee5;padding:${phone ? "12px 18px" : "14px 24px"};font:500 ${phone ? 13 : 14}px/1.2 var(--font-serif),Georgia,serif;letter-spacing:.04em;cursor:pointer;backdrop-filter:blur(6px)">`
+        : `<button type="button" data-cta class="zoom-cta" style="pointer-events:auto;margin-top:${phone ? 14 : 18}px;display:inline-flex;align-items:center;gap:10px;white-space:nowrap;border:0;border-radius:999px;background:var(--color-gold-3);color:var(--color-night);padding:${phone ? "12px 18px" : "14px 26px"};font:600 12px/1.2 var(--font-serif),Georgia,serif;letter-spacing:.16em;text-transform:uppercase;cursor:pointer">`) +
       (o.onTap ? "" : `<svg class="zoom-tap" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V11"/><path d="M12 10.5V9a1.5 1.5 0 0 1 3 0v2"/><path d="M15 10.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-1a6 6 0 0 1-5-2.7L3.6 14.6a1.5 1.5 0 0 1 2.5-1.7L9 16"/><path d="M6 4.5 4.5 3M13 3.5 14.5 2M9.5 2V.5" opacity=".7"/></svg>`) +
       `${o.onTap ? `Avvisami · orologi ${o.name} <span style="color:#d7b368">→</span>` : phone ? "Tocca · vedi i disponibili" : "Tocca l'orologio · vedi quelli disponibili"}</button>`
   );
