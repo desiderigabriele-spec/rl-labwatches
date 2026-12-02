@@ -48,10 +48,7 @@ export default function BeforeAfter() {
               className="btn-wa mt-8"
             >
               <WhatsAppIcon className="h-5 w-5" />
-              <span>
-                <b>Mandami una foto</b>
-                <small>Preventivo gratuito su WhatsApp</small>
-              </span>
+              Mandami una foto su WhatsApp
             </a>
           </Reveal>
         </div>

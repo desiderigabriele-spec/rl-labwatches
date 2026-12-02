@@ -158,7 +158,7 @@ export default function Header() {
           <a href={site.social.facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="grid h-11 w-11 place-items-center hover:opacity-70">
             <FacebookIcon />
           </a>
-          <Link href="/preventivo" className={`btn !ml-3 !hidden !px-4 !py-2.5 !text-xs lg:!inline-flex ${open || dark ? "!border-cream !text-cream hover:!bg-cream hover:!text-green-2" : "btn-solid"}`}>
+          <Link href="/preventivo" className={`btn btn-solid !ml-3 !hidden !px-4 !py-2.5 !text-xs lg:!inline-flex`}>
             Preventivo
           </Link>
         </div>
@@ -196,7 +196,7 @@ export default function Header() {
               <Link href="/faq" tabIndex={open ? 0 : -1} className="hover:text-gold-3">FAQ</Link>
             </p>
             <div className="space-y-4 border-t border-cream/15 pt-6">
-              <Link href="/preventivo" tabIndex={open ? 0 : -1} className="btn w-full justify-center !border-gold-3 !bg-gold-3 !text-green-2">Richiedi un preventivo</Link>
+              <Link href="/preventivo" tabIndex={open ? 0 : -1} className="btn btn-solid w-full justify-center">Richiedi un preventivo</Link>
               <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-cream/80">
                 <a href={`tel:${site.phone.replace(/\s/g, "")}`} tabIndex={open ? 0 : -1} className="inline-flex min-h-11 items-center hover:text-gold-3">{site.phone}</a>
                 <a href={site.social.instagram} target="_blank" rel="noopener noreferrer" tabIndex={open ? 0 : -1} className="inline-flex min-h-11 items-center hover:text-gold-3">Instagram</a>

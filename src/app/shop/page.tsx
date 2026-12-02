@@ -67,10 +67,7 @@ export default async function ShopPage() {
           <Reveal delay={0.08} className="flex flex-wrap gap-3 md:justify-end">
             <a href={whatsappLink("Buongiorno Roberto, cerco un orologio: ")} target="_blank" rel="noopener noreferrer" className="btn-wa whitespace-nowrap">
               <WhatsAppIcon className="h-5 w-5" />
-              <span>
-                <b>Cercamelo</b>
-                <small>Scrivimi su WhatsApp</small>
-              </span>
+              Cercamelo su WhatsApp
             </a>
           </Reveal>
         </div>

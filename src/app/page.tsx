@@ -60,16 +60,14 @@ export default function Home() {
                     className="btn-wa whitespace-nowrap"
                   >
                     <WhatsAppIcon className="h-5 w-5" />
-                    <span>
-                      <b>Mandami una foto</b>
-                      <small>Rispondo io, su WhatsApp</small>
-                    </span>
+                    Scrivimi su WhatsApp
                   </a>
                   {/* il bivio: subito sotto c'è la vetrina */}
                   <a href="#vetrina" className="btn-link">
                     o guarda la vetrina ↓
                   </a>
                 </div>
+                <p className="mt-3 text-sm text-mute">Mandami una foto dell&apos;orologio: rispondo io.</p>
               </Reveal>
               <div className="absolute inset-y-0 right-[-18%] w-[72%] sm:right-[-6%] sm:w-[48%] lg:hidden">
                 <Image

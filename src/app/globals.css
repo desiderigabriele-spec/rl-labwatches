@@ -120,64 +120,143 @@ body {
   margin: 0 -0.12em -0.3em;
 }
 
-.btn {
+/* Bottoni in oro (scelta del cliente: principale in oro spazzolato, secondari con il filetto oro).
+   La luce scorre lenta e continua sull'oro come su una lunetta satinata; si ferma per chi chiede meno movimento.
+   - principale (.btn-solid, .btn-wa): oro spazzolato pieno, scritta nera; al passaggio nero con scritta oro
+   - secondario (.btn, .btn-gold): solo il filetto oro con la luce, dentro trasparente (va bene su chiaro e su scuro);
+     al passaggio si riempie d'oro spazzolato
+   - terziario (.btn-gold-quiet): filetto chiaro, fermo */
+:root {
+  --oro-spazzolato: linear-gradient(110deg, #a47e33 0%, #d9b768 22%, #b8913f 42%, #e4c983 60%, #a47e33 80%, #c9a14f 100%);
+  --oro-filetto: linear-gradient(110deg, #9c7a33 0%, #e2c57d 22%, #a8812f 42%, #ecd496 60%, #9c7a33 80%, #b8913f 100%);
+}
+@keyframes spazzolato {
+  from { background-position: 0% 50%; }
+  to { background-position: 100% 50%; }
+}
+.btn,
+.btn-gold,
+.btn-solid,
+.btn-wa {
+  position: relative;
+  isolation: isolate;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.55rem;
+  white-space: nowrap;
   padding: 0.8rem 1.45rem;
-  border: 1px solid var(--color-green);
+  border: 0;
   border-radius: 999px;
-  color: var(--color-green);
   font-size: 0.875rem;
-  font-weight: 500;
+  font-weight: 600;
   letter-spacing: 0.01em;
-  transition: background-color 0.35s, color 0.35s, border-color 0.35s;
+  transition: color 0.35s, background-color 0.35s, box-shadow 0.35s;
 }
-.btn:hover {
-  background: var(--color-green);
-  color: var(--color-cream);
+/* secondario: il filetto è un anello d'oro che lascia vedere il fondo, qualunque sia */
+.btn,
+.btn-gold {
+  color: inherit;
+  background: transparent;
 }
-.btn-solid {
-  background: var(--color-green);
-  color: var(--color-cream);
+.btn::before,
+.btn-gold::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: var(--oro-filetto);
+  background-size: 250% 100%;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
 }
-.btn-solid:hover {
-  background: var(--color-gold-2);
-  border-color: var(--color-gold-2);
-  color: var(--color-green-2);
+.btn::after,
+.btn-gold::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  border-radius: inherit;
+  background: var(--oro-spazzolato);
+  background-size: 250% 100%;
+  opacity: 0;
+  transition: opacity 0.35s;
+  pointer-events: none;
 }
-/* link secondario accanto al bottone principale */
+.btn:hover,
+.btn-gold:hover {
+  color: var(--color-fg);
+}
+.btn:hover::after,
+.btn-gold:hover::after {
+  opacity: 1;
+}
+.btn-gold span { color: var(--color-gold-3); transition: transform 0.3s ease, color 0.3s ease; }
+.btn-gold:hover span { color: var(--color-fg); transform: translateX(3px); }
+/* terziario: filetto chiaro, fermo */
+.btn-gold-quiet::before { background: rgb(243 238 229 / 0.3); }
+.btn-gold-quiet::after { display: none; }
+.btn-gold-quiet:hover { color: inherit; }
+.btn-gold-quiet:hover::before { background: var(--oro-filetto); background-size: 250% 100%; }
+/* principale: oro spazzolato pieno */
+.btn-solid,
+.btn-wa {
+  color: var(--color-fg);
+  background: var(--oro-spazzolato);
+  background-size: 250% 100%;
+  box-shadow: 0 6px 16px rgb(120 90 30 / 0.22);
+}
+.btn-solid::before,
+.btn-solid::after {
+  display: none;
+}
+.btn-solid:hover,
+.btn-wa:hover {
+  color: var(--color-gold-3);
+  background: var(--color-fg);
+  box-shadow: 0 0 0 1px var(--color-gold-3), 0 6px 16px rgb(0 0 0 / 0.18);
+}
+.btn-wa svg { width: 1.1rem; height: 1.1rem; flex: none; }
+.btn-solid:disabled,
+.btn-solid[aria-disabled="true"] { cursor: not-allowed; }
+@media (min-width: 640px) {
+  .btn-gold { padding: 0.85rem 1.4rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .btn::before,
+  .btn-gold::before,
+  .btn-solid,
+  .btn-wa {
+    animation: spazzolato 7s ease-in-out infinite alternate;
+  }
+  .btn-gold-quiet::before { animation: none; }
+}
+/* riquadro WhatsApp in Contatti e "Continua su WhatsApp" nella chat: oro spazzolato fermo (riquadro grande: niente
+   animazione, che lo farebbe ridisegnare a ogni fotogramma) */
+.tile-oro,
+.chat-go-oro {
+  color: var(--color-fg);
+  background: var(--oro-spazzolato);
+  background-size: 250% 100%;
+  background-position: 30% 50%;
+  transition: color 0.35s, background-color 0.35s, background-position 1.2s ease;
+}
+.tile-oro:hover,
+.chat-go-oro:hover {
+  background-position: 90% 50%;
+}
 .btn-link {
   font-size: 0.875rem;
-  color: var(--color-green);
+  color: inherit;
   border-bottom: 1px solid var(--color-gold-2);
   padding-bottom: 1px;
   transition: color 0.3s;
 }
 .btn-link:hover { color: var(--color-gold); }
-/* bottone WhatsApp in due righe: cosa fare e chi risponde */
-/* bottone "filetto d'oro": contorno oro sottile, testo crema, freccia oro (vetrina, avviso, zoom) */
-.btn-gold {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  white-space: nowrap;
-  padding: 0.75rem 1.05rem;
-  border-radius: 9999px;
-  border: 1px solid var(--color-gold-3);
-  color: var(--color-cream);
-  font-size: 0.875rem;
-  font-weight: 500;
-  letter-spacing: 0.04em;
-  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
-}
-.btn-gold span { color: var(--color-gold-3); transition: transform 0.3s ease, color 0.3s ease; }
-.btn-gold:hover { background: rgb(215 179 104 / 0.12); }
-.btn-gold:hover span { transform: translateX(3px); }
-.btn-gold-quiet { border-color: rgb(243 238 229 / 0.3); }
-@media (min-width: 640px) { .btn-gold { padding: 0.85rem 1.4rem; } }
-.btn-gold-quiet:hover { border-color: var(--color-gold-3); }
 /* scelta acquistare / vendere nel modulo d'avviso */
 .notify-pick {
   display: flex;
@@ -647,21 +726,7 @@ body {
   .sell-notice { align-self: auto; }
 }
 
-.btn-wa {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  padding: 0.55rem 1.05rem 0.55rem 0.8rem;
-  border-radius: 999px;
-  background: var(--color-wa);
-  color: #fff;
-  box-shadow: 0 6px 16px rgba(31, 122, 77, 0.22);
-  transition: background-color 0.3s, transform 0.3s;
-}
-.btn-wa:hover { background: var(--color-wa-dark); transform: translateY(-1px); }
-.btn-wa b { display: block; font-size: 0.875rem; font-weight: 600; line-height: 1.2; letter-spacing: 0.01em; }
-.btn-wa small { display: block; font-size: 0.75rem; opacity: 0.95; line-height: 1.3; }
-.btn-wa svg { width: 1.05rem; height: 1.05rem; }
+/* .btn-wa: vedi "Bottoni in oro" in alto */
 
 /* grana leggera su tutto il sito: una tessera di rumore già pronta (nero con trasparenza, public/grana.png),
    stesso effetto del vecchio rumore SVG in "moltiplica" al 3,5%, ma senza fusione: il telefono non deve

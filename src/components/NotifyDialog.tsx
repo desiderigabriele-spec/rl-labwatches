@@ -232,7 +232,7 @@ export default function NotifyDialog({
                     </span>
                   </label>
                   {error && <p className="mt-3 text-sm text-[#f0b9a8]">{error}</p>}
-                  <button type="submit" disabled={state === "sending"} className="btn-gold mt-5 w-full justify-center disabled:opacity-60">
+                  <button type="submit" disabled={state === "sending"} className="btn-solid mt-5 w-full justify-center disabled:opacity-60">
                     {state === "sending" ? "Invio…" : "Avvisami"} <span aria-hidden>→</span>
                   </button>
                 </form>
