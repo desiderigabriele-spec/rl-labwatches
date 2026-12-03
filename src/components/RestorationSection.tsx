@@ -36,7 +36,7 @@ function Step({ i, progress }: { i: number; progress: MotionValue<number> }) {
   const opacity = useTransform(progress, input, [first ? 1 : 0, 1, 1, last ? 1 : 0]);
   const y = useTransform(progress, input, [first ? 0 : 24, 0, 0, last ? 0 : -24]);
   return (
-    <motion.div style={{ opacity, y }} className="absolute inset-x-0 bottom-0 lg:bottom-auto lg:top-1/2 lg:-translate-y-1/2">
+    <motion.div style={{ opacity, y }} className="absolute inset-x-0 top-0 lg:top-1/2 lg:-translate-y-1/2">
       <p className="font-display text-lg text-gold">
         {pad(i + 1)} / {pad(steps.length)}
       </p>
@@ -193,7 +193,7 @@ export default function RestorationSection() {
   return (
     <section ref={ref} className="relative h-[720vh] border-y border-line bg-paper-2 lg:h-[980vh]" aria-label="Un restauro tipo, passo dopo passo (ricostruzione illustrativa)">
       <div data-no-veil className="sticky top-0 flex h-dvh flex-col overflow-hidden">
-        <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-4 px-4 pt-20 sm:px-8 sm:pt-24">
+        <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-4 px-4 pt-24 sm:px-8 sm:pt-28">
           <p className="eyebrow">Un restauro tipo, passo dopo passo</p>
           <button
             type="button"
@@ -203,7 +203,7 @@ export default function RestorationSection() {
             Salta <span aria-hidden>↓</span>
           </button>
         </div>
-        <div className="relative mx-auto grid w-full max-w-7xl flex-1 grid-rows-[1fr_auto] px-4 pb-[calc(5.5rem+env(safe-area-inset-bottom))] sm:px-8 lg:pb-10 lg:grid-cols-[0.8fr_1.2fr] lg:grid-rows-1">
+        <div className="relative mx-auto grid w-full max-w-7xl flex-1 grid-rows-[1fr_auto] px-4 pt-3 lg:pt-0 pb-[calc(5.5rem+env(safe-area-inset-bottom))] sm:px-8 lg:pb-10 lg:grid-cols-[0.8fr_1.2fr] lg:grid-rows-1">
           <div className="relative order-2 h-48 lg:order-1 lg:h-auto">
             {steps.map((_, i) => (
               <Step key={i} i={i} progress={scrollYProgress} />
@@ -223,7 +223,7 @@ export default function RestorationSection() {
             {/* il verbo ha la sua riga in alto; il pezzo usa solo lo spazio che resta sotto, su qualsiasi schermo */}
             <div className="pointer-events-none absolute inset-0 flex flex-col">
               <VerbBackdrop progress={scrollYProgress} />
-              <div className="min-h-0 flex-1 px-2 pb-1 pt-2 sm:px-6 sm:pb-4">
+              <div className="min-h-0 flex-1 px-2 py-5 sm:px-6 sm:py-6">
                 <div className="flex h-full w-full items-center justify-center" style={{ containerType: "size" }}>
                   <RestorationStage progress={scrollYProgress} active={loaded && near} />
                 </div>
