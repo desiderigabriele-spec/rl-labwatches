@@ -98,7 +98,7 @@ export default async function ProductPage({ params }: Props) {
             {p.esempio ? (
               <div className="mt-6 grid gap-4 border-t border-line pt-5">
                 <p className="text-sm leading-relaxed text-mute">
-                  Questa è una scheda di esempio: così vedrai ogni orologio in vendita. Cerchi un modello preciso? Dimmelo: lo trovo, lo controllo in laboratorio e te lo propongo.
+                  Questa è una scheda di esempio: così vedrai ogni orologio in vendita, da gennaio 2027. Cerchi un modello preciso? Dimmelo: lo trovo, lo controllo in laboratorio e te lo propongo.
                 </p>
                 <a href={whatsappLink("Buongiorno Roberto, cerco un orologio: ")} target="_blank" rel="noopener noreferrer" className="btn-wa w-full sm:w-auto sm:self-start">
                   <WhatsAppIcon className="h-5 w-5" /> Cercamelo su WhatsApp
