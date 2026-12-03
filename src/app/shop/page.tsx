@@ -3,6 +3,8 @@ import Reveal from "@/components/Reveal";
 import { BrandNav } from "@/components/ShopGrid";
 import ShopFiltri from "@/components/ShopFiltri";
 import Showcase from "@/components/Showcase";
+import Certificato from "@/components/pages/Certificato";
+import ContoAllaRovescia from "@/components/pages/ContoAllaRovescia";
 import { WhatsAppIcon } from "@/components/WhatsAppButton";
 import { getCatalogo } from "@/data/catalogo";
 import { whatsappLink } from "@/data/site";
@@ -34,10 +36,19 @@ export default async function ShopPage() {
       <PageHero
         h1="Compravendita di orologi di lusso a Pistoia"
         title="Orologi aperti, controllati *e revisionati da me.*"
-        intro="La vetrina online apre a gennaio 2027. Intanto puoi chiedermi un modello preciso, o affidarmi il tuo da vendere."
+        intro={
+          <>
+            Puoi chiedermi un modello preciso, o affidarmi il tuo da vendere.
+            <ContoAllaRovescia />
+          </>
+        }
         crumbs={[{ name: "Orologi", path: "/shop" }]}
       />
-      <Showcase eyebrow="In vetrina" title="Scegli la tua marca" />
+      <Showcase
+        eyebrow="In vetrina"
+        title="Scegli la tua marca"
+        intro="Ogni orologio in vetrina è aperto, controllato e revisionato da me. Vuoi vendere il tuo? Lo metto in vendita così com'è, oppure, se vuoi, prima lo restauro per aumentarne il valore."
+      />
 
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-8 sm:py-20">
         <Reveal>
@@ -46,16 +57,9 @@ export default async function ShopPage() {
             Prima di venderlo, <em className="text-gold">lo apro io.</em>
           </h2>
         </Reveal>
-        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {PROMISE.map(([t, d], i) => (
-            <Reveal key={t} delay={i * 0.05}>
-              <div className="h-full rounded-2xl border border-line bg-paper-2 p-6">
-                <p className="font-display text-2xl">{t}</p>
-                <p className="mt-2 text-base leading-relaxed text-mute">{d}</p>
-              </div>
-            </Reveal>
-          ))}
-        </div>
+        <Reveal delay={0.06} className="mt-10">
+          <Certificato items={PROMISE} />
+        </Reveal>
       </section>
 
       <section className="guilloche bg-green-2 text-cream">

@@ -1,7 +1,7 @@
 "use client";
-import Link from "next/link";
 import { WhatsAppIcon } from "@/components/WhatsAppButton";
 import { useState } from "react";
+import Tocca from "./Tocca";
 import { whatsappLink } from "@/data/site";
 
 /** "Che cosa ha il tuo orologio?": tocchi il problema e ti dico che lavoro serve (pagina Restauro) */
@@ -20,6 +20,7 @@ export default function ProblemPicker() {
   const cur = i === null ? null : PROBLEMS[i];
   return (
     <div>
+      <Tocca className="mb-3">Tocca il problema</Tocca>
       <div className="flex flex-wrap gap-2" role="group" aria-label="Problemi dell'orologio">
         {PROBLEMS.map((x, k) => (
           <button
@@ -27,7 +28,7 @@ export default function ProblemPicker() {
             type="button"
             onClick={() => setI(k)}
             aria-pressed={i === k}
-            className={`rounded-full border px-4 py-2.5 text-sm transition-colors ${i === k ? "border-green bg-green text-cream" : "border-line bg-paper hover:border-gold"}`}
+            className="scelta"
           >
             {x.p}
           </button>
@@ -43,7 +44,17 @@ export default function ProblemPicker() {
               <a href={whatsappLink(`Buongiorno Roberto, il mio orologio: ${cur.p.toLowerCase()}. Ti mando una foto.`)} target="_blank" rel="noopener noreferrer" className="btn-wa">
                 <WhatsAppIcon className="h-5 w-5" /> Mandami una foto su WhatsApp
               </a>
-              <Link href={`#${cur.a}`} className="btn">Leggi di più</Link>
+              <a
+                href={`#${cur.a}`}
+                className="btn"
+                onClick={(e) => {
+                  e.preventDefault();
+                  history.replaceState(null, "", `#${cur.a}`);
+                  window.dispatchEvent(new CustomEvent("rl-servizio", { detail: cur.a }));
+                }}
+              >
+                Leggi di più
+              </a>
             </div>
           </>
         ) : (

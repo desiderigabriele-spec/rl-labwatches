@@ -1,4 +1,5 @@
 import LegalPage from "@/components/LegalPage";
+import ViaggioOrologio from "@/components/pages/ViaggioOrologio";
 import { legal } from "@/content/legal";
 import { pageMeta } from "@/lib/seo";
 
@@ -9,5 +10,5 @@ export const metadata = pageMeta({
 });
 
 export default function Page() {
-  return <LegalPage page={legal.spedizioni} path="/spedizioni-e-consegna" />;
+  return <LegalPage page={legal.spedizioni} path="/spedizioni-e-consegna" intro={<ViaggioOrologio />} />;
 }

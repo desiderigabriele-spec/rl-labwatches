@@ -833,6 +833,230 @@ body {
   background: var(--oro-spazzolato) padding-box, var(--oro-spazzolato) border-box;
 }
 
+/* Pulsanti di scelta (schede, marche, modelli, filtri): tutti visibili, mai in una fila da scorrere. Sembrano tasti:
+   fondo chiaro, bordo, ombra leggera; quello scelto diventa nero con l'anello d'oro. `.segno` mostra + / ✓ nelle scelte multiple. */
+.scelta {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 2.75rem;
+  padding: 0.55rem 0.85rem;
+  border: 1px solid var(--color-paper-3);
+  border-radius: 0.85rem;
+  background: #fbf8f2;
+  color: var(--color-fg);
+  font-size: 0.875rem;
+  line-height: 1.2;
+  text-align: center;
+  cursor: pointer;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.9), 0 2px 6px rgb(20 19 17 / 0.07);
+  transition: border-color 0.25s, background-color 0.25s, color 0.25s, box-shadow 0.25s, transform 0.15s;
+  -webkit-tap-highlight-color: transparent;
+}
+.scelta:hover { border-color: var(--color-gold-2); }
+.scelta:active { transform: scale(0.97); }
+.scelta:focus-visible { outline: 2px solid var(--color-gold-2); outline-offset: 2px; }
+.scelta[aria-pressed="true"],
+.scelta[aria-selected="true"],
+.scelta[aria-current="page"],
+.scelta.is-on {
+  background: var(--color-fg);
+  color: var(--color-cream);
+  border-color: var(--color-fg);
+  box-shadow: 0 0 0 2px var(--color-paper), 0 0 0 3.5px var(--color-gold-2), 0 6px 14px rgb(20 19 17 / 0.18);
+}
+.scelta .segno {
+  display: inline-grid;
+  place-items: center;
+  width: 1.1rem;
+  height: 1.1rem;
+  flex: none;
+  border-radius: 999px;
+  border: 1px solid currentColor;
+  font-size: 0.7rem;
+  line-height: 1;
+  opacity: 0.7;
+}
+.scelta .segno::before { content: "+"; }
+.scelta[aria-pressed="true"] .segno { background: var(--oro-spazzolato); color: var(--color-fg); border-color: transparent; opacity: 1; }
+.scelta[aria-pressed="true"] .segno::before { content: "✓"; }
+/* sui fondi scuri: vetro chiaro, la scelta diventa d'oro spazzolato */
+.scelta-scura {
+  border-color: rgb(243 238 229 / 0.22);
+  background: rgb(243 238 229 / 0.06);
+  color: var(--color-cream);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06), 0 2px 8px rgb(0 0 0 / 0.3);
+}
+.scelta-scura:hover { border-color: var(--color-gold-3); }
+.scelta-scura[aria-pressed="true"],
+.scelta-scura[aria-selected="true"],
+.scelta-scura.is-on {
+  background: var(--oro-spazzolato);
+  color: var(--color-fg);
+  border-color: transparent;
+  box-shadow: 0 0 0 2px var(--color-night), 0 0 0 3.5px var(--color-gold-3), 0 8px 18px rgb(0 0 0 / 0.4);
+}
+.scelta-scura[aria-pressed="true"] .segno { background: var(--color-fg); color: var(--color-gold-3); }
+
+/* Restauro: foto del servizio nella "lente" d'oro, e il cerchio + / → che dice che la riga si apre */
+.lente {
+  display: block;
+  width: 3.75rem;
+  height: 3.75rem;
+  padding: 2px;
+  border-radius: 999px;
+  background: var(--oro-spazzolato);
+}
+.lente img { border: 2px solid var(--color-paper); }
+.apri {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 999px;
+  border: 1.5px solid transparent;
+  background: linear-gradient(var(--color-paper), var(--color-paper)) padding-box, var(--oro-filetto) border-box;
+  color: var(--color-gold);
+  font-size: 1.15rem;
+  line-height: 1;
+  transition: transform 0.35s ease, background 0.35s;
+}
+.apri.is-on { background: var(--oro-spazzolato); color: var(--color-fg); transform: rotate(45deg); }
+@media (min-width: 1024px) { .apri.is-on { transform: none; } }
+@keyframes scheda-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: no-preference) { .scheda-in { animation: scheda-in 0.45s cubic-bezier(0.22, 1, 0.36, 1); } }
+
+/* Marche: il palco con il faretto. Il cofanetto (foto 840×1200, scatola tra il 24% e il 95% dell'altezza) poggia sul
+   fondo; al cambio di marca quello vecchio sfuma e il nuovo sale di poco. L'alone prende il colore della maison. */
+.palco::after {
+  content: "";
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  bottom: 0;
+  height: 12%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(255 236 190 / 0.16), transparent);
+}
+.palco-lampada {
+  position: absolute;
+  top: 0.9rem;
+  left: 50%;
+  width: 3.25rem;
+  height: 0.35rem;
+  margin-left: -1.625rem;
+  border-radius: 999px;
+  background: #f3e3b8;
+  box-shadow: 0 0 18px 6px rgb(255 230 170 / 0.45);
+}
+.palco-cono {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 30% 78% at 50% 0%, rgb(255 236 190 / 0.18), rgb(255 236 190 / 0.06) 55%, transparent 100%);
+}
+.palco-alone {
+  position: absolute;
+  left: 15%;
+  right: 15%;
+  bottom: 6%;
+  height: 45%;
+  border-radius: 50%;
+  filter: blur(40px);
+  opacity: 0.35;
+  transition: background-color 0.6s ease;
+}
+.palco-box {
+  position: absolute;
+  left: 50%;
+  bottom: -5.5%;
+  height: 112%;
+  width: auto;
+  max-width: none;
+  opacity: 0;
+  transform: translate(-50%, 14px) scale(0.97);
+  transition: opacity 0.45s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.palco-box.is-on { opacity: 1; transform: translate(-50%, 0); }
+
+/* Compravendita: il certificato, avorio dentro e cornice d'oro con un secondo filetto sottile all'interno */
+.certificato {
+  border: 1.5px solid transparent;
+  background: linear-gradient(#fbf8f2, #fbf8f2) padding-box, var(--oro-filetto) border-box;
+  box-shadow: 0 18px 40px rgb(20 19 17 / 0.08);
+}
+.certificato::before {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border: 1px solid rgb(189 146 60 / 0.35);
+  border-radius: 3px;
+  pointer-events: none;
+}
+
+/* Contatti: il biglietto da visita (avorio, cornice d'oro) e i suoi tre pulsanti grandi */
+.biglietto {
+  border: 1.5px solid transparent;
+  background: linear-gradient(#fbf8f2, #fbf8f2) padding-box, var(--oro-filetto) border-box;
+  box-shadow: 0 18px 40px rgb(20 19 17 / 0.08);
+}
+.azione {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 0.4rem;
+  min-height: 5.25rem;
+  padding: 0.75rem 0.25rem;
+  border-radius: 0.9rem;
+  border: 1px solid var(--color-paper-3);
+  background: var(--color-paper);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-align: center;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.9), 0 2px 6px rgb(20 19 17 / 0.07);
+  transition: border-color 0.25s, transform 0.15s;
+}
+.azione:hover { border-color: var(--color-gold-2); }
+.azione:active { transform: scale(0.97); }
+.azione.tile-oro { border-color: transparent; background: var(--oro-spazzolato); background-size: 250% 100%; background-position: 30% 50%; }
+.azione.tile-oro:hover { background-position: 90% 50%; }
+
+/* Preventivo: la busta di lavorazione di carta, con il bordo dentellato in cima e la scrittura a penna */
+.busta {
+  position: relative;
+  padding: 1.1rem 1.1rem 1rem;
+  border-radius: 4px;
+  background: #efe3c8;
+  color: #3a2f1c;
+  box-shadow: 0 12px 28px rgb(20 19 17 / 0.12);
+}
+.busta::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -6px;
+  height: 12px;
+  background: radial-gradient(circle at 7px 6px, var(--color-paper) 4px, transparent 4.5px) 0 0 / 14px 12px repeat-x;
+}
+@keyframes penna { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@media (prefers-reduced-motion: no-preference) { .penna { display: inline-block; animation: penna 0.6s ease-out; } }
+
+/* Spedizioni: il tratteggio d'oro che unisce le tappe del viaggio, e il cerchio con il filetto d'oro di ogni tappa */
+.tappa-ico {
+  border: 1.5px solid transparent;
+  background: linear-gradient(var(--color-paper), var(--color-paper)) padding-box, var(--oro-filetto) border-box;
+}
+.viaggio::before {
+  content: "";
+  position: absolute;
+  left: calc(1.5rem - 1px);
+  top: 1.5rem;
+  bottom: 1.5rem;
+  border-left: 2px dashed rgb(189 146 60 / 0.55);
+}
+
 /* Marche in scorrimento continuo */
 .marquee {
   animation: marquee 38s linear infinite;

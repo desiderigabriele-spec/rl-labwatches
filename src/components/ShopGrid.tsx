@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Tocca from "./pages/Tocca";
 import { brands, type Brand } from "@/data/brands";
 import type { Product } from "@/data/products";
 import { whatsappLink } from "@/data/site";
@@ -14,7 +15,9 @@ import BrandLogo from "./BrandLogo";
  */
 export function BrandNav({ current }: { current?: string }) {
   return (
-    <nav aria-label="Marche" className="grid grid-cols-3 gap-2 sm:grid-cols-6 sm:gap-3">
+    <nav aria-label="Marche">
+    <Tocca className="mb-3">Tocca una marca</Tocca>
+    <div className="grid grid-cols-3 gap-2 sm:grid-cols-6 sm:gap-3">
       {brands.map((b) => {
         const on = current === b.slug;
         // Patek Philippe ha la scritta sottile e piccola sotto la croce: un po' più grande per pareggiare il peso
@@ -25,14 +28,13 @@ export function BrandNav({ current }: { current?: string }) {
             // si resta sulla lista degli orologi: cambia la marca, non si torna in cima alla pagina
             href={`/shop/marca/${b.slug}#disponibili`}
             aria-current={on ? "page" : undefined}
-            className={`group flex h-[4.25rem] items-center justify-center rounded-sm border px-2 transition-colors duration-300 sm:h-24 ${
-              on ? "border-fg bg-fg text-gold-3" : "border-line bg-paper-2/60 text-fg/60 hover:border-fg/40 hover:text-fg"
-            }`}
+            className={`scelta !h-[4.25rem] !px-2 sm:!h-24 ${on ? "!text-gold-3" : "!text-fg/70 hover:!text-fg"}`}
           >
             <BrandLogo brand={b} className={`max-w-full ${size}`} />
           </Link>
         );
       })}
+    </div>
     </nav>
   );
 }
