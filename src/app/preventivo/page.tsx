@@ -16,7 +16,7 @@ export default function PreventivoPage() {
   return (
     <>
       <JsonLd data={breadcrumbLd([{ name: "Preventivo", path: "/preventivo" }])} />
-      <section className="mx-auto max-w-4xl px-4 pb-20 pt-32 sm:px-8 sm:pt-44">
+      <section className="mx-auto max-w-4xl px-4 pb-20 pt-36 sm:px-8 sm:pt-44">
         <Reveal>
           <nav aria-label="Percorso" className="mb-6 text-xs uppercase tracking-[0.2em] text-mute">
             <Link href="/" className="inline-block py-1.5 hover:text-gold">Home</Link> <span aria-hidden>/</span> Preventivo
