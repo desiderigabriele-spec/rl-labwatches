@@ -88,13 +88,13 @@ export default function ContactForm({ quote = false }: { quote?: boolean }) {
   }
 
   const field =
-    "mt-1 w-full border-b border-line bg-transparent py-3 text-fg outline-none transition-colors placeholder:text-mute/60 focus:border-gold";
+    "mt-2 w-full rounded-xl border border-paper-3 bg-[#fbf8f2] px-4 py-3 text-base text-fg shadow-[inset_0_1px_2px_rgb(20_19_17/0.05)] outline-none transition-colors placeholder:text-mute/60 focus:border-gold-2 focus:ring-2 focus:ring-gold-2/25";
 
   return (
-    <form onSubmit={submit} className="space-y-7">
+    <form onSubmit={submit} className="space-y-5">
       {/* campo trappola per lo spam: invisibile alle persone */}
       <input type="text" name="website" value={f.website} onChange={set("website")} tabIndex={-1} autoComplete="off" aria-hidden className="hidden" />
-      <div className="grid gap-7 sm:grid-cols-2">
+      <div className="grid gap-5 sm:grid-cols-2">
         <label className="block">
           <span className="eyebrow">Nome *</span>
           <input required className={field} value={f.name} onChange={set("name")} autoComplete="name" />

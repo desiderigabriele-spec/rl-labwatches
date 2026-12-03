@@ -5,13 +5,14 @@ import { brands } from "@/data/brands";
 import { services } from "@/data/services";
 import { whatsappLink } from "@/data/site";
 import { WhatsAppIcon } from "@/components/WhatsAppButton";
+import BrandLogo from "@/components/BrandLogo";
+import Tocca from "./Tocca";
 
 /**
  * Preventivo in tre passi brevi: che orologio è, cosa serve, come ti rispondo.
  * Invio con /api/contatto (email a Roberto); se l'invio diretto non è attivo si apre WhatsApp con tutto già scritto.
  * Le foto si mandano su WhatsApp (un tocco, messaggio già pronto).
  */
-const BRANDS = [...brands.map((b) => b.name), "Altra marca"];
 const NEEDS = [...services.filter((s) => s.slug !== "consegna-e-ritiro").map((s) => s.title), "Non so, da valutare"];
 
 export default function QuoteWizard() {
@@ -56,7 +57,6 @@ export default function QuoteWizard() {
     setState("idle");
   };
 
-  const chip = (on: boolean) => `rounded-full border px-4 py-2.5 text-sm transition-colors ${on ? "border-green bg-green text-cream" : "border-line bg-paper hover:border-gold"}`;
   const field = "mt-1.5 w-full rounded-xl border border-line bg-paper px-4 py-3 text-base text-fg outline-none placeholder:text-mute/60 focus:border-gold";
   const label = "text-xs font-semibold uppercase tracking-[0.2em] text-mute";
   const titles = ["Che orologio è?", "Cosa ti serve?", "Come ti rispondo"];
@@ -74,9 +74,32 @@ export default function QuoteWizard() {
     );
 
   return (
-    <div className="rounded-2xl border border-line bg-paper-2 p-6 sm:p-10">
-      <div className="flex items-baseline justify-between gap-4">
-        <p className="eyebrow">Passo {step + 1} di 3</p>
+    <div className="grid gap-6 lg:grid-cols-[1.35fr_0.65fr] lg:items-start lg:gap-10">
+    <div className="rounded-2xl border border-line bg-paper-2 p-5 sm:p-10">
+      {/* i tre passi come gli indici del quadrante, uniti da un filo d'oro che si riempie; si torna indietro toccandoli */}
+      <ol className="flex items-center" aria-label="Passi">
+        {titles.map((t, i) => (
+          <li key={t} className={`flex items-center ${i < 2 ? "flex-1" : ""}`}>
+            <button
+              type="button"
+              disabled={i >= step}
+              onClick={() => setStep(i)}
+              aria-current={i === step ? "step" : undefined}
+              aria-label={`Passo ${i + 1}: ${t}`}
+              className={`indice flex-none !cursor-default disabled:opacity-100 ${i <= step ? "is-on" : ""} ${i < step ? "!cursor-pointer" : ""}`}
+            >
+              {["I", "II", "III"][i]}
+            </button>
+            {i < 2 && (
+              <span aria-hidden className="mx-2 h-[3px] flex-1 overflow-hidden rounded-full bg-line">
+                <span className="block h-full bg-[image:var(--oro-spazzolato)] transition-[width] duration-500" style={{ width: step > i ? "100%" : "0%" }} />
+              </span>
+            )}
+          </li>
+        ))}
+      </ol>
+      <div className="mt-6 flex items-baseline justify-between gap-4">
+        <p className="eyebrow">Passo {["I", "II", "III"][step]} di III</p>
         {step > 0 && (
           <button type="button" onClick={() => setStep(step - 1)} className="text-sm text-mute underline underline-offset-2 hover:text-gold">
             Indietro
@@ -84,35 +107,40 @@ export default function QuoteWizard() {
         )}
       </div>
       <h2 className="mt-2 font-display text-4xl font-light">{titles[step]}</h2>
-      <div className="mt-4 h-[3px] overflow-hidden rounded-full bg-line">
-        <span className="block h-full bg-gold transition-[width] duration-500" style={{ width: `${((step + 1) / 3) * 100}%` }} />
-      </div>
 
       {step === 0 && (
-        <div className="mt-8">
-          <div className="flex flex-wrap gap-2" role="group" aria-label="Marca">
-            {BRANDS.map((b) => (
-              <button key={b} type="button" aria-pressed={brand === b} onClick={() => setBrand(b)} className={chip(brand === b)}>
-                {b}
+        <div className="mt-6">
+          <Tocca>Tocca la marca</Tocca>
+          <div className="mt-3 grid grid-cols-3 gap-2 sm:grid-cols-4 sm:gap-3 lg:grid-cols-4" role="group" aria-label="Marca">
+            {brands.map((b) => (
+              <button key={b.slug} type="button" aria-pressed={brand === b.name} aria-label={b.name} onClick={() => setBrand(b.name)} className="scelta !min-h-16 !px-2">
+                <BrandLogo brand={b} className={`max-w-full ${b.ratio > 3 ? "h-4 sm:h-5" : b.ratio < 1.5 || b.slug === "patek-philippe" ? "h-9" : "h-7"}`} />
               </button>
             ))}
+            <button type="button" aria-pressed={brand === "Altra marca"} onClick={() => setBrand("Altra marca")} className="scelta col-span-3 !min-h-12 sm:col-span-2 sm:!min-h-16">
+              Un&apos;altra marca
+            </button>
           </div>
           <label className="mt-6 block">
             <span className={label}>Modello o referenza (se lo sai)</span>
             <input value={model} onChange={(e) => setModel(e.target.value)} placeholder="Es. Submariner 16610" className={field} />
           </label>
-          <button type="button" disabled={!brand} onClick={() => setStep(1)} className="btn btn-solid mt-8 disabled:opacity-40">
-            Avanti →
-          </button>
+          {brand ? (
+            <button type="button" onClick={() => setStep(1)} className="btn-solid mt-8">
+              Avanti{brand !== "Altra marca" ? ` con ${brand}` : ""} <span aria-hidden>→</span>
+            </button>
+          ) : (
+            <p className="mt-8 inline-flex min-h-12 items-center rounded-full border border-dashed border-paper-3 px-5 text-sm text-mute">Scegli una marca per andare avanti</p>
+          )}
         </div>
       )}
 
       {step === 1 && (
         <div className="mt-8">
-          <p className="text-mute">{watch}</p>
-          <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="Intervento">
+          <Tocca>Tocca il lavoro che ti serve</Tocca>
+          <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-3" role="group" aria-label="Intervento">
             {NEEDS.map((n) => (
-              <button key={n} type="button" aria-pressed={need === n} onClick={() => { setNeed(n); setStep(2); }} className={chip(need === n)}>
+              <button key={n} type="button" aria-pressed={need === n} onClick={() => { setNeed(n); setStep(2); }} className="scelta !min-h-14 !justify-start text-left">
                 {n}
               </button>
             ))}
@@ -122,7 +150,6 @@ export default function QuoteWizard() {
 
       {step === 2 && (
         <form onSubmit={submit} noValidate className="mt-8 space-y-5">
-          <p className="text-mute">{watch} · {need}</p>
           <label className="block">
             <span className={label}>Raccontami il problema (facoltativo)</span>
             <textarea rows={3} value={f.message} onChange={(e) => setF({ ...f, message: e.target.value })} placeholder="Es. si ferma dopo un giorno, vetro graffiato…" className={`${field} resize-none`} />
@@ -158,5 +185,32 @@ export default function QuoteWizard() {
         </form>
       )}
     </div>
+    <Busta righe={[["Marca", brand === "Altra marca" ? "altra marca" : brand], ["Modello", model.trim()], ["Lavoro", need], ["Problema", f.message.trim()], ["Cliente", f.name.trim()]]} />
+    </div>
+  );
+}
+
+/**
+ * La busta di lavorazione che gli orologiai legano a ogni orologio: si compila a penna mentre rispondi.
+ * Alla fine è il riassunto di quello che arriva a Roberto.
+ */
+function Busta({ righe }: { righe: [string, string][] }) {
+  return (
+    <aside className="busta lg:sticky lg:top-28" aria-label="Riepilogo della richiesta">
+      <div className="flex justify-between border-b border-[#8a6a2a]/40 pb-2 text-[0.6875rem] uppercase tracking-[0.2em] text-[#7a5d22]">
+        <span>Busta di lavorazione</span>
+        <span>RL · Pistoia</span>
+      </div>
+      <dl className="mt-2 grid grid-cols-[auto_1fr] gap-x-3">
+        {righe.map(([k, v]) => (
+          <div key={k} className="contents">
+            <dt className="py-2 text-xs text-[#7a5d22]">{k}</dt>
+            <dd className="min-h-9 border-b border-dashed border-[#8a6a2a]/45 py-1.5 font-display text-lg italic leading-snug text-[#2a3a6b] [overflow-wrap:anywhere]">
+              {v ? <span className="penna">{v}</span> : <span className="text-[#2a3a6b]/25">…</span>}
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </aside>
   );
 }

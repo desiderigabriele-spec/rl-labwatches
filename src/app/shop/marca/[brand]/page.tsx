@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
+import Cercamelo from "@/components/pages/Cercamelo";
+import { works } from "@/data/works";
 import { notFound } from "next/navigation";
 import BrandEntrance from "@/components/BrandEntrance";
 import JsonLd from "@/components/JsonLd";
@@ -49,6 +52,10 @@ export default async function BrandPage({ params }: Props) {
   if (!b) notFound();
   const { products } = await getCatalogo();
   const list = products.filter((p) => p.brand.toLowerCase() === b.name.toLowerCase());
+  // lavori veri su questa marca (prima e dopo), un modello diverso per foto
+  const visti = new Set<string>();
+  const modello = (w: (typeof works)[number]) => w.watch.slice(b.name.length + 1).split(" ")[0];
+  const lavori = works.filter((w) => w.watch.startsWith(`${b.name} `) && !/^in\b/.test(modello(w)) && !visti.has(modello(w)) && visti.add(modello(w))).slice(0, 4);
   const crumbs = [
     { name: "Orologi", path: "/shop" },
     { name: b.name, path: `/shop/marca/${b.slug}` },
@@ -98,13 +105,13 @@ export default async function BrandPage({ params }: Props) {
         <div className="mb-14">
           <BrandNav current={b.slug} />
         </div>
-        {list.length ? <ShopFiltri products={list} senzaMarca /> : <EmptyBrand brand={b} />}
+        {list.length ? <ShopFiltri products={list} senzaMarca /> : MODELLI[b.slug] ? <Cercamelo brand={b} modelli={MODELLI[b.slug]} /> : <EmptyBrand brand={b} />}
       </section>
 
       {/* restauro della marca: la pagina serve anche a chi un orologio ce l'ha già */}
       <section className="border-t border-line bg-paper-2">
-        <div className="mx-auto grid max-w-7xl gap-10 px-4 py-16 sm:px-8 sm:py-20 md:grid-cols-[1.1fr_0.9fr] md:items-center">
-          <div>
+        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-8 sm:py-20">
+          <div className="max-w-3xl">
             <p className="eyebrow">Hai già un {b.name}?</p>
             <h2 className="mt-3 font-display text-4xl font-light sm:text-5xl">
               Restauro e revisione <em className="text-gold">{b.name}</em>
@@ -118,12 +125,29 @@ export default async function BrandPage({ params }: Props) {
               <Link href="/servizi" className="btn self-center">I lavori che faccio</Link>
             </div>
           </div>
-          {MODELLI[b.slug] && (
-            <div>
-              <p className="eyebrow">Passano spesso dal mio banco</p>
-              <ul className="mt-4 flex flex-wrap gap-2">
-                {MODELLI[b.slug].map((m) => (
-                  <li key={m} className="rounded-full border border-line bg-paper px-4 py-2 text-sm">{b.name} {m}</li>
+          {lavori.length > 0 && (
+            <div className="mt-14">
+              <div className="h-[3px] max-w-xs bg-[linear-gradient(90deg,var(--accento),transparent)]" style={{ "--accento": b.accent } as React.CSSProperties} aria-hidden />
+              <p className="eyebrow mt-5">Dal mio banco</p>
+              <h3 className="mt-2 font-display text-3xl font-light sm:text-4xl">
+                Lavori su <em className="text-gold">{b.name}</em>
+              </h3>
+              <p className="mt-2 text-mute">Foto vere del mio laboratorio: il cerchio piccolo è com&apos;era prima.</p>
+              <ul className="mt-8 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
+                {lavori.map((w) => (
+                  <li key={w.slug} className="overflow-hidden rounded-2xl border border-line bg-paper">
+                    <div className="relative aspect-square">
+                      <Image src={w.after} alt={`${w.watch} dopo il lavoro: ${w.job.toLowerCase()}`} fill sizes="(min-width: 1024px) 25vw, 50vw" className="object-cover" />
+                      <span className="absolute bottom-2 left-2 block h-[32%] w-[32%] overflow-hidden rounded-full border-2 border-paper shadow-[0_4px_12px_rgb(0_0_0/0.3)]">
+                        <Image src={w.before} alt={`${w.watch} prima del lavoro`} fill sizes="15vw" className="object-cover" />
+                      </span>
+                      <span className="absolute bottom-[calc(32%+0.75rem)] left-2 rounded-full bg-black/60 px-2 py-0.5 text-[0.625rem] uppercase tracking-[0.14em] text-cream">prima</span>
+                    </div>
+                    <div className="p-3 sm:p-4">
+                      <p className="font-display text-lg leading-tight sm:text-xl">{w.watch.replace(`${b.name} `, "")}</p>
+                      <p className="mt-1 text-sm leading-snug text-mute">{w.job}</p>
+                    </div>
+                  </li>
                 ))}
               </ul>
             </div>
