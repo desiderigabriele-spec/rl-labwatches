@@ -4,6 +4,7 @@ import { BrandNav } from "@/components/ShopGrid";
 import ShopFiltri from "@/components/ShopFiltri";
 import Showcase from "@/components/Showcase";
 import Certificato from "@/components/pages/Certificato";
+import ContoAllaRovescia from "@/components/pages/ContoAllaRovescia";
 import { WhatsAppIcon } from "@/components/WhatsAppButton";
 import { getCatalogo } from "@/data/catalogo";
 import { whatsappLink } from "@/data/site";
@@ -35,14 +36,18 @@ export default async function ShopPage() {
       <PageHero
         h1="Compravendita di orologi di lusso a Pistoia"
         title="Orologi aperti, controllati *e revisionati da me.*"
-        intro="Puoi chiedermi un modello preciso, o affidarmi il tuo da vendere."
+        intro={
+          <>
+            Puoi chiedermi un modello preciso, o affidarmi il tuo da vendere.
+            <ContoAllaRovescia />
+          </>
+        }
         crumbs={[{ name: "Orologi", path: "/shop" }]}
       />
       <Showcase
         eyebrow="In vetrina"
         title="Scegli la tua marca"
         intro="Ogni orologio in vetrina è aperto, controllato e revisionato da me. Vuoi vendere il tuo? Lo metto in vendita così com'è, oppure, se vuoi, prima lo restauro per aumentarne il valore."
-        listHref="#orologi"
       />
 
       {/* tutti gli orologi, con i filtri; finché non ci sono quelli veri, le schede di esempio (fuori da Google) */}
@@ -56,7 +61,7 @@ export default async function ShopPage() {
         {!reale && (
           <p className="mt-6 flex max-w-2xl items-start gap-3 rounded-2xl border border-gold-2/40 bg-[#fbf8f2] px-4 py-3 text-sm leading-relaxed text-fg/80 sm:px-5">
             <span className="teca-tag oro !static mt-0.5 flex-none">Esempio</span>
-            <span>Queste sono schede di esempio: così vedrai ogni orologio in vendita, con le foto, il prezzo e la scheda completa. I pezzi veri li carico a breve.</span>
+            <span>Queste sono schede di esempio: così vedrai ogni orologio in vendita, con le foto, il prezzo e la scheda completa. I pezzi veri arrivano a gennaio 2027.</span>
           </p>
         )}
         <div className="mt-10 mb-10 sm:mb-12">

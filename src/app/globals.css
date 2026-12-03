@@ -257,6 +257,32 @@ body {
   transition: color 0.3s;
 }
 .btn-link:hover { color: var(--color-gold); }
+/* scelta acquistare / vendere nel modulo d'avviso */
+.notify-pick {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  cursor: pointer;
+  border-radius: 0.8rem;
+  border: 1px solid rgb(243 238 229 / 0.2);
+  padding: 0.75rem 0.85rem;
+  font-size: 0.875rem;
+  color: rgb(243 238 229 / 0.8);
+  transition: border-color 0.25s ease, background-color 0.25s ease, color 0.25s ease;
+}
+.notify-pick.is-on { border-color: var(--color-gold-3); background: rgb(215 179 104 / 0.1); color: var(--color-cream); }
+.notify-pick:has(:focus-visible) { outline: 2px solid var(--color-gold-3); outline-offset: 2px; }
+.notify-tick {
+  display: grid;
+  place-items: center;
+  width: 1.1rem;
+  height: 1.1rem;
+  border-radius: 0.3rem;
+  border: 1px solid rgb(243 238 229 / 0.4);
+  font-size: 0.75rem;
+  color: var(--color-night);
+}
+.notify-pick.is-on .notify-tick { background: var(--color-gold-3); border-color: var(--color-gold-3); }
 /* tappe della vendita su fondo scuro */
 .sell-dark .sell-bead { box-shadow: 0 0 0 7px var(--color-night), 0 16px 24px -12px rgb(0 0 0 / 0.6); background: #111; }
 .sell-dark .sell-step.is-key .sell-bead { border-color: var(--color-gold-3); box-shadow: 0 0 0 7px var(--color-night), 0 0 0 8px var(--color-gold-3), 0 0 26px rgb(215 179 104 / 0.35); }
