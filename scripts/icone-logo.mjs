@@ -8,10 +8,10 @@ const pick = (name) => JSON.parse(ts.match(new RegExp(`${name} = (".*");`))[1]);
 const VB = ts.match(/LOGO_VIEWBOX = "([^"]+)"/)[1].split(" ").map(Number);
 const FULL = pick("LOGO_SVG");
 const MONO = pick("LOGO_MONOGRAM_SVG");
-const VERDE = "#141311"; // nero caldo della palette
-const CREMA = "#f3eee5";
+const VERDE = "#ffffff"; // fondo bianco
+const CREMA = "#141311"; // logo nero caldo della palette
 
-/** quadrato verde con il logo in crema al centro; `fill` = quota del lato occupata dal logo */
+/** quadrato bianco con il logo nero al centro; `fill` = quota del lato occupata dal logo */
 function quadrato(size, inner, fill) {
   const [x, y, w, h] = VB;
   const s = (size * fill) / Math.max(w, h);
