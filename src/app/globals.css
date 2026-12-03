@@ -111,6 +111,8 @@ body {
   transform: none;
   transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--rv-d, 0s) + var(--i, 0) * 60ms);
 }
+/* titoli: righe di lunghezza simile, mai una parola sola sull'ultima riga ("Restauro l'orologio / che hai.") */
+.st { text-wrap: balance; }
 /* fessura di SplitText: alta abbastanza per le code delle lettere, senza cambiare l'impaginazione */
 .split-slot {
   display: inline-block;
