@@ -763,26 +763,28 @@ body {
   overflow: hidden;
   isolation: isolate;
 }
-/* una striscia larga metà della sezione che attraversa lentamente il guilloché, su computer e telefono; solo uno
-   spostamento (lo fa la scheda grafica) e in pausa quando la sezione è fuori schermo */
+/* riflesso A: una striscia stretta e sfumata ai bordi (nessuna riga netta) attraversa il guilloché in diagonale, sempre
+   nello stesso verso, poi il fondo resta fermo per circa otto secondi. Parte e finisce fuori dal piè di pagina anche
+   sul telefono, dove il piè di pagina è alto e l'inclinazione sposta molto la cima rispetto al fondo. Solo uno
+   spostamento (lo fa la scheda grafica), in pausa quando la sezione è fuori schermo */
 .sheen::before {
   content: "";
   position: absolute;
-  top: 0;
-  bottom: 0;
+  top: -6%;
+  bottom: -6%;
   left: 0;
-  width: 50%;
+  width: 60%;
   z-index: -1;
   pointer-events: none;
-  background: linear-gradient(105deg, transparent 20%, rgba(255, 236, 190, 0.13) 50%, transparent 80%);
-  transform: translateX(55%);
+  background: linear-gradient(90deg, transparent 0, rgba(255, 236, 190, 0.05) 30%, rgba(255, 236, 190, 0.13) 50%, rgba(255, 236, 190, 0.05) 70%, transparent 100%);
+  transform: translateX(-190%) skewX(-10deg);
 }
 @media (prefers-reduced-motion: no-preference) {
-  .sheen::before { will-change: transform; animation: sheen 9s ease-in-out infinite alternate; }
+  .sheen::before { will-change: transform; animation: sheen 14s cubic-bezier(0.45, 0.05, 0.35, 1) 1s infinite; }
 }
 @keyframes sheen {
-  from { transform: translateX(-40%); }
-  to { transform: translateX(140%); }
+  0% { transform: translateX(-190%) skewX(-10deg); }
+  42%, 100% { transform: translateX(260%) skewX(-10deg); }
 }
 
 /* Marche in scorrimento continuo */
