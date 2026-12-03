@@ -43,7 +43,8 @@ export default function Home() {
               <h1 className="eyebrow">{site.owner}, orologiaio a Pistoia</h1>
             </Reveal>
             <p className="mt-5 font-display text-display font-light leading-[1.04] sm:text-6xl xl:text-7xl">
-              <SplitText text="Restauro l'orologio che hai." className="block" delay={0.1} />{" "}
+              {/* spazio non separabile: su telefono va a capo "Restauro l'orologio / che hai.", mai "hai." da solo */}
+              <SplitText text={"Restauro\u00a0l'orologio che hai."} className="block" delay={0.1} />{" "}
               <SplitText text="*Vendo quello che cerchi.*" className="block" delay={0.25} />
             </p>
             {/* su telefono il testo sta a sinistra, accanto al ritratto */}
