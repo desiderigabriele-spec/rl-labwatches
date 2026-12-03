@@ -4,10 +4,12 @@ import type { Product } from "@/data/products";
 import { caratteristiche, FASCE_DIAMETRO, FASCE_PREZZO, type Caratteristiche } from "@/data/filtri";
 import ProductCard from "./ProductCard";
 import Reveal from "./Reveal";
+import Tocca from "./pages/Tocca";
 
 /**
- * Filtri del negozio: scorciatoie a un tocco (marche più presenti, «Scatola e garanzia») e un pannello «Filtri»
- * dove si spuntano più valori insieme (Rolex o Tudor). I filtri attivi restano sempre in vista con la ✕.
+ * Filtri del negozio: scorciatoie a un tocco tutte in vista, anche sul telefono (marche più presenti, «Scatola e
+ * garanzia», i movimenti) e un pannello «Filtri» dove si scelgono più valori insieme (Rolex o Tudor), con i pulsanti
+ * + / ✓ come nel resto del sito. I filtri attivi restano sempre in vista con la ✕.
  * Un gruppo compare solo se tra gli orologi ci sono almeno due valori diversi.
  */
 type Chiave = "marca" | "prezzo" | "condizioni" | "corredo" | "movimento" | "materiale" | "diametro" | "genere";
@@ -77,12 +79,13 @@ export default function ShopFiltri({ products, senzaMarca = false }: { products:
     { k: "genere", nome: "Per", opzioni: valori(tutte, "genere").map((v) => ({ id: v, nome: v })) },
   ] as Menu[]).filter((m) => m.opzioni.length >= 2 || (scelti[m.k]?.length ?? 0) > 0);
 
-  // scorciatoie: le 4 marche con più orologi e «Scatola e garanzia»
+  // scorciatoie: le 4 marche con più orologi, «Scatola e garanzia» e i movimenti
   const conteggio = (k: Chiave, v: string) => tutte.filter((c) => c[k as keyof Caratteristiche] === v).length;
   const scorciatoie: { k: Chiave; id: string; nome: string }[] = [
     ...(senzaMarca ? [] : (menu.find((m) => m.k === "marca")?.opzioni ?? []).map((o) => ({ ...o, n: conteggio("marca", o.id) }))
       .sort((a, b) => b.n - a.n).slice(0, 4).map((o) => ({ k: "marca" as Chiave, id: o.id, nome: o.nome }))),
     ...(menu.find((m) => m.k === "corredo")?.opzioni.some((o) => o.id === "Scatola e garanzia") ? [{ k: "corredo" as Chiave, id: "Scatola e garanzia", nome: "Scatola e garanzia" }] : []),
+    ...(menu.find((m) => m.k === "movimento")?.opzioni ?? []).slice(0, 3).map((o) => ({ k: "movimento" as Chiave, id: o.id, nome: o.nome })),
   ];
 
   const ha = (k: Chiave, v: string) => scelti[k]?.includes(v) ?? false;
@@ -103,22 +106,21 @@ export default function ShopFiltri({ products, senzaMarca = false }: { products:
   const attivi = (Object.entries(scelti) as [Chiave, string[]][]).flatMap(([k, l]) => (l ?? []).map((v) => ({ k, v })));
   const azzera = () => { setScelti({}); setSoloDisponibili(true); };
   const parola = (n: number) => `${n} ${n === 1 ? "orologio" : "orologi"}`;
-  const pillola = "inline-flex min-h-10 shrink-0 items-center gap-2 whitespace-nowrap border px-4 text-sm transition-colors";
 
   return (
     <div>
       {products.length > 1 && (
-        <div className="mb-10 grid gap-4 border-y border-line py-5">
-          {/* scorciatoie a un tocco */}
-          <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:px-0">
-            <button type="button" onClick={() => setAperto(true)} aria-haspopup="dialog"
-              className={`${pillola} border-fg bg-fg text-paper hover:bg-green hover:border-green`}>
+        <div className="mb-8 grid gap-4 sm:mb-10">
+          {/* scorciatoie a un tocco: tutte in vista, niente da far scorrere */}
+          <Tocca>Tocca per filtrare</Tocca>
+          <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap" role="group" aria-label="Filtri veloci">
+            <button type="button" onClick={() => setAperto(true)} aria-haspopup="dialog" className="scelta !bg-fg !text-cream hover:!bg-night sm:!px-5">
               <svg viewBox="0 0 16 16" className="h-4 w-4" aria-hidden><path d="M2 4h12M4 8h8M6 12h4" stroke="currentColor" strokeWidth="1.5" fill="none" /></svg>
-              Filtri{attivi.length ? ` · ${attivi.length}` : ""}
+              Tutti i filtri{attivi.length ? ` · ${attivi.length}` : ""}
             </button>
             {scorciatoie.map((s) => (
-              <button key={s.k + s.id} type="button" aria-pressed={ha(s.k, s.id)} onClick={() => cambia(s.k, s.id)}
-                className={`${pillola} ${ha(s.k, s.id) ? "border-green bg-green text-cream" : "border-line bg-paper-2/60 text-fg hover:border-fg"}`}>
+              <button key={s.k + s.id} type="button" aria-pressed={ha(s.k, s.id)} onClick={() => cambia(s.k, s.id)} className="scelta sm:!px-5">
+                <span className="segno" aria-hidden />
                 {s.nome}
               </button>
             ))}
@@ -128,19 +130,19 @@ export default function ShopFiltri({ products, senzaMarca = false }: { products:
           {attivi.length > 0 && (
             <div className="flex flex-wrap items-center gap-2 text-sm">
               {attivi.map(({ k, v }) => (
-                <button key={k + v} type="button" onClick={() => cambia(k, v)} className="inline-flex min-h-8 items-center gap-2 border border-green px-3 text-green hover:bg-green hover:text-cream" aria-label={`Togli il filtro ${nomeDi(k, v)}`}>
-                  {nomeDi(k, v)} <span aria-hidden>✕</span>
+                <button key={k + v} type="button" onClick={() => cambia(k, v)} className="inline-flex min-h-9 items-center gap-2 rounded-full border border-gold-2 bg-[#fbf8f2] px-3.5 hover:bg-fg hover:text-cream" aria-label={`Togli il filtro ${nomeDi(k, v)}`}>
+                  {nomeDi(k, v)} <span aria-hidden className="text-gold-2">✕</span>
                 </button>
               ))}
-              <button type="button" onClick={azzera} className="ml-1 underline underline-offset-4 hover:text-gold">Azzera</button>
+              <button type="button" onClick={azzera} className="ml-1 min-h-9 underline underline-offset-4 hover:text-gold">Azzera</button>
             </div>
           )}
 
-          <div className="flex flex-wrap items-center justify-between gap-3 text-sm">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line pt-4 text-sm">
             <span className="text-mute" aria-live="polite">{parola(visibili.length)}</span>
             <label className="flex items-center gap-2">
               <span className="text-mute">Ordina</span>
-              <select className="h-10 border border-line bg-paper-2/60 px-2 text-sm text-fg focus:border-fg focus:outline-none" value={ordine} onChange={(e) => setOrdine(e.target.value)}>
+              <select className="h-10 rounded-xl border border-paper-3 bg-[#fbf8f2] px-3 text-sm text-fg focus:border-gold-2 focus:outline-none" value={ordine} onChange={(e) => setOrdine(e.target.value)}>
                 {ORDINI.map((o) => <option key={o.id} value={o.id}>{o.nome}</option>)}
               </select>
             </label>
@@ -151,38 +153,43 @@ export default function ShopFiltri({ products, senzaMarca = false }: { products:
       {/* pannello dei filtri: dal basso sul telefono, da destra sul computer */}
       {aperto && (
         <div className="fixed inset-0 z-[60] flex items-end justify-end sm:items-stretch" role="dialog" aria-modal="true" aria-label="Filtri">
-          <button type="button" className="absolute inset-0 bg-fg/40" aria-label="Chiudi i filtri" onClick={() => setAperto(false)} />
-          <div className="relative flex max-h-[88vh] w-full flex-col bg-paper sm:max-h-none sm:max-w-md">
+          <button type="button" className="absolute inset-0 bg-night/55 backdrop-blur-[3px]" aria-label="Chiudi i filtri" onClick={() => setAperto(false)} />
+          <div className="relative flex max-h-[88vh] w-full flex-col overflow-hidden rounded-t-2xl bg-paper shadow-[0_-12px_40px_rgb(0_0_0/0.25)] sm:max-h-none sm:max-w-md sm:rounded-none sm:rounded-l-2xl">
             <div className="flex items-center justify-between border-b border-line px-5 py-4">
-              <p className="font-display text-2xl">Filtri</p>
-              <button type="button" onClick={() => setAperto(false)} className="min-h-10 min-w-10 text-xl" aria-label="Chiudi">✕</button>
+              <div>
+                <p className="font-display text-2xl">Filtri</p>
+                <Tocca className="mt-1">Tocca uno o più valori</Tocca>
+              </div>
+              <button type="button" onClick={() => setAperto(false)} className="apri !h-11 !w-11 !text-lg" aria-label="Chiudi">✕</button>
             </div>
             <div className="flex-1 overflow-y-auto px-5 py-2">
               {ciSonoVenduti && (
-                <label className="flex min-h-12 cursor-pointer items-center justify-between gap-3 border-b border-line text-sm">
-                  Solo disponibili
-                  <input type="checkbox" className="h-5 w-5 accent-[var(--color-green)]" checked={soloDisponibili} onChange={(e) => setSoloDisponibili(e.target.checked)} />
-                </label>
+                <div className="border-b border-line py-4">
+                  <button type="button" aria-pressed={soloDisponibili} onClick={() => setSoloDisponibili((v) => !v)} className="scelta w-full !justify-start">
+                    <span className="segno" aria-hidden />
+                    Solo disponibili
+                  </button>
+                </div>
               )}
               {menu.map((m) => (
                 <fieldset key={m.k} className="border-b border-line py-4">
-                  <legend className="float-left mb-2 w-full text-xs uppercase tracking-[0.2em] text-mute">{m.nome}</legend>
-                  <div className="clear-both grid gap-1">
+                  <legend className="float-left mb-3 w-full text-xs font-medium uppercase tracking-[0.18em] text-gold">{m.nome}</legend>
+                  <div className="clear-both grid grid-cols-2 gap-2">
                     {m.opzioni.map((o) => {
                       const n = righe.filter(({ c }) => passa(c, { ...scelti, [m.k]: [o.id] }, soloDisponibili && ciSonoVenduti)).length;
                       return (
-                        <label key={o.id} className={`flex min-h-10 cursor-pointer items-center gap-3 text-sm ${n === 0 && !ha(m.k, o.id) ? "text-mute/60" : ""}`}>
-                          <input type="checkbox" className="h-5 w-5 accent-[var(--color-green)]" checked={ha(m.k, o.id)} onChange={() => cambia(m.k, o.id)} />
+                        <button key={o.id} type="button" aria-pressed={ha(m.k, o.id)} onClick={() => cambia(m.k, o.id)} className={`scelta !justify-start text-left ${n === 0 && !ha(m.k, o.id) ? "opacity-55" : ""}`}>
+                          <span className="segno" aria-hidden />
                           <span className="flex-1">{o.nome}</span>
-                          <span className="tag-mono text-xs text-mute">{n}</span>
-                        </label>
+                          <span className="text-xs opacity-60">{n}</span>
+                        </button>
                       );
                     })}
                   </div>
                 </fieldset>
               ))}
             </div>
-            <div className="grid grid-cols-[auto_1fr] gap-3 border-t border-line px-5 py-4">
+            <div className="grid grid-cols-[auto_1fr] gap-3 border-t border-line px-5 py-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
               <button type="button" onClick={azzera} className="btn">Azzera</button>
               <button type="button" onClick={() => setAperto(false)} className="btn btn-solid">Mostra {parola(visibili.length)}</button>
             </div>
@@ -191,7 +198,7 @@ export default function ShopFiltri({ products, senzaMarca = false }: { products:
       )}
 
       {visibili.length ? (
-        <div className="grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-2 gap-x-3 gap-y-10 sm:gap-x-6 lg:grid-cols-3 lg:gap-x-8 lg:gap-y-14">
           {visibili.map((p, i) => (
             <Reveal key={p.slug} delay={(i % 3) * 0.1}>
               <ProductCard product={p} />
@@ -199,7 +206,7 @@ export default function ShopFiltri({ products, senzaMarca = false }: { products:
           ))}
         </div>
       ) : (
-        <div className="border border-line bg-paper-2 px-6 py-14 text-center">
+        <div className="certificato relative rounded-2xl px-6 py-14 text-center">
           <p className="font-display text-3xl font-light">Nessun orologio con questi filtri.</p>
           <button type="button" onClick={azzera} className="btn mt-8">Azzera filtri</button>
         </div>

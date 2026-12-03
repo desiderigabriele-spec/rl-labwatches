@@ -4,7 +4,6 @@ import { BrandNav } from "@/components/ShopGrid";
 import ShopFiltri from "@/components/ShopFiltri";
 import Showcase from "@/components/Showcase";
 import Certificato from "@/components/pages/Certificato";
-import ContoAllaRovescia from "@/components/pages/ContoAllaRovescia";
 import { WhatsAppIcon } from "@/components/WhatsAppButton";
 import { getCatalogo } from "@/data/catalogo";
 import { whatsappLink } from "@/data/site";
@@ -36,21 +35,38 @@ export default async function ShopPage() {
       <PageHero
         h1="Compravendita di orologi di lusso a Pistoia"
         title="Orologi aperti, controllati *e revisionati da me.*"
-        intro={
-          <>
-            Puoi chiedermi un modello preciso, o affidarmi il tuo da vendere.
-            <ContoAllaRovescia />
-          </>
-        }
+        intro="Puoi chiedermi un modello preciso, o affidarmi il tuo da vendere."
         crumbs={[{ name: "Orologi", path: "/shop" }]}
       />
       <Showcase
         eyebrow="In vetrina"
         title="Scegli la tua marca"
         intro="Ogni orologio in vetrina è aperto, controllato e revisionato da me. Vuoi vendere il tuo? Lo metto in vendita così com'è, oppure, se vuoi, prima lo restauro per aumentarne il valore."
+        listHref="#orologi"
       />
 
-      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-8 sm:py-20">
+      {/* tutti gli orologi, con i filtri; finché non ci sono quelli veri, le schede di esempio (fuori da Google) */}
+      <section id="orologi" className="mx-auto max-w-7xl scroll-mt-24 px-4 py-16 sm:px-8 sm:py-20">
+        <Reveal>
+          <p className="eyebrow">Tutti gli orologi</p>
+          <h2 className="mt-3 font-display text-4xl font-light sm:text-5xl">
+            Scegli, guarda, <em className="text-gold">chiedimi.</em>
+          </h2>
+        </Reveal>
+        {!reale && (
+          <p className="mt-6 flex max-w-2xl items-start gap-3 rounded-2xl border border-gold-2/40 bg-[#fbf8f2] px-4 py-3 text-sm leading-relaxed text-fg/80 sm:px-5">
+            <span className="teca-tag oro !static mt-0.5 flex-none">Esempio</span>
+            <span>Queste sono schede di esempio: così vedrai ogni orologio in vendita, con le foto, il prezzo e la scheda completa. I pezzi veri li carico a breve.</span>
+          </p>
+        )}
+        <div className="mt-10 mb-10 sm:mb-12">
+          <BrandNav />
+        </div>
+        <ShopFiltri products={products} />
+      </section>
+
+      <section className="border-t border-line">
+        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-8 sm:py-20">
         <Reveal>
           <p className="eyebrow">Come compri da me</p>
           <h2 className="mt-3 font-display text-4xl font-light sm:text-5xl">
@@ -60,6 +76,7 @@ export default async function ShopPage() {
         <Reveal delay={0.06} className="mt-10">
           <Certificato items={PROMISE} />
         </Reveal>
+        </div>
       </section>
 
       <section className="guilloche bg-green-2 text-cream">
@@ -77,16 +94,6 @@ export default async function ShopPage() {
         </div>
       </section>
 
-      {/* la lista degli orologi compare solo quando ci sono quelli veri (fino ad allora erano esempi) */}
-      {reale && (
-        <section id="orologi" className="mx-auto max-w-7xl scroll-mt-24 px-4 py-20 sm:px-8">
-          <h2 className="mb-8 font-display text-4xl font-light sm:text-5xl">Tutti gli orologi</h2>
-          <div className="mb-12">
-            <BrandNav />
-          </div>
-          <ShopFiltri products={products} />
-        </section>
-      )}
     </>
   );
 }

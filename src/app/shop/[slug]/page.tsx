@@ -58,39 +58,53 @@ export default async function ProductPage({ params }: Props) {
     }),
   };
 
+  const chip = "inline-flex items-center rounded-full border border-line bg-[#fbf8f2] px-3 py-1 text-[0.8125rem] text-fg/75";
   return (
-    <section className="mx-auto max-w-7xl px-4 pt-36 pb-24 sm:px-8 sm:pt-44">
+    <section className="mx-auto max-w-7xl px-4 pb-20 pt-32 sm:px-8 sm:pb-24 sm:pt-40">
       {reale && <JsonLd data={productLd} />}
       <JsonLd data={breadcrumbLd([{ name: "Orologi", path: "/shop" }, { name: `${p.brand} ${p.name}`, path: `/shop/${p.slug}` }])} />
-      <Link href="/shop" className="text-xs uppercase tracking-[0.2em] text-mute hover:text-gold">← Tutti gli orologi</Link>
-      <div className="mt-10 grid gap-14 lg:grid-cols-2">
+      <Link href="/shop#orologi" className="scelta !min-h-10 !rounded-full !px-4 !text-[0.8125rem]">
+        <span aria-hidden>←</span> Tutti gli orologi
+      </Link>
+      <div className="mt-8 grid gap-10 lg:mt-10 lg:grid-cols-2 lg:gap-14">
         <Reveal>
           <ProductGallery name={`${p.brand} ${p.name}`} frames={frames} photos={photos} />
         </Reveal>
-        <Reveal delay={0.1} className="lg:pt-8">
-          <p className="eyebrow">{p.brand}</p>
-          <h1 className="mt-4 font-display text-5xl font-light sm:text-7xl">{p.name}</h1>
-          <div className="mt-5 flex flex-wrap gap-2 text-fg/65">
-            <span className="chip">Ref. {p.ref}</span>
-            <span className="chip">{p.year}</span>
-            {rigaSpecifiche(p) && <span className="chip">{rigaSpecifiche(p)}</span>}
-            <span className="chip">{p.condition}</span>
+        <Reveal delay={0.1} className="lg:pt-4">
+          <div className="flex flex-wrap items-center gap-3">
+            {p.esempio ? <span className="teca-tag oro !static">Scheda di esempio</span> : <p className="eyebrow">{p.brand}</p>}
           </div>
-          {/* prezzo chiaro e rassicurante: barrato, cifra grande, risparmio in euro, motivi di fiducia, un solo pulsante */}
-          <div className="mt-8 border-y border-line py-6">
-            {!p.sold && p.listPrice != null && <s className="tag-mono block text-base text-mute">{formatPrice(p.listPrice)}</s>}
-            <p className={`${p.price === null ? "font-display text-4xl" : "tag-mono text-4xl sm:text-display"} leading-tight ${p.sold ? "text-mute" : "text-green"}`}>{formatPrice(p.price)}</p>
+          <h1 className="mt-3 font-display text-5xl font-light leading-[1.05] sm:text-6xl">{p.name}</h1>
+          <div className="mt-5 flex flex-wrap gap-2">
+            <span className={chip}>Ref. {p.ref}</span>
+            <span className={chip}>{p.year}</span>
+            {rigaSpecifiche(p) && <span className={chip}>{rigaSpecifiche(p)}</span>}
+            {!p.esempio && <span className={chip}>{p.condition}</span>}
+          </div>
+          {/* prezzo chiaro e rassicurante, nel riquadro con il filetto d'oro: barrato, cifra grande, risparmio, fiducia, un pulsante */}
+          <div className="certificato relative mt-8 rounded-2xl p-5 sm:p-7">
+            {!p.sold && p.listPrice != null && <s className="block text-base text-mute">{formatPrice(p.listPrice)}</s>}
+            <p className={`font-display text-4xl leading-tight sm:text-5xl ${p.sold ? "text-mute" : "text-fg"}`}>{formatPrice(p.price)}</p>
             {!p.sold && p.listPrice != null && p.price != null && (
-              <p className="mt-3"><span className="bg-green px-2.5 py-1 text-xs uppercase tracking-[0.14em] text-cream">Risparmi {formatPrice(p.listPrice - p.price)}</span></p>
+              <p className="mt-3"><span className="teca-tag nero !static">Risparmi {formatPrice(p.listPrice - p.price)}</span></p>
             )}
             {!p.sold && (
-              <ul className="mt-5 grid gap-1.5 text-sm text-green">
-                {f.revisionato && <li>✓ Revisionato nel laboratorio di {site.owner.split(" ")[0]}</li>}
-                {(f.garanzia || f.corredo) && <li>✓ {[f.garanzia, f.corredo].filter(Boolean).join(" · ")}</li>}
-                <li>✓ Spedizione assicurata o ritiro a {site.address.city}</li>
+              <ul className="mt-5 grid gap-2 text-sm">
+                {f.revisionato && <li className="flex gap-2"><span aria-hidden className="text-gold-2">✓</span>Revisionato nel laboratorio di {site.owner.split(" ")[0]}</li>}
+                {(f.garanzia || f.corredo) && <li className="flex gap-2"><span aria-hidden className="text-gold-2">✓</span>{[f.garanzia, f.corredo].filter(Boolean).join(" · ")}</li>}
+                <li className="flex gap-2"><span aria-hidden className="text-gold-2">✓</span>Spedizione assicurata o ritiro a {site.address.city}</li>
               </ul>
             )}
-            {p.sold ? (
+            {p.esempio ? (
+              <div className="mt-6 grid gap-4 border-t border-line pt-5">
+                <p className="text-sm leading-relaxed text-mute">
+                  Questa è una scheda di esempio: così vedrai ogni orologio in vendita. Cerchi un modello preciso? Dimmelo: lo trovo, lo controllo in laboratorio e te lo propongo.
+                </p>
+                <a href={whatsappLink("Buongiorno Roberto, cerco un orologio: ")} target="_blank" rel="noopener noreferrer" className="btn-wa w-full sm:w-auto sm:self-start">
+                  <WhatsAppIcon className="h-5 w-5" /> Cercamelo su WhatsApp
+                </a>
+              </div>
+            ) : p.sold ? (
               <div className="mt-2 grid gap-4">
                 <p className="text-sm uppercase tracking-[0.2em] text-mute">Questo orologio è stato venduto.</p>
                 <a href={whatsappLink(`Buongiorno, ho visto che ${p.brand} ${p.name} è stato venduto: cerco un orologio simile.`)} target="_blank" rel="noopener noreferrer" className="btn self-start">
@@ -99,18 +113,19 @@ export default async function ProductPage({ params }: Props) {
               </div>
             ) : (
               <div className="mt-6 grid gap-3">
-                <a href={whatsappLink(`Buongiorno, vorrei informazioni su ${p.brand} ${p.name} (${p.ref}).`)} target="_blank" rel="noopener noreferrer" className="btn btn-solid w-full sm:w-auto sm:self-start">
-                  <WhatsAppIcon className="h-4 w-4" /> {p.price === null ? "Chiedi il prezzo su WhatsApp" : "Chiedi su WhatsApp"}
+                <a href={whatsappLink(`Buongiorno, vorrei informazioni su ${p.brand} ${p.name} (${p.ref}).`)} target="_blank" rel="noopener noreferrer" className="btn-wa w-full sm:w-auto sm:self-start">
+                  <WhatsAppIcon className="h-5 w-5" /> {p.price === null ? "Chiedi il prezzo su WhatsApp" : "Chiedi su WhatsApp"}
                 </a>
-                <a href={`mailto:${site.email}?subject=${subject}`} className="text-sm text-mute underline underline-offset-4 hover:text-gold">oppure scrivi un'email</a>
+                <a href={`mailto:${site.email}?subject=${subject}`} className="text-sm text-mute underline underline-offset-4 hover:text-gold">oppure scrivi un&apos;email</a>
               </div>
             )}
           </div>
-          <dl className="mt-10 divide-y divide-line border-y border-line text-sm">
+          <h2 className="eyebrow mt-10">Scheda tecnica</h2>
+          <dl className="mt-3 divide-y divide-line overflow-hidden rounded-2xl border border-line bg-[#fbf8f2] text-sm">
             {([["Marca", p.brand], ["Referenza", p.ref], ["Anno", p.year], ["Condizioni", p.condition], ...(p.details ?? [])] as [string, string][]).map(([k, v]) => (
-              <div key={k} className="flex justify-between gap-6 py-3.5">
+              <div key={k} className="flex justify-between gap-6 px-4 py-3 sm:px-5">
                 <dt className="text-mute">{k}</dt>
-                <dd className="tag-mono text-right">{v}</dd>
+                <dd className="text-right">{v}</dd>
               </div>
             ))}
           </dl>

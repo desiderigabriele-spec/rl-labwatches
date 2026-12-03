@@ -257,32 +257,6 @@ body {
   transition: color 0.3s;
 }
 .btn-link:hover { color: var(--color-gold); }
-/* scelta acquistare / vendere nel modulo d'avviso */
-.notify-pick {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  cursor: pointer;
-  border-radius: 0.8rem;
-  border: 1px solid rgb(243 238 229 / 0.2);
-  padding: 0.75rem 0.85rem;
-  font-size: 0.875rem;
-  color: rgb(243 238 229 / 0.8);
-  transition: border-color 0.25s ease, background-color 0.25s ease, color 0.25s ease;
-}
-.notify-pick.is-on { border-color: var(--color-gold-3); background: rgb(215 179 104 / 0.1); color: var(--color-cream); }
-.notify-pick:has(:focus-visible) { outline: 2px solid var(--color-gold-3); outline-offset: 2px; }
-.notify-tick {
-  display: grid;
-  place-items: center;
-  width: 1.1rem;
-  height: 1.1rem;
-  border-radius: 0.3rem;
-  border: 1px solid rgb(243 238 229 / 0.4);
-  font-size: 0.75rem;
-  color: var(--color-night);
-}
-.notify-pick.is-on .notify-tick { background: var(--color-gold-3); border-color: var(--color-gold-3); }
 /* tappe della vendita su fondo scuro */
 .sell-dark .sell-bead { box-shadow: 0 0 0 7px var(--color-night), 0 16px 24px -12px rgb(0 0 0 / 0.6); background: #111; }
 .sell-dark .sell-step.is-key .sell-bead { border-color: var(--color-gold-3); box-shadow: 0 0 0 7px var(--color-night), 0 0 0 8px var(--color-gold-3), 0 0 26px rgb(215 179 104 / 0.35); }
@@ -1574,3 +1548,50 @@ body {
 html[data-consenso] .rl-consent {
   display: none;
 }
+
+/* Compravendita: ogni orologio in una piccola teca, filetto d'oro e luce dall'alto, ombra morbida sotto l'orologio */
+.teca {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1rem;
+  border: 1.5px solid transparent;
+  background:
+    radial-gradient(ellipse 78% 58% at 50% 36%, #fffdf9 0%, #f7f1e6 52%, #e8decb 100%) padding-box,
+    var(--oro-filetto) border-box;
+  box-shadow: 0 12px 30px rgb(20 19 17 / 0.07);
+  transition: box-shadow 0.5s ease;
+}
+.teca::after {
+  content: "";
+  position: absolute;
+  left: 22%;
+  right: 22%;
+  bottom: 5%;
+  height: 7%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(20 19 17 / 0.22), transparent);
+  pointer-events: none;
+}
+.teca.con-foto::after { display: none; }
+.group:hover .teca,
+.group:focus-visible .teca { box-shadow: 0 20px 44px rgb(20 19 17 / 0.14); }
+.teca-tag {
+  position: absolute;
+  top: 0.6rem;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.6rem;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid var(--color-line);
+  background: rgb(251 248 242 / 0.95);
+  color: var(--color-fg);
+  font-size: 0.6875rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  line-height: 1;
+}
+.teca-tag.oro { background: var(--oro-spazzolato); border-color: transparent; }
+.teca-tag.nero { background: var(--color-fg); color: var(--color-cream); border-color: var(--color-fg); }
+@media (min-width: 640px) { .teca-tag { top: 0.85rem; font-size: 0.75rem; } }
