@@ -3,7 +3,7 @@ import Link from "next/link";
 import JsonLd from "@/components/JsonLd";
 import Reveal from "@/components/Reveal";
 import { EndCta } from "@/components/pages/Bits";
-import { GOOGLE_REVIEWS_URL, reviews } from "@/data/reviews";
+import { GOOGLE_REVIEWS_URL } from "@/data/reviews";
 import { breadcrumbLd, pageMeta, personLd } from "@/lib/seo";
 
 export const metadata = pageMeta({
@@ -61,7 +61,7 @@ export default function ChiSonoPage() {
           </div>
           <a href={GOOGLE_REVIEWS_URL} target="_blank" rel="noopener noreferrer" className="group">
             <p className="font-display text-5xl font-light text-gold-3">★★★★★</p>
-            <p className="mt-1 text-sm text-cream/80 group-hover:text-cream">{reviews.length} recensioni su Google · leggile</p>
+            <p className="mt-1 text-sm text-cream/80 group-hover:text-cream">Le recensioni su Google · leggile</p>
           </a>
           <div>
             <p className="font-display text-5xl font-light text-gold-3">Gratis</p>
