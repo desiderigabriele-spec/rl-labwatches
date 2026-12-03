@@ -5,7 +5,7 @@ import Viewer360 from "./Viewer360";
 import Loupe from "./Loupe";
 import { WatchPlaceholder } from "./ProductCard";
 
-/** Galleria della scheda orologio: vista a 360° (se presente) + foto */
+/** Galleria della scheda orologio, nella teca con il filetto d'oro: vista a 360° (se presente) + foto, miniature da toccare */
 export default function ProductGallery({ name, frames, photos }: { name: string; frames: string[]; photos: string[] }) {
   const has360 = frames.length > 0;
   const [view, setView] = useState<number>(has360 ? -1 : 0); // -1 = vista 360°
@@ -13,7 +13,7 @@ export default function ProductGallery({ name, frames, photos }: { name: string;
 
   return (
     <div>
-      <div className="relative aspect-square overflow-hidden border border-line bg-paper-2">
+      <div className={`teca aspect-square ${view === -1 && has360 ? "p-[6%]" : "con-foto"}`}>
         {view === -1 && has360 ? (
           <Viewer360 frames={frames} alt={name} />
         ) : photos[view] ? (
@@ -25,12 +25,12 @@ export default function ProductGallery({ name, frames, photos }: { name: string;
         )}
       </div>
       {thumbs.length > 1 && (
-        <p className="tag-mono mt-4 text-xs text-mute">
+        <p className="mt-4 text-xs uppercase tracking-[0.16em] text-gold">
           {String(thumbs.indexOf(view) + 1).padStart(2, "0")} / {String(thumbs.length).padStart(2, "0")} · {view === -1 ? "vista a 360°" : "galleria"}
         </p>
       )}
       {thumbs.length > 1 && (
-        <ul className="mt-4 flex flex-wrap gap-3">
+        <ul className="mt-3 flex flex-wrap gap-2 sm:gap-3">
           {thumbs.map((t) => (
             <li key={t}>
               <button
@@ -38,13 +38,13 @@ export default function ProductGallery({ name, frames, photos }: { name: string;
                 onClick={() => setView(t)}
                 aria-pressed={view === t}
                 aria-label={t === -1 ? "Vista a 360°" : `Foto ${t + 1}`}
-                className={`relative flex h-20 w-20 items-center justify-center overflow-hidden border bg-paper-2 transition-colors ${view === t ? "border-gold" : "border-line hover:border-gold/50"}`}
+                className="scelta !h-[4.5rem] !w-[4.5rem] overflow-hidden !p-0 sm:!h-20 sm:!w-20"
               >
                 {t === -1 ? (
                   <>
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={frames[0]} alt="" className="absolute inset-0 h-full w-full object-contain opacity-60" />
-                    <span className="relative font-display text-lg text-fg">360°</span>
+                    <span className="relative font-display text-lg">360°</span>
                   </>
                 ) : (
                   <Image src={photos[t]} alt="" fill sizes="80px" className="object-cover" />

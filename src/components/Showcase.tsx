@@ -7,13 +7,14 @@ import { brands, type Brand } from "@/data/brands";
 import BrandLogo from "./BrandLogo";
 import { openZoom } from "@/lib/zoomEntrance";
 import { CloseupPiece } from "./BoxPhoto";
-import NotifyDialog, { type Intent } from "./NotifyDialog";
+import { WhatsAppIcon } from "./WhatsAppButton";
+import { whatsappLink } from "@/data/site";
 
 /**
  * Vetrina: una fila di cofanetti, uno per marca, che scorre (da sola su computer, col dito su telefono) sotto un
  * faretto fermo al centro. Il cofanetto che passa sotto il faretto è in piena luce, gli altri in penombra.
- * Toccando un cofanetto l'orologio si ingrandisce (lib/zoomEntrance); toccandolo ancora, l'avviso di gennaio
- * (o la pagina della marca, quando la vetrina sarà aperta).
+ * Toccando un cofanetto l'orologio si ingrandisce (lib/zoomEntrance); toccandolo ancora, si entra nella pagina
+ * della marca con i suoi orologi.
  *
  * Perché scorra fluida anche su iPhone, la fila è "piatta": ogni cofanetto è una sola foto già composta
  * (scripts/vetrina-fila.mjs: foto ravvicinata, ombra e lancetta ferma già dentro) più due lancette piccole.
@@ -67,7 +68,6 @@ const Slot = memo(function Slot({
   k,
   copy = false,
   armed,
-  locked,
   onPick,
   onHover,
 }: {
@@ -77,7 +77,6 @@ const Slot = memo(function Slot({
   copy?: boolean;
   /** toccato: si monta la foto ravvicinata vera, quella che lib/zoomEntrance ingrandisce */
   armed: boolean;
-  locked: boolean;
   onPick: (k: number) => void;
   onHover: (k: number | null) => void;
 }) {
@@ -98,7 +97,7 @@ const Slot = memo(function Slot({
         onMouseLeave={() => onHover(null)}
         onFocus={() => onHover(k)}
         onBlur={() => onHover(null)}
-        aria-label={locked ? `${brand.name}: guarda l'orologio da vicino` : `${brand.name}: guarda gli orologi in vendita`}
+        aria-label={`${brand.name}: guarda gli orologi in vendita`}
         className="vet-box"
       >
         <span data-boxshot className="vet-shot">
@@ -187,7 +186,7 @@ function SellIcon({ kind }: { kind: IconKind }) {
 const SELL_STEPS: { img: string; icon: IconKind; title: string; text: string; badge?: string }[] = [
   { icon: "valuta", img: "/vendi/valutazione.webp", title: "Valutazione gratuita", text: "Mi mandi le foto o me lo porti: ti dico quanto vale oggi, e quanto può valere dopo." },
   { icon: "restauro", img: "/vendi/restauro.webp", title: "Restauro, se vuoi", text: "Puoi venderlo così com'è, oppure farlo restaurare prima: movimento, lucidatura, ricambi: ne aumenta il valore.", badge: "Solo da me" },
-  { icon: "vetrina", img: "/vendi/vetrina.webp", title: "In vetrina", text: "Foto curate e scheda completa sul sito, con la vetrina online da gennaio 2027." },
+  { icon: "vetrina", img: "/vendi/vetrina.webp", title: "In vetrina", text: "Foto curate e scheda completa nella vetrina del sito." },
   { icon: "canali", img: "/vendi/canali.webp", title: "Su ogni mio canale", text: "Lo promuovo su Instagram, su Facebook e sul sito, finché non trova il suo nuovo polso." },
 ];
 
@@ -202,19 +201,19 @@ const COPIES = 3;
 const SPEED = 0.032;
 
 export default function Showcase({
-  eyebrow = "Compravendita · vetrina da gennaio 2027",
+  eyebrow = "Compravendita",
   title = "",
-  intro = "Ogni orologio in vetrina è aperto, controllato e revisionato da me. Gli orologi in vendita arrivano a gennaio 2027. Vuoi vendere il tuo? Lo metto in vendita così com'è, oppure, se vuoi, prima lo restauro per aumentarne il valore.",
+  intro = "Ogni orologio in vetrina è aperto, controllato e revisionato da me. Vuoi vendere il tuo? Lo metto in vendita così com'è, oppure, se vuoi, prima lo restauro per aumentarne il valore.",
   cta,
-  locked = true,
+  listHref = "/shop#orologi",
 }: {
   eyebrow?: string;
   title?: string;
   intro?: string;
   /** pulsante in fondo alla vetrina, dentro la stessa sezione (stesso fondo e stessa trama) */
   cta?: React.ReactNode;
-  /** vetrina non ancora aperta (fino a gennaio 2027): il tocco sull'orologio apre l'avviso invece della marca */
-  locked?: boolean;
+  /** dove porta «Guarda gli orologi» (nella Compravendita è la lista più sotto) */
+  listHref?: string;
 }) {
   const items = brands;
   // una copia della fila: tutte le marche (l'invito a vendere è nella fascia "Vuoi vendere il tuo?" sotto)
@@ -231,11 +230,8 @@ export default function Showcase({
   const [reduced, setReduced] = useState(false);
   // cofanetto toccato: si monta la sua foto ravvicinata e parte l'ingrandimento
   const [entering, setEntering] = useState<number | null>(null);
-  const [notify, setNotify] = useState<{ open: boolean; brand?: string; watch?: Brand; image?: string; intent?: Intent }>({ open: false });
   const router = useRouter();
 
-  const openNotify = (o: { brand?: Brand; intent?: Intent } = {}) =>
-    setNotify({ open: true, brand: o.brand?.name, watch: o.brand, image: o.brand?.vicino?.src ?? (o.intent === "vendere" ? "/vendi/restauro.webp" : undefined), intent: o.intent });
   const href = (k: number) => `/shop/marca/${slots[k]?.slug}`;
 
   useEffect(() => setReduced(window.matchMedia("(prefers-reduced-motion: reduce)").matches), []);
@@ -292,17 +288,17 @@ export default function Showcase({
   };
   // scorrimento comandato da noi (marchio scelto): fino a questo istante non conta come scorrimento a mano
   const autoUntil = useRef(0);
-  const busy = entering !== null || notify.open;
+  const busy = entering !== null;
   const busyRef = useRef(busy);
   busyRef.current = busy;
 
-  // primo tocco: l'orologio si ingrandisce; toccandolo, l'avviso (fino a gennaio) o la marca
+  // primo tocco: l'orologio si ingrandisce; toccandolo, la pagina della marca
   const pick = (k: number) => {
     if (entering !== null) return;
     const b = slots[k];
-    if (!locked) router.prefetch(href(k));
-    // senza foto ravvicinata (o con "riduci movimento") niente ingrandimento: subito l'avviso o la marca
-    if (!b.vicino || !b.dial || reduced) return locked ? openNotify({ brand: b }) : router.push(href(k));
+    router.prefetch(href(k));
+    // senza foto ravvicinata (o con "riduci movimento") niente ingrandimento: subito la marca
+    if (!b.vicino || !b.dial || reduced) return router.push(href(k));
     pauseUntil.current = performance.now() + 6000;
     setEntering(k);
   };
@@ -332,7 +328,6 @@ export default function Showcase({
           href: href(k),
           go: (h) => router.push(h),
           onClose: () => setEntering(null),
-          onTap: locked ? () => openNotify({ brand: slots[k] }) : undefined,
         });
       if (!ok) setEntering(null);
     };
@@ -528,16 +523,14 @@ export default function Showcase({
           </div>
           <div>
             <p className="text-base leading-relaxed text-cream/65 sm:text-base">{intro}</p>
-            {locked && (
-              <div className="mt-6 flex items-center gap-2.5 sm:gap-3">
-                <button type="button" onClick={() => openNotify()} className="btn-gold">
-                  Avvisami quando apre <span aria-hidden>→</span>
-                </button>
-                <a href="#vendi" className="btn-gold btn-gold-quiet">
-                  Vendi il tuo
-                </a>
-              </div>
-            )}
+            <div className="mt-6 flex items-center gap-2.5 sm:gap-3">
+              <a href={listHref} className="btn-gold">
+                Guarda gli orologi <span aria-hidden>→</span>
+              </a>
+              <a href="#vendi" className="btn-gold btn-gold-quiet">
+                Vendi il tuo
+              </a>
+            </div>
           </div>
         </div>
       </div>
@@ -591,7 +584,7 @@ export default function Showcase({
           className="vet-strip"
         >
           {slots.map((b, k) => (
-            <Slot key={k} brand={b} k={k} copy={k < one.length || k >= one.length * 2} armed={entering === k} locked={locked} onPick={onPick} onHover={onHover} />
+            <Slot key={k} brand={b} k={k} copy={k < one.length || k >= one.length * 2} armed={entering === k} onPick={onPick} onHover={onHover} />
           ))}
         </div>
         <div aria-hidden className="vet-front">
@@ -612,34 +605,32 @@ export default function Showcase({
       </div>
 
       {/* chi vende: una fascia compatta sotto il ripiano, con le quattro tappe in piccolo */}
-      {locked && (
-        <div id="vendi" className="relative mx-auto mt-10 max-w-7xl scroll-mt-24 px-4 sm:mt-14 sm:px-8">
-          <div className="sell-band">
-            <div className="min-w-0">
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold-3">Vuoi vendere il tuo?</p>
-              <p className="mt-1.5 font-display text-2xl font-normal leading-tight sm:text-3xl sm:font-light">
-                Così com&apos;è, <em className="text-gold-3">o restaurato.</em>
-              </p>
-            </div>
-            <ol className="sell-mini" aria-label="Come funziona">
-              {SELL_STEPS.map((st) => (
-                <li key={st.title} className={st.badge ? "is-key" : ""}>
-                  <span className="sell-mini-bead">
-                    <SellIcon kind={st.icon} />
-                  </span>
-                  <span>{st.title}</span>
-                </li>
-              ))}
-            </ol>
-            <button type="button" onClick={() => openNotify({ intent: "vendere" })} className="btn-gold shrink-0">
-              Affidamelo <span aria-hidden>→</span>
-            </button>
+      <div id="vendi" className="relative mx-auto mt-10 max-w-7xl scroll-mt-24 px-4 sm:mt-14 sm:px-8">
+        <div className="sell-band">
+          <div className="min-w-0">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold-3">Vuoi vendere il tuo?</p>
+            <p className="mt-1.5 font-display text-2xl font-normal leading-tight sm:text-3xl sm:font-light">
+              Così com&apos;è, <em className="text-gold-3">o restaurato.</em>
+            </p>
           </div>
+          <ol className="sell-mini" aria-label="Come funziona">
+            {SELL_STEPS.map((st) => (
+              <li key={st.title} className={st.badge ? "is-key" : ""}>
+                <span className="sell-mini-bead">
+                  <SellIcon kind={st.icon} />
+                </span>
+                <span>{st.title}</span>
+              </li>
+            ))}
+          </ol>
+          <a href={whatsappLink("Buongiorno Roberto, vorrei vendere il mio orologio: ")} target="_blank" rel="noopener noreferrer" className="btn-gold shrink-0">
+            <WhatsAppIcon className="h-4 w-4" />
+            Affidamelo <span aria-hidden>→</span>
+          </a>
         </div>
-      )}
+      </div>
 
       {cta && <div className="relative mt-12 text-center sm:mt-16">{cta}</div>}
-      <NotifyDialog open={notify.open} brand={notify.brand} watch={notify.watch} image={notify.image} intent={notify.intent} onClose={() => setNotify((n) => ({ ...n, open: false }))} />
     </section>
   );
 }
