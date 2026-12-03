@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import JsonLd from "@/components/JsonLd";
 import Reveal from "@/components/Reveal";
+import StoryTimeline from "@/components/StoryTimeline";
 import { EndCta } from "@/components/pages/Bits";
 import { GOOGLE_REVIEWS_URL } from "@/data/reviews";
 import { breadcrumbLd, pageMeta, personLd } from "@/lib/seo";
@@ -13,7 +14,14 @@ export const metadata = pageMeta({
   path: "/chi-sono",
 });
 
-const STORY = [
+const NUMERI: { k: string; n?: string; u?: string; t: string; stelle?: boolean }[] = [
+  { k: "In famiglia", n: "40", u: "anni", t: "di orologeria in famiglia" },
+  { k: "Garanzia", n: "12", u: "mesi", t: "su ogni lavoro" },
+  { k: "Google", t: "Le recensioni dei clienti", stelle: true },
+  { k: "Preventivo", n: "Gratis", t: "la prima valutazione e il preventivo" },
+];
+
+const STORY: [string, string, string][] = [
   ["L'inizio", "La bottega di famiglia", "Mio padre era un abile restauratore e intarsiatore del legno: da lui ho imparato la pazienza e la cura per ogni dettaglio."],
   ["La scuola", "Il Liceo Artistico", "La manualità e la creatività mi hanno portato a specializzarmi nell'arte dei metalli."],
   ["La vocazione", "L'orologeria", "A rivelarmela è stato mio zio, orologiaio: in famiglia l'orologeria c'è da 40 anni. Da lì non ho più smesso."],
@@ -49,40 +57,55 @@ export default function ChiSonoPage() {
         </div>
       </section>
 
+      {/* i numeri come un quadrante: due per due sul telefono, divisi da due fili d'oro che si incrociano al centro come le
+          lancette; in fila sul computer, separati da fili verticali */}
       <section className="guilloche bg-green-2 text-cream">
-        <div className="mx-auto grid max-w-7xl gap-8 px-4 py-14 text-center sm:grid-cols-2 sm:px-8 lg:grid-cols-4">
-          <div>
-            <p className="font-display text-5xl font-light text-gold-3">40 anni</p>
-            <p className="mt-1 text-sm text-cream/80">di orologeria in famiglia</p>
-          </div>
-          <div>
-            <p className="font-display text-5xl font-light text-gold-3">12 mesi</p>
-            <p className="mt-1 text-sm text-cream/80">di garanzia su ogni lavoro</p>
-          </div>
-          <a href={GOOGLE_REVIEWS_URL} target="_blank" rel="noopener noreferrer" className="group">
-            <p className="font-display text-5xl font-light text-gold-3">★★★★★</p>
-            <p className="mt-1 text-sm text-cream/80 group-hover:text-cream">Le recensioni su Google · leggile</p>
-          </a>
-          <div>
-            <p className="font-display text-5xl font-light text-gold-3">Gratis</p>
-            <p className="mt-1 text-sm text-cream/80">la prima valutazione e il preventivo</p>
-          </div>
+        <div className="relative mx-auto grid max-w-7xl grid-cols-2 px-4 py-5 sm:px-8 lg:grid-cols-4 lg:py-10">
+          <span aria-hidden className="pointer-events-none absolute inset-y-8 left-1/2 w-px bg-gradient-to-b from-transparent via-gold-3/55 to-transparent lg:hidden" />
+          <span aria-hidden className="pointer-events-none absolute inset-x-6 top-1/2 h-px bg-gradient-to-r from-transparent via-gold-3/55 to-transparent lg:hidden" />
+          <span aria-hidden className="absolute left-1/2 top-1/2 z-[1] h-[7px] w-[7px] -translate-x-1/2 -translate-y-1/2 rotate-45 lg:hidden" style={{ background: "var(--oro-spazzolato)" }} />
+          {NUMERI.map((n, i) => {
+            const body = (
+              <>
+                <p className="eyebrow !text-gold-3">{n.k}</p>
+                {n.stelle ? (
+                  <p className="font-display text-2xl leading-[3.25rem] tracking-[0.18em] text-gold-3 sm:leading-[4rem]" aria-label="Cinque stelle">★★★★★</p>
+                ) : (
+                  <p className="font-display text-5xl font-light leading-none text-gold-3 sm:text-6xl">
+                    {n.n}
+                    {n.u ? <i className="ml-1.5 text-2xl text-cream/85">{n.u}</i> : null}
+                  </p>
+                )}
+                <p className="max-w-[13rem] text-sm leading-snug text-cream/75">
+                  {n.t}
+                  {n.stelle ? <> · <span className="border-b border-gold-3/50 text-gold-3 transition-colors group-hover:border-gold-3">leggile</span></> : null}
+                </p>
+              </>
+            );
+            const cls = "relative flex flex-col items-center justify-center gap-2.5 px-3 py-8 text-center lg:py-6";
+            const sep = i > 0 ? <span aria-hidden className="pointer-events-none absolute inset-y-4 left-0 hidden w-px bg-gradient-to-b from-transparent via-gold-3/50 to-transparent lg:block" /> : null;
+            return n.stelle ? (
+              <a key={n.k} href={GOOGLE_REVIEWS_URL} target="_blank" rel="noopener noreferrer" className={`group ${cls}`}>{sep}{body}</a>
+            ) : (
+              <div key={n.k} className={cls}>{sep}{body}</div>
+            );
+          })}
         </div>
       </section>
 
-      <section className="mx-auto grid max-w-7xl items-center gap-14 px-4 py-20 sm:px-8 lg:grid-cols-2">
-        <ol className="space-y-8 border-l border-gold/50 pl-6">
-          {STORY.map(([k, t, d], i) => (
-            <Reveal as="li" key={t} delay={i * 0.06}>
-                <p className="text-xs uppercase tracking-[0.2em] text-gold">{k}</p>
-                <h2 className="mt-1 font-display text-3xl font-light">{t}</h2>
-                <p className="mt-2 leading-relaxed text-mute">{d}</p>
-            </Reveal>
-          ))}
-        </ol>
-        <Reveal delay={0.1}>
+      {/* la storia: gli indici si accendono mentre scorri; sul computer la foto resta ferma accanto */}
+      <section className="mx-auto grid max-w-7xl items-start gap-14 px-4 py-20 sm:px-8 lg:grid-cols-[1.05fr_0.95fr] lg:gap-20">
+        <div>
+          <p className="eyebrow mb-8">Il mio percorso</p>
+          <StoryTimeline items={STORY}>
+            <div className="relative mt-6 aspect-[4/3] overflow-hidden rounded-2xl bg-paper-2 lg:hidden">
+              <Image src="/images/roberto-landi-orologiaio-al-lavoro.jpg" alt="Roberto Landi al banco da orologiaio" fill sizes="90vw" className="object-cover" />
+            </div>
+          </StoryTimeline>
+        </div>
+        <Reveal delay={0.1} className="hidden lg:sticky lg:top-28 lg:block">
           <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-paper-2">
-            <Image src="/images/roberto-landi-orologiaio-al-lavoro.jpg" alt="Roberto Landi al banco da orologiaio" fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" />
+            <Image src="/images/roberto-landi-orologiaio-al-lavoro.jpg" alt="Roberto Landi al banco da orologiaio" fill sizes="45vw" className="object-cover" />
           </div>
         </Reveal>
       </section>

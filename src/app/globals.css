@@ -787,6 +787,52 @@ body {
   42%, 100% { transform: translateX(260%) skewX(-10deg); }
 }
 
+/* Chi sono: la storia come gli indici di un quadrante. Un filo sottile collega un indice al successivo; quello d'oro
+   (StoryTimeline) si riempie scorrendo. Senza il JavaScript, o con "riduci movimento", fili e indici sono già tutti d'oro */
+.storia li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: calc(1.375rem - 0.5px);
+  top: 2.75rem;
+  bottom: -2.25rem;
+  width: 1px;
+  background: var(--color-line);
+}
+.storia:not(.is-live) li:not(:last-child)::after { background: rgb(189 146 60 / 0.6); }
+.storia-oro {
+  position: absolute;
+  left: calc(1.375rem - 1.5px);
+  top: 1.375rem;
+  width: 3px;
+  height: 0;
+  border-radius: 2px;
+  background: var(--oro-spazzolato);
+  z-index: 1;
+  pointer-events: none;
+  transition: height 0.25s linear;
+}
+.indice {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 9999px;
+  font-family: var(--font-display), serif;
+  font-size: 0.95rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--color-gold);
+  border: 1.5px solid transparent;
+  background: linear-gradient(var(--color-paper-2), var(--color-paper-2)) padding-box, var(--oro-filetto) border-box;
+  transition: color 0.4s ease, background 0.4s ease;
+}
+.indice.is-on {
+  color: #1b1712;
+  background: var(--oro-spazzolato) padding-box, var(--oro-spazzolato) border-box;
+}
+
 /* Marche in scorrimento continuo */
 .marquee {
   animation: marquee 38s linear infinite;
