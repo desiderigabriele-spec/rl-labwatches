@@ -1050,30 +1050,69 @@ body {
 /* ---------------------------------------------------------------------------------------------
    Chat dei contatti (Chat.tsx): pulsante fermo, pannello montato solo quando si apre
    --------------------------------------------------------------------------------------------- */
-/* pulsante fisso: bianco con il filetto d'oro che si muove piano (come il pannello); con il mouse si riempie d'oro */
+/* pulsante fisso: un tondo bianco con il filetto d'oro e l'icona. Ogni tanto si accende d'oro spazzolato (come i
+   bottoni principali) e a volte si allarga con "Contattami", poi torna tondo (Chat.tsx). Con il mouse si allarga. */
 .chat-fab {
   position: fixed;
   right: 1rem;
   bottom: calc(1rem + env(safe-area-inset-bottom));
   z-index: 50;
+  isolation: isolate;
   display: flex;
   align-items: center;
-  gap: 0.6rem;
-  height: 3.5rem;
-  padding: 0 1.35rem 0 1.1rem;
+  height: 3rem;
   border-radius: 999px;
   border: 1.5px solid transparent;
   background: linear-gradient(#fff, #fff) padding-box, var(--oro-filetto) border-box;
   background-size: 100% 100%, 250% 100%;
   color: var(--color-gold);
-  box-shadow: 0 12px 28px rgb(20 19 17 / 0.18);
-  transition: box-shadow 0.35s;
+  box-shadow: 0 8px 22px rgb(20 19 17 / 0.16);
+  transition: color 0.4s ease, box-shadow 0.4s ease;
 }
-.chat-fab span { font-size: 0.9375rem; font-weight: 600; letter-spacing: 0.04em; color: var(--color-fg); }
+.chat-fab-ico { display: grid; place-items: center; width: calc(3rem - 3px); height: 100%; flex: none; }
+.chat-fab-txt {
+  max-width: 0;
+  overflow: hidden;
+  opacity: 0;
+  white-space: nowrap;
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--color-fg);
+  transition: max-width 0.55s cubic-bezier(0.2, 0.8, 0.2, 1), padding 0.55s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.3s ease;
+}
+.chat-fab.is-wide .chat-fab-txt { max-width: 8rem; padding-right: 1.05rem; opacity: 1; transition-delay: 0s, 0s, 0.15s; }
+/* l'oro spazzolato che si accende e scorre, sotto icona e scritta */
+.chat-fab::after {
+  content: "";
+  position: absolute;
+  inset: -1.5px;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--oro-spazzolato);
+  background-size: 250% 100%;
+  background-position: 100% 50%;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  pointer-events: none;
+}
+.chat-fab.is-ping { color: var(--color-fg); box-shadow: 0 10px 26px rgb(120 90 30 / 0.3); }
+.chat-fab.is-ping::after { opacity: 1; animation: fab-luce 2.6s ease-in-out both; }
+@keyframes fab-luce {
+  from { background-position: 0% 50%; }
+  to { background-position: 100% 50%; }
+}
 @media (hover: hover) {
-  .chat-fab:hover { background: var(--oro-spazzolato) border-box; background-size: 250% 100%; color: var(--color-fg); }
+  .chat-fab:hover { color: var(--color-fg); }
+  .chat-fab:hover::after { opacity: 1; }
+  .chat-fab:hover .chat-fab-txt { max-width: 8rem; padding-right: 1.05rem; opacity: 1; }
+  .chat-fab[aria-expanded="true"]:hover .chat-fab-txt { max-width: 0; padding-right: 0; opacity: 0; }
 }
-@media (min-width: 640px) { .chat-fab { right: 1.5rem; } }
+.chat-fab:focus-visible { outline: 2px solid var(--color-gold); outline-offset: 3px; }
+@media (min-width: 640px) {
+  .chat-fab { right: 1.5rem; bottom: calc(1.5rem + env(safe-area-inset-bottom)); height: 3.25rem; }
+  .chat-fab-ico { width: calc(3.25rem - 3px); }
+}
 @keyframes filetto-bordo {
   from { background-position: 0 0, 0% 50%; }
   to { background-position: 0 0, 100% 50%; }
@@ -1081,29 +1120,12 @@ body {
 @media (prefers-reduced-motion: no-preference) {
   .chat-fab { animation: filetto-bordo 7s ease-in-out infinite alternate; }
 }
-.chat-invito {
-  position: fixed;
-  right: 1rem;
-  bottom: calc(5.25rem + env(safe-area-inset-bottom));
-  z-index: 40;
-  max-width: 15rem;
-  border: 1px solid var(--color-line);
-  border-radius: 1rem 1rem 0.35rem 1rem;
-  background: #fff;
-  padding: 0.75rem 1rem;
-  text-align: left;
-  font-size: 0.875rem;
-  line-height: 1.4;
-  color: var(--color-fg);
-  box-shadow: 0 14px 30px rgb(20 19 17 / 0.16);
-}
-@media (min-width: 640px) { .chat-invito { right: 1.5rem; } }
 /* pannello: carta avorio, filo d'oro sotto il nome */
 .chat-panel {
   position: fixed;
   left: 0.75rem;
   right: 0.75rem;
-  bottom: calc(5.5rem + env(safe-area-inset-bottom));
+  bottom: calc(4.75rem + env(safe-area-inset-bottom));
   z-index: 50;
   display: flex;
   flex-direction: column;
@@ -1116,7 +1138,7 @@ body {
   color: var(--color-fg);
   box-shadow: 0 30px 70px rgb(20 19 17 / 0.25), 0 2px 6px rgb(20 19 17 / 0.06);
 }
-@media (min-width: 640px) { .chat-panel { left: auto; right: 1.5rem; width: 23rem; } }
+@media (min-width: 640px) { .chat-panel { left: auto; right: 1.5rem; width: 23rem; bottom: calc(5.5rem + env(safe-area-inset-bottom)); } }
 .chat-foto {
   flex: none;
   width: 2.9rem;
@@ -1201,12 +1223,11 @@ body {
   .chat-panel { animation: chat-in 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), filetto-bordo 7s ease-in-out 0.25s infinite alternate; }
 }
 .chat-msg { animation: chat-in 0.25s ease both; }
-.chat-hint { animation: chat-in 0.4s ease both; }
 @keyframes chat-in {
   from { opacity: 0; transform: translateY(8px); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .chat-panel, .chat-msg, .chat-hint { animation: none; }
+  .chat-panel, .chat-msg { animation: none; }
 }
 
 /* fondo e piè di pagina cambiano subito */

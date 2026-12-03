@@ -59,7 +59,7 @@ export default async function ProductPage({ params }: Props) {
   };
 
   return (
-    <section className="mx-auto max-w-7xl px-4 pt-32 pb-24 sm:px-8 sm:pt-44">
+    <section className="mx-auto max-w-7xl px-4 pt-36 pb-24 sm:px-8 sm:pt-44">
       {reale && <JsonLd data={productLd} />}
       <JsonLd data={breadcrumbLd([{ name: "Orologi", path: "/shop" }, { name: `${p.brand} ${p.name}`, path: `/shop/${p.slug}` }])} />
       <Link href="/shop" className="text-xs uppercase tracking-[0.2em] text-mute hover:text-gold">← Tutti gli orologi</Link>

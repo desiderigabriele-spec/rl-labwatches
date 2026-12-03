@@ -42,7 +42,9 @@ function LineIcon({ d }: { d: string }) {
 export default function Chat() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
-  const [hint, setHint] = useState(false);
+  // richiamo: ogni tanto il tondo si accende d'oro (ping) e a volte si allarga con "Contattami" (wide)
+  const [ping, setPing] = useState(false);
+  const [wide, setWide] = useState(false);
   const [topic, setTopic] = useState<Topic | null>(null);
   const [watch, setWatch] = useState<string | null>(null);
   const [draft, setDraft] = useState("");
@@ -51,24 +53,36 @@ export default function Chat() {
 
   useEffect(() => setOpen(false), [pathname]);
 
-  // un invito discreto, una volta per visita, dopo qualche secondo
+  // il richiamo parte dopo qualche secondo e si ripete ogni 20 s, al massimo 6 volte; una volta su due si allarga.
+  // Si ferma per sempre (in questa visita) appena la chat è stata aperta; niente richiamo con "riduci movimento".
   useEffect(() => {
     let seen = false;
     try {
       seen = !!sessionStorage.getItem(SEEN);
     } catch {}
-    if (seen) return;
-    const show = window.setTimeout(() => setHint(true), 7000);
-    const hide = window.setTimeout(() => setHint(false), 15000);
-    return () => {
-      window.clearTimeout(show);
-      window.clearTimeout(hide);
+    if (seen || open || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setPing(false);
+      setWide(false);
+      return;
+    }
+    const timers: number[] = [];
+    let n = 0;
+    const cycle = () => {
+      if (n >= 6) return;
+      const largo = n % 2 === 0;
+      n++;
+      setPing(true);
+      if (largo) setWide(true);
+      timers.push(window.setTimeout(() => setPing(false), 2600));
+      if (largo) timers.push(window.setTimeout(() => setWide(false), 5200));
+      timers.push(window.setTimeout(cycle, 20000));
     };
-  }, []);
+    timers.push(window.setTimeout(cycle, 4500));
+    return () => timers.forEach((t) => window.clearTimeout(t));
+  }, [open]);
 
   useEffect(() => {
     if (!open) return;
-    setHint(false);
     try {
       sessionStorage.setItem(SEEN, "1");
     } catch {}
@@ -109,29 +123,26 @@ export default function Chat() {
 
   return (
     <>
-      {/* invito, una volta per visita */}
-      {hint && !open && (
-        <button type="button" onClick={() => setOpen(true)} className="chat-hint chat-invito">
-          Un orologio da sistemare, vendere o trovare? <span className="text-gold">Contattami qui.</span>
-        </button>
-      )}
-
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
         aria-controls="chat-roberto"
         aria-label={open ? "Chiudi" : "Contatta Roberto"}
-        className="chat-fab"
+        className={`chat-fab${ping && !open ? " is-ping" : ""}${wide && !open ? " is-wide" : ""}`}
       >
-        {open ? (
-          <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden>
-            <path d="M6 6l12 12M18 6 6 18" />
-          </svg>
-        ) : (
-          <ChatIcon className="h-[22px] w-[22px]" />
-        )}
-        <span>{open ? "Chiudi" : "Contattami"}</span>
+        <span className="chat-fab-ico">
+          {open ? (
+            <svg viewBox="0 0 24 24" className="h-[18px] w-[18px]" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" aria-hidden>
+              <path d="M6 6l12 12M18 6 6 18" />
+            </svg>
+          ) : (
+            <ChatIcon className="h-5 w-5" />
+          )}
+        </span>
+        <span className="chat-fab-txt" aria-hidden>
+          Contattami
+        </span>
       </button>
 
       {open && (

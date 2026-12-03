@@ -61,7 +61,7 @@ export default async function BrandPage({ params }: Props) {
       <style>{"body{background:var(--color-night)}"}</style>
       {/* apertura scura, in continuità con la vetrina */}
       {/* apertura compatta: il cofanetto piccolo e che cosa si trova in questa pagina */}
-      <section className="guilloche relative overflow-hidden bg-night pb-12 pt-32 text-cream sm:pb-16 sm:pt-44">
+      <section className="guilloche relative overflow-hidden bg-night pb-12 pt-36 text-cream sm:pb-16 sm:pt-44">
         <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_30%_0%,rgba(210,173,99,0.10),transparent_60%)]" />
         <div className="relative">
           <BrandEntrance slug={b.slug}>
