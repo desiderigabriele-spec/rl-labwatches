@@ -761,8 +761,8 @@ body {
   overflow: hidden;
   isolation: isolate;
 }
-/* una striscia larga metà della sezione (prima era un livello grande quattro volte la sezione): su telefono e
-   tablet resta ferma, con il mouse attraversa lentamente il guilloché */
+/* una striscia larga metà della sezione che attraversa lentamente il guilloché, su computer e telefono; solo uno
+   spostamento (lo fa la scheda grafica) e in pausa quando la sezione è fuori schermo */
 .sheen::before {
   content: "";
   position: absolute;
@@ -775,8 +775,8 @@ body {
   background: linear-gradient(105deg, transparent 20%, rgba(255, 236, 190, 0.13) 50%, transparent 80%);
   transform: translateX(55%);
 }
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .sheen::before { animation: sheen 9s ease-in-out infinite alternate; }
+@media (prefers-reduced-motion: no-preference) {
+  .sheen::before { will-change: transform; animation: sheen 9s ease-in-out infinite alternate; }
 }
 @keyframes sheen {
   from { transform: translateX(-40%); }
@@ -1050,62 +1050,36 @@ body {
 /* ---------------------------------------------------------------------------------------------
    Chat dei contatti (Chat.tsx): pulsante fermo, pannello montato solo quando si apre
    --------------------------------------------------------------------------------------------- */
-/* pulsante fisso: nero con il filetto d'oro (come i secondari); al passaggio si riempie d'oro */
+/* pulsante fisso: bianco con il filetto d'oro che si muove piano (come il pannello); con il mouse si riempie d'oro */
 .chat-fab {
   position: fixed;
   right: 1rem;
   bottom: calc(1rem + env(safe-area-inset-bottom));
   z-index: 50;
-  isolation: isolate;
   display: flex;
   align-items: center;
   gap: 0.6rem;
   height: 3.5rem;
-  padding: 0 1.4rem 0 1.15rem;
+  padding: 0 1.35rem 0 1.1rem;
   border-radius: 999px;
-  background: var(--color-fg);
-  color: var(--color-gold-3);
-  box-shadow: 0 14px 30px rgb(20 19 17 / 0.28);
-  transition: color 0.35s, box-shadow 0.35s;
+  border: 1.5px solid transparent;
+  background: linear-gradient(#fff, #fff) padding-box, var(--oro-filetto) border-box;
+  background-size: 100% 100%, 250% 100%;
+  color: var(--color-gold);
+  box-shadow: 0 12px 28px rgb(20 19 17 / 0.18);
+  transition: box-shadow 0.35s;
 }
-.chat-fab span { font-size: 0.875rem; font-weight: 600; letter-spacing: 0.06em; color: var(--color-cream); transition: color 0.35s; }
-.chat-fab::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  border-radius: inherit;
-  padding: 1.5px;
-  background: var(--oro-filetto);
-  background-size: 250% 100%;
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  pointer-events: none;
-}
-.chat-fab::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -2;
-  border-radius: inherit;
-  background: var(--oro-spazzolato);
-  background-size: 250% 100%;
-  opacity: 0;
-  transition: opacity 0.35s;
-}
-/* solo con il mouse: sul telefono il tocco lascerebbe il pulsante "acceso" */
+.chat-fab span { font-size: 0.9375rem; font-weight: 600; letter-spacing: 0.04em; color: var(--color-fg); }
 @media (hover: hover) {
-  .chat-fab:not(.is-open):hover,
-  .chat-fab:not(.is-open):hover span { color: var(--color-fg); }
-  .chat-fab:not(.is-open):hover::after { opacity: 1; }
+  .chat-fab:hover { background: var(--oro-spazzolato) border-box; background-size: 250% 100%; color: var(--color-fg); }
 }
-/* aperta: avorio, discreto, per non competere con il pannello */
-.chat-fab.is-open { background: var(--color-paper); color: var(--color-fg); box-shadow: 0 10px 24px rgb(20 19 17 / 0.18); }
-.chat-fab.is-open span { color: var(--color-fg); }
 @media (min-width: 640px) { .chat-fab { right: 1.5rem; } }
+@keyframes filetto-bordo {
+  from { background-position: 0 0, 0% 50%; }
+  to { background-position: 0 0, 100% 50%; }
+}
 @media (prefers-reduced-motion: no-preference) {
-  .chat-fab::before { animation: spazzolato 7s ease-in-out infinite alternate; }
+  .chat-fab { animation: filetto-bordo 7s ease-in-out infinite alternate; }
 }
 .chat-invito {
   position: fixed;
@@ -1115,7 +1089,7 @@ body {
   max-width: 15rem;
   border: 1px solid var(--color-line);
   border-radius: 1rem 1rem 0.35rem 1rem;
-  background: #fbf8f2;
+  background: #fff;
   padding: 0.75rem 1rem;
   text-align: left;
   font-size: 0.875rem;
@@ -1135,9 +1109,10 @@ body {
   flex-direction: column;
   max-height: min(36rem, calc(100dvh - 8rem));
   overflow: hidden;
-  border: 1px solid var(--color-line);
+  border: 1.5px solid transparent;
   border-radius: 1.25rem;
-  background: #fbf8f2;
+  background: linear-gradient(#fff, #fff) padding-box, var(--oro-filetto) border-box;
+  background-size: 100% 100%, 250% 100%;
   color: var(--color-fg);
   box-shadow: 0 30px 70px rgb(20 19 17 / 0.25), 0 2px 6px rgb(20 19 17 / 0.06);
 }
@@ -1150,7 +1125,7 @@ body {
   padding: 1.5px;
   background: var(--oro-filetto);
 }
-.chat-foto img { width: 100%; height: 100%; border-radius: 999px; object-fit: cover; background: var(--color-paper); border: 2px solid #fbf8f2; }
+.chat-foto img { width: 100%; height: 100%; border-radius: 999px; object-fit: cover; background: var(--color-paper); border: 2px solid #fff; }
 .chat-filo { height: 1px; margin: 0 1.25rem; background: linear-gradient(90deg, transparent, var(--color-gold-2), transparent); }
 .chat-quick {
   display: flex;
@@ -1222,6 +1197,9 @@ body {
   color: var(--color-gold-3);
 }
 .chat-panel { transform-origin: bottom right; animation: chat-in 0.25s cubic-bezier(0.2, 0.8, 0.2, 1); }
+@media (prefers-reduced-motion: no-preference) {
+  .chat-panel { animation: chat-in 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), filetto-bordo 7s ease-in-out 0.25s infinite alternate; }
+}
 .chat-msg { animation: chat-in 0.25s ease both; }
 .chat-hint { animation: chat-in 0.4s ease both; }
 @keyframes chat-in {

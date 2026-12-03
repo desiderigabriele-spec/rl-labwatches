@@ -122,7 +122,7 @@ export default function Chat() {
         aria-expanded={open}
         aria-controls="chat-roberto"
         aria-label={open ? "Chiudi" : "Contatta Roberto"}
-        className={`chat-fab${open ? " is-open" : ""}`}
+        className="chat-fab"
       >
         {open ? (
           <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden>

@@ -162,6 +162,13 @@ export default function Header() {
             Preventivo
           </Link>
         </div>
+        {/* filo d'oro sotto l'intestazione, solo in cima alla pagina: separa logo e contenuto; scorrendo lo sostituisce la sfocatura */}
+        <span
+          aria-hidden
+          className={`pointer-events-none absolute inset-x-4 bottom-0 h-px bg-gradient-to-r from-transparent to-transparent transition-opacity duration-500 sm:inset-x-8 ${
+            dark ? "via-cream/25" : "via-gold-2/55"
+          } ${scrolled || open ? "opacity-0" : ""}`}
+        />
       </div>
 
       {/* Menu: si apre "a iride" dall'icona in alto a sinistra, come un otturatore o un fondello che si svita */}

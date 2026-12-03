@@ -26,7 +26,7 @@ export default function ChiSonoPage() {
     <>
       <JsonLd data={breadcrumbLd([{ name: "Chi sono", path: "/chi-sono" }])} />
       <JsonLd data={personLd} />
-      <section className="relative overflow-hidden pt-32 sm:pt-40">
+      <section className="relative overflow-hidden pt-32 sm:pt-44">
         <div className="mx-auto grid max-w-7xl items-end gap-10 px-4 sm:px-8 lg:grid-cols-[1.15fr_0.85fr]">
           <Reveal className="pb-6 lg:pb-20">
             <nav aria-label="Percorso" className="mb-6 text-xs uppercase tracking-[0.2em] text-mute">
