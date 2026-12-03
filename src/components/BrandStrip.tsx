@@ -7,7 +7,7 @@ export default function BrandStrip() {
   const row = [...brands, ...brands];
   return (
     <section className="overflow-hidden border-t border-line py-24" aria-labelledby="marche-titolo">
-      <h2 id="marche-titolo" className="eyebrow text-center">Specializzato nei grandi marchi dell&apos;alta orologeria</h2>
+      <h2 id="marche-titolo" className="eyebrow mx-auto max-w-3xl px-6 text-center text-balance sm:px-8">Specializzato nei grandi marchi dell&apos;alta orologeria</h2>
       <div className="marquee mt-14 flex w-max">
         {[0, 1].map((k) => (
           <ul key={k} className="flex shrink-0 items-center" aria-hidden={k === 1}>
