@@ -21,7 +21,7 @@ export default function ContattiPage() {
   return (
     <>
       <JsonLd data={breadcrumbLd([{ name: "Contatti", path: "/contatti" }])} />
-      <section className="mx-auto max-w-7xl px-4 pb-12 pt-32 sm:px-8 sm:pt-40">
+      <section className="mx-auto max-w-7xl px-4 pb-12 pt-32 sm:px-8 sm:pt-44">
         <Reveal>
           <nav aria-label="Percorso" className="mb-6 text-xs uppercase tracking-[0.2em] text-mute">
             <Link href="/" className="inline-block py-1.5 hover:text-gold">Home</Link> <span aria-hidden>/</span> Contatti

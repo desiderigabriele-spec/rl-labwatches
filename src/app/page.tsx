@@ -36,7 +36,7 @@ export default function Home() {
         {/* filigrana del quadrante dietro il ritratto, con una luce più chiara che lo stacca dal fondo */}
         <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_74%_42%,rgba(255,251,240,0.9),rgba(255,251,240,0)_58%)]" />
         <Filigrana className="absolute right-[-38%] top-[18%] h-[min(120vw,640px)] w-auto opacity-[0.2] sm:right-[-14%] lg:right-[-6%] lg:top-[-6%] lg:h-[118%]" />
-        <div className="relative mx-auto grid max-w-7xl px-4 pt-20 sm:px-8 sm:pt-28 lg:min-h-[calc(100dvh-5rem)] lg:grid-cols-[1.3fr_0.7fr] lg:items-end lg:gap-4">
+        <div className="relative mx-auto grid max-w-7xl px-4 pt-32 sm:px-8 sm:pt-44 lg:min-h-[calc(100dvh-5rem)] lg:grid-cols-[1.3fr_0.7fr] lg:items-end lg:gap-4">
           <div className="relative z-10 lg:self-center lg:pb-16">
             <Reveal>
               {/* il titolo per Google è il sopratitolo; lo slogan grande sotto resta com'è */}
