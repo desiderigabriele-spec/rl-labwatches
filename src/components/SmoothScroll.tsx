@@ -1,6 +1,6 @@
 "use client";
 import { useEffect } from "react";
-import Lenis from "lenis";
+import type Lenis from "lenis";
 
 /**
  * Scorrimento morbido della pagina con la rotellina del mouse (disattivato con "riduci movimento").
@@ -13,17 +13,25 @@ export default function SmoothScroll() {
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
-    const lenis = new Lenis({ duration: 1.15, smoothWheel: true, anchors: { offset: -96 } });
-    (window as unknown as { __lenis?: Lenis }).__lenis = lenis;
+    // la libreria si scarica solo qui, con mouse o trackpad: i telefoni non la ricevono nemmeno
+    let lenis: Lenis | null = null;
     let raf = 0;
-    const loop = (t: number) => {
-      lenis.raf(t);
+    let stopped = false;
+    import("lenis").then(({ default: L }) => {
+      if (stopped) return;
+      const l = new L({ duration: 1.15, smoothWheel: true, anchors: { offset: -96 } });
+      lenis = l;
+      (window as unknown as { __lenis?: Lenis }).__lenis = l;
+      const loop = (t: number) => {
+        l.raf(t);
+        raf = requestAnimationFrame(loop);
+      };
       raf = requestAnimationFrame(loop);
-    };
-    raf = requestAnimationFrame(loop);
+    });
     return () => {
+      stopped = true;
       cancelAnimationFrame(raf);
-      lenis.destroy();
+      lenis?.destroy();
       delete (window as unknown as { __lenis?: Lenis }).__lenis;
     };
   }, []);

@@ -38,7 +38,7 @@ export default function FaqSearch() {
         value={q}
         onChange={(e) => setQ(e.target.value)}
         placeholder="Cerca: garanzia, spedizione, quanto costa…"
-        className="mt-8 w-full rounded-full border border-line bg-paper-2 px-5 py-3.5 text-base outline-none placeholder:text-mute/60 focus:border-gold"
+        className="mt-8 w-full rounded-full border border-line bg-paper-2 px-5 py-3.5 text-base outline-none placeholder:text-mute focus:border-gold"
       />
       <Tocca className="mt-6">Oppure tocca un argomento</Tocca>
       <div className="mt-3 grid grid-cols-4 gap-1.5 sm:gap-2 lg:grid-cols-8" role="group" aria-label="Argomenti">
@@ -53,7 +53,7 @@ export default function FaqSearch() {
         {list.map((f, i) => (
           <details key={f.q} className="group border-b border-line py-5 sm:py-6" open={i === 0 && !t && cat === "Tutte"}>
             <summary className="grid cursor-pointer list-none grid-cols-[2rem_1fr_auto] items-start gap-3 sm:grid-cols-[2.75rem_1fr_auto] sm:gap-4 [&::-webkit-details-marker]:hidden">
-              <span className="pt-1.5 font-display text-base text-gold-2 tabular-nums sm:text-lg">{String(faq.indexOf(f) + 1).padStart(2, "0")}</span>
+              <span className="pt-1.5 font-display text-base text-gold tabular-nums sm:text-lg">{String(faq.indexOf(f) + 1).padStart(2, "0")}</span>
               <h2 className="font-display text-2xl leading-tight sm:text-3xl">{f.q}</h2>
               <span className="apri mt-0.5 group-open:rotate-45 group-open:!bg-[image:var(--oro-spazzolato)] group-open:!text-fg" aria-hidden>+</span>
             </summary>

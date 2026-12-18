@@ -83,7 +83,7 @@ export default function ProductCard({ product: p }: { product: Product }) {
         </div>
         {!p.sold && f.riga && (
           <p className="mt-2 flex gap-1.5 text-xs leading-snug text-mute">
-            <span aria-hidden className="text-gold-2">✓</span>
+            <span aria-hidden className="text-gold">✓</span>
             {f.riga}
           </p>
         )}

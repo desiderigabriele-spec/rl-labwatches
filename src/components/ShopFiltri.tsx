@@ -130,8 +130,8 @@ export default function ShopFiltri({ products, senzaMarca = false }: { products:
           {attivi.length > 0 && (
             <div className="flex flex-wrap items-center gap-2 text-sm">
               {attivi.map(({ k, v }) => (
-                <button key={k + v} type="button" onClick={() => cambia(k, v)} className="inline-flex min-h-9 items-center gap-2 rounded-full border border-gold-2 bg-[#fbf8f2] px-3.5 hover:bg-fg hover:text-cream" aria-label={`Togli il filtro ${nomeDi(k, v)}`}>
-                  {nomeDi(k, v)} <span aria-hidden className="text-gold-2">✕</span>
+                <button key={k + v} type="button" onClick={() => cambia(k, v)} className="group inline-flex min-h-9 items-center gap-2 rounded-full border border-gold-2 bg-[#fbf8f2] px-3.5 hover:bg-fg hover:text-cream" aria-label={`Togli il filtro ${nomeDi(k, v)}`}>
+                  {nomeDi(k, v)} <span aria-hidden className="text-gold group-hover:text-gold-3">✕</span>
                 </button>
               ))}
               <button type="button" onClick={azzera} className="ml-1 min-h-9 underline underline-offset-4 hover:text-gold">Azzera</button>

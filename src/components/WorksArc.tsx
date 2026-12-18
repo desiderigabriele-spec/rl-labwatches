@@ -49,6 +49,9 @@ export default function WorksArc() {
   const touched = useRef(false);
   const [cur, setCur] = useState(0);
   const inView = useInView(stage, { amount: 0.4 });
+  // foto dei lavori montate solo con l'arco entro una schermata e mezza: con il solo lazy del browser partivano già
+  // durante il caricamento (sulle reti lente la soglia è di migliaia di pixel) e toglievano banda al ritratto
+  const nearby = useInView(stage, { once: true, margin: "150% 0px" });
   const reduced = useRef(false);
 
   const paint = useCallback(() => {
@@ -237,18 +240,18 @@ export default function WorksArc() {
               >
                 {/* stampa con il passe-partout avorio e il filo d'oro */}
                 <div className="absolute inset-0 overflow-hidden rounded-md border-[9px] border-paper bg-paper-2 shadow-[0_34px_60px_-26px_rgba(18,32,26,0.5),0_2px_6px_rgba(18,32,26,0.08)]">
-                  {near && (
+                  {near && nearby && (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img src={wk.after} srcSet={`${small(wk.after)} 480w, ${wk.after} 900w`} sizes="(min-width: 1024px) 340px, 60vw" loading="lazy" decoding="async" alt={`${wk.watch} dopo il lavoro: ${lower(wk.job)}`} draggable={false} className="pointer-events-none absolute inset-0 h-full w-full object-cover" />
                   )}
                   {front && (
                     <>
                       {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img data-before src={wk.before} srcSet={`${small(wk.before)} 480w, ${wk.before} 900w`} sizes="(min-width: 1024px) 340px, 60vw" loading="lazy" decoding="async" alt={`${wk.watch} prima del lavoro: ${lower(wk.job)}`} draggable={false} className="pointer-events-none absolute inset-0 h-full w-full object-cover" style={{ clipPath: "inset(0 50% 0 0)" }} />
+                      {nearby && <img data-before src={wk.before} srcSet={`${small(wk.before)} 480w, ${wk.before} 900w`} sizes="(min-width: 1024px) 340px, 60vw" loading="lazy" decoding="async" alt={`${wk.watch} prima del lavoro: ${lower(wk.job)}`} draggable={false} className="pointer-events-none absolute inset-0 h-full w-full object-cover" style={{ clipPath: "inset(0 50% 0 0)" }} />}
                       <span data-line aria-hidden className="absolute bottom-0 top-0 w-px bg-paper shadow-[0_0_0_1px_rgba(0,0,0,0.25)]" style={{ left: "50%" }}>
                         <span className="absolute left-1/2 top-1/2 grid h-9 w-9 -translate-x-1/2 -translate-y-1/2 cursor-ew-resize place-items-center rounded-full bg-fg text-paper shadow-lg">↔</span>
                       </span>
-                      <span aria-hidden className="pointer-events-none absolute bottom-2.5 left-2.5 rounded-full bg-paper/85 px-2.5 py-0.5 font-mono text-xs uppercase tracking-[0.2em] text-[#8a7350] backdrop-blur">
+                      <span aria-hidden className="pointer-events-none absolute bottom-2.5 left-2.5 rounded-full bg-paper/95 px-2.5 py-0.5 font-mono text-xs uppercase tracking-[0.2em] text-gold backdrop-blur">
                         Prima
                       </span>
                       <span aria-hidden className="pointer-events-none absolute bottom-2.5 right-2.5 rounded-full bg-paper/85 px-2.5 py-0.5 font-mono text-xs uppercase tracking-[0.2em] text-green backdrop-blur">

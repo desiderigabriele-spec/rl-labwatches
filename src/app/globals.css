@@ -85,7 +85,8 @@ body {
 }
 
 .gold-text {
-  background: linear-gradient(100deg, #8f6f26 0%, var(--color-gold-2) 45%, #8f6f26 90%);
+  /* centro più scuro di gold-2: anche il punto più chiaro arriva a 3:1 sull'avorio (titoli grandi) */
+  background: linear-gradient(100deg, #8f6f26 0%, #a37f33 45%, #8f6f26 90%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -1480,7 +1481,7 @@ body {
   font-size: 1rem;
   color: var(--color-fg);
 }
-.chat-campo::placeholder { color: rgb(95 90 82 / 0.75); }
+.chat-campo::placeholder { color: var(--color-mute); }
 .chat-campo:focus { border-color: var(--color-gold-2); outline: none; }
 .chat-invia {
   height: 2.75rem;
@@ -1574,6 +1575,39 @@ body {
 html[data-consenso] .rl-consent {
   display: none;
 }
+/* barra dei cookie in basso. Finché c'è (html senza data-consenso) --rl-dock è la sua altezza: qui una stima per il
+   primo disegno, poi la misura vera da Consent.tsx. Chat, "torna su" e fondo pagina salgono sopra: niente resta coperto */
+html:not([data-consenso]) {
+  --rl-dock: calc(4.75rem + env(safe-area-inset-bottom));
+}
+@media (min-width: 640px) {
+  html:not([data-consenso]) { --rl-dock: calc(3.75rem + env(safe-area-inset-bottom)); }
+}
+html:not([data-consenso]) body { padding-bottom: var(--rl-dock); }
+html:not([data-consenso]) .chat-fab { bottom: calc(var(--rl-dock) + 0.75rem); }
+html:not([data-consenso]) .chat-panel {
+  bottom: calc(var(--rl-dock) + 4.75rem);
+  max-height: min(36rem, calc(100dvh - 8rem - var(--rl-dock)));
+}
+/* Accetta e Rifiuta: identici (stesso peso visivo), filetto oro su nero, fermi: niente luce animata */
+.rl-consent-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 5rem;
+  min-height: 2.5rem;
+  padding: 0 0.9rem;
+  border: 1px solid var(--color-gold-3);
+  border-radius: 999px;
+  color: var(--color-cream);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+.rl-consent-btn:hover { background: var(--color-gold-3); color: var(--color-night); }
+.rl-consent-btn:focus-visible { outline: 2px solid var(--color-gold-3); outline-offset: 2px; }
 
 /* Compravendita: ogni orologio in una piccola teca, filetto d'oro e luce dall'alto, ombra morbida sotto l'orologio */
 .teca {

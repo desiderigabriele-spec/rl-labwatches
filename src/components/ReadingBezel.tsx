@@ -61,7 +61,7 @@ export default function ReadingBezel({ variant = "floating" }: { variant?: "floa
       className={`${
         variant === "header"
           ? "relative grid h-10 w-10 lg:hidden"
-          : "fixed bottom-6 left-6 z-40 hidden h-14 w-14 border border-line bg-paper/90 shadow-lg backdrop-blur lg:grid"
+          : "fixed bottom-[calc(1.5rem+var(--rl-dock,0px))] left-6 z-40 hidden h-14 w-14 border border-line bg-paper/90 shadow-lg backdrop-blur lg:grid"
       } place-items-center rounded-full transition-all duration-500 ${show ? "opacity-100" : `pointer-events-none opacity-0 ${variant === "header" ? "scale-75" : "translate-y-3"}`}`}
     >
       <svg viewBox="0 0 48 48" className="absolute inset-0.5 -rotate-90" aria-hidden>
