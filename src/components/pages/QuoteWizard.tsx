@@ -57,7 +57,7 @@ export default function QuoteWizard() {
     setState("idle");
   };
 
-  const field = "mt-1.5 w-full rounded-xl border border-line bg-paper px-4 py-3 text-base text-fg outline-none placeholder:text-mute/60 focus:border-gold";
+  const field = "mt-1.5 w-full rounded-xl border border-line bg-paper px-4 py-3 text-base text-fg outline-none placeholder:text-mute focus:border-gold";
   const label = "text-xs font-semibold uppercase tracking-[0.2em] text-mute";
   const titles = ["Che orologio è?", "Cosa ti serve?", "Come ti rispondo"];
 

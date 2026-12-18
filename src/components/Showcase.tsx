@@ -67,6 +67,7 @@ const Slot = memo(function Slot({
   k,
   copy = false,
   armed,
+  show,
   locked,
   onPick,
   onHover,
@@ -77,6 +78,8 @@ const Slot = memo(function Slot({
   copy?: boolean;
   /** toccato: si monta la foto ravvicinata vera, quella che lib/zoomEntrance ingrandisce */
   armed: boolean;
+  /** foto, lancette e fascio montati solo con la vetrina vicina (vedi `shots` in Showcase) */
+  show: boolean;
   locked: boolean;
   onPick: (k: number) => void;
   onHover: (k: number | null) => void;
@@ -88,7 +91,7 @@ const Slot = memo(function Slot({
         <span className="vet-own-halo" />
         <span className="vet-own-lamp" />
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/vetrina/fila/fascio.webp" alt="" draggable={false} decoding="async" fetchPriority="low" className="vet-own-beam" />
+        {show && <img src="/vetrina/fila/fascio.webp" alt="" draggable={false} decoding="async" fetchPriority="low" className="vet-own-beam" />}
       </span>
       <button
         type="button"
@@ -105,8 +108,8 @@ const Slot = memo(function Slot({
           {brand.vetrina ? (
             <>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={FILA(brand)} alt={`Cofanetto ${brand.name}`} width={840} height={1200} draggable={false} decoding="async" fetchPriority="low" className="vet-photo" />
-              <StripHands brand={brand} />
+              {show && <img src={FILA(brand)} alt={`Cofanetto ${brand.name}`} width={840} height={1200} draggable={false} decoding="async" fetchPriority="low" className="vet-photo" />}
+              {show && <StripHands brand={brand} />}
               {armed && <CloseupPiece brand={brand} run eager />}
             </>
           ) : (
@@ -121,15 +124,17 @@ const Slot = memo(function Slot({
       {/* targhetta sotto il ripiano */}
       <span className="vet-plate">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src={LOGO_CHIARO(brand)}
-          alt={brand.name}
-          draggable={false}
-          decoding="async"
-          fetchPriority="low"
-          className={brand.ratio > 3 ? "h-4 lg:h-6" : "h-8 lg:h-12"}
-          style={{ aspectRatio: `${brand.ratio}` }}
-        />
+        {show && (
+          <img
+            src={LOGO_CHIARO(brand)}
+            alt={brand.name}
+            draggable={false}
+            decoding="async"
+            fetchPriority="low"
+            className={brand.ratio > 3 ? "h-4 lg:h-6" : "h-8 lg:h-12"}
+            style={{ aspectRatio: `${brand.ratio}` }}
+          />
+        )}
       </span>
     </div>
   );
@@ -224,6 +229,9 @@ export default function Showcase({
   // i faretti si accendono quando la vetrina arriva sullo schermo
   const inView = useInView(ref, { once: true, amount: 0.25 });
   const visible = useInView(ref, { amount: 0.05 }); // scorre e le lancette girano solo con la vetrina sullo schermo
+  // foto della fila: non nell'HTML (partirebbero insieme al ritratto, che è l'elemento LCP, e ai file JS), montate dopo
+  // l'idratazione con la vetrina entro una schermata e mezza; useWarm qui sotto le ha già messe in cache
+  const shots = useInView(ref, { once: true, margin: "150% 0px" });
   // cofanetti, lancette e loghi: in cache quando la vetrina è a due schermate e mezzo, così all'arrivo sono già lì
   useWarm(WARM_VETRINA, ref, { idle: false, margin: "250% 0px" });
   const [center, setCenter] = useState(-1); // cofanetto sotto il faretto
@@ -503,9 +511,10 @@ export default function Showcase({
   const near = hover ?? center;
   useEffect(() => {
     const b = slots[near];
-    if (b?.vicino) warmSoon([b.vicino.src]);
+    // solo con la vetrina sullo schermo: al caricamento della home la foto ravvicinata (150 KB) non serve ancora
+    if (b?.vicino && inView) warmSoon([b.vicino.src]);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [near]);
+  }, [near, inView]);
 
   const title2 = title || null;
 
@@ -566,7 +575,7 @@ export default function Showcase({
           ))}
           <span className="vet-halo vet-light" />
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/vetrina/fila/fascio.webp" alt="" draggable={false} fetchPriority="low" className="vet-beam vet-light" />
+          {shots && <img src="/vetrina/fila/fascio.webp" alt="" draggable={false} fetchPriority="low" className="vet-beam vet-light" />}
           <span className="vet-dust vet-light">
             <i />
             <i />
@@ -591,7 +600,7 @@ export default function Showcase({
           className="vet-strip"
         >
           {slots.map((b, k) => (
-            <Slot key={k} brand={b} k={k} copy={k < one.length || k >= one.length * 2} armed={entering === k} locked={locked} onPick={onPick} onHover={onHover} />
+            <Slot key={k} brand={b} k={k} copy={k < one.length || k >= one.length * 2} armed={entering === k} show={shots} locked={locked} onPick={onPick} onHover={onHover} />
           ))}
         </div>
         <div aria-hidden className="vet-front">

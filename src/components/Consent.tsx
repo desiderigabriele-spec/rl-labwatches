@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { CONSENT_KEY } from "@/lib/consenso";
 
 /**
@@ -90,6 +90,7 @@ export function openConsent() {
 
 export default function Consent() {
   const [show, setShow] = useState(true);
+  const bar = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const v = read();
     if (v === "si") loadStats();
@@ -102,9 +103,27 @@ export default function Consent() {
     return () => window.removeEventListener("rl-consenso", reopen);
   }, []);
 
+  // l'altezza vera della barra (testo a capo, zona sicura dell'iPhone) in --rl-dock su <html>:
+  // chat, "torna su" e fondo pagina stanno sopra la barra (vedi globals.css). Senza ResizeObserver resta la stima del CSS.
+  useEffect(() => {
+    const el = bar.current;
+    if (!show || !el || typeof ResizeObserver === "undefined") return;
+    const root = document.documentElement;
+    const ro = new ResizeObserver(() => {
+      if (el.offsetHeight) root.style.setProperty("--rl-dock", `${el.offsetHeight}px`);
+    });
+    ro.observe(el);
+    return () => {
+      ro.disconnect();
+      root.style.removeProperty("--rl-dock");
+    };
+  }, [show]);
+
   const choose = (v: "si" | "no") => {
     const before = read();
     write(v);
+    // da qui il CSS sa che la barra non c'è più: chat, "torna su" e fondo pagina tornano giù
+    document.documentElement.setAttribute("data-consenso", "");
     setShow(false);
     if (v === "si") loadStats();
     // revoca dopo un consenso: gli script già caricati si tolgono solo ricaricando la pagina
@@ -114,24 +133,27 @@ export default function Consent() {
   if (!show) return null;
   return (
     <div
-      role="dialog"
+      ref={bar}
+      role="region"
       aria-label="Cookie di statistica"
-      className="rl-consent fixed inset-x-3 bottom-[calc(96px+env(safe-area-inset-bottom))] z-[45] mx-auto max-w-lg rounded-2xl border border-gold-3/30 bg-night/95 p-4 text-cream shadow-[0_20px_50px_rgba(0,0,0,0.45)] sm:bottom-6 sm:left-6 sm:right-auto sm:p-5"
+      className="rl-consent fixed inset-x-0 bottom-0 z-[45] border-t border-gold-3/30 bg-night/95 px-3 pt-2.5 pb-[calc(0.625rem+env(safe-area-inset-bottom))] text-cream shadow-[0_-8px_24px_rgba(0,0,0,0.22)] sm:px-6"
     >
-      <p className="text-sm leading-relaxed text-cream/80">
-        Uso cookie di statistica (Google Analytics e Microsoft Clarity) per capire come viene usato il sito e
-        migliorarlo. Si attivano solo se accetti.{" "}
-        <Link href="/cookie" className="underline underline-offset-2 hover:text-gold-3">
-          Informativa cookie
-        </Link>
-      </p>
-      <div className="mt-3 flex gap-2.5">
-        <button type="button" onClick={() => choose("si")} className="btn-solid flex-1 justify-center !py-2.5">
-          Accetta
-        </button>
-        <button type="button" onClick={() => choose("no")} className="btn-gold btn-gold-quiet flex-1 justify-center !py-2.5">
-          Rifiuta
-        </button>
+      <div className="mx-auto flex max-w-3xl items-center gap-3 sm:gap-5">
+        <p className="min-w-0 flex-1 text-[0.8125rem] leading-snug text-cream/80">
+          Cookie di statistica (Google Analytics, Microsoft Clarity) solo se accetti.{" "}
+          <Link href="/cookie" className="whitespace-nowrap text-gold-3 underline underline-offset-2 hover:text-cream">
+            Informativa
+          </Link>
+        </p>
+        {/* stesso stile, stessa misura: rifiutare è facile quanto accettare (Garante, linee guida cookie 2021) */}
+        <div className="flex shrink-0 gap-2">
+          <button type="button" onClick={() => choose("si")} className="rl-consent-btn">
+            Accetta
+          </button>
+          <button type="button" onClick={() => choose("no")} className="rl-consent-btn">
+            Rifiuta
+          </button>
+        </div>
       </div>
     </div>
   );

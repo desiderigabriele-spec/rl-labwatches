@@ -32,7 +32,7 @@ export default function LegalPage({ page, path, intro }: { page: LP; path: strin
               {heads.map((h) => (
                 <li key={h.id}>
                   <a href={`#${h.id}`} className="scelta !min-h-10 !justify-start !rounded-full !px-3 !py-1.5 !text-[0.8125rem] lg:!min-h-0 lg:!rounded-lg lg:!border-transparent lg:!bg-transparent lg:!shadow-none lg:hover:!border-line">
-                    <span className="text-gold-2 tabular-nums">§ {h.n}</span>
+                    <span className="text-gold tabular-nums">§ {h.n}</span>
                     <span className="text-left">{h.text}</span>
                   </a>
                 </li>
@@ -60,7 +60,7 @@ export default function LegalPage({ page, path, intro }: { page: LP; path: strin
               const h = head(text);
               return (
                 <h2 key={i} id={slug(text)} className="mt-14 flex scroll-mt-28 items-baseline gap-3 border-t border-line pt-8 font-display text-3xl font-light text-fg first:mt-0 first:border-t-0 first:pt-0">
-                  <span className="flex-none text-lg text-gold-2 tabular-nums">§ {h?.n}</span>
+                  <span className="flex-none text-lg text-gold tabular-nums">§ {h?.n}</span>
                   <span>{h?.text ?? text}</span>
                 </h2>
               );

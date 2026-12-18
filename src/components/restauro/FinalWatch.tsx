@@ -10,7 +10,10 @@ import { onBeat } from "@/lib/beatClock";
  * Posizioni misurate sulle foto: quadrante centrato a (47.4%, 47.4%) con diametro 59.8% della foto.
  */
 // foto con lo sfondo bianco reso trasparente: sta bene su qualsiasi fondo (il "multiply" non funziona dentro un livello in dissolvenza)
-export const PHOTO = "/models/daytona-6239/fronte-trasparente.webp";
+// passa dall'ottimizzatore di Next (q 75, webp con trasparenza): l'originale è 1000 px e 386 KB. Con w=1080
+// l'ottimizzatore non ingrandisce: restituisce i 1000 px originali solo ricompressi, quindi la nitidezza è la stessa anche su retina.
+// useWarm e <img> usano lo stesso indirizzo, quindi la cache resta condivisa
+export const PHOTO = "/_next/image?url=%2Fmodels%2Fdaytona-6239%2Ffronte-trasparente.webp&w=1080&q=75";
 export const DIAL = "/models/daytona-6239/quadrante.webp";
 const DIAL_BOX = { left: 17.5, top: 17.5, size: 59.8 };
 // in raggi del quadrante, y verso l'alto (come nel modello 3D)

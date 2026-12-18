@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { Suspense } from "react";
 import Reveal from "@/components/Reveal";
 import Gear from "@/components/Gear";
 import RestorationSection from "@/components/RestorationSection";
@@ -105,26 +106,39 @@ export default function Home() {
       <TrustBar />
 
       {/* COMPRAVENDITA: la vetrina che scorre (con il posto vuoto "il tuo orologio qui?") e, sotto, come vendere con Roberto */}
-      <Showcase />
+      {/* ogni sezione sotto l'apertura ha il suo confine Suspense: l'HTML resta identico, ma React la idrata a parte,
+          a priorità bassa e in task brevi, dopo intestazione e apertura (meno TBT, CTA dell'apertura subito pronte) */}
+      <Suspense>
+        <Showcase />
+      </Suspense>
 
 
       {/* la prova: prima e dopo, e come funziona in tre passi */}
-      <BeforeAfter />
+      <Suspense>
+        <BeforeAfter />
+      </Suspense>
 
       {/* RESTAURO: sequenza guidata dallo scroll */}
-      <RestorationSection />
+      <Suspense>
+        <RestorationSection />
+      </Suspense>
 
       {/* le parole dei clienti prima di vetrina e servizi */}
-      <Reviews />
+      <Suspense>
+        <Reviews />
+      </Suspense>
 
       {/* SERVIZI: scorrimento orizzontale */}
-      <ServicesRail />
+      <Suspense>
+        <ServicesRail />
+      </Suspense>
 
 
 
       <BrandStrip />
 
-      {/* IL MIO MONDO: chi è Roberto, al banco */}
+      {/* IL MIO MONDO: chi è Roberto, al banco (confine Suspense: idratato a parte, come le sezioni sopra) */}
+      <Suspense>
       <section className="relative overflow-hidden py-16 sm:py-32">
         <Gear className="absolute -left-40 top-1/2 h-[480px] w-[480px] -translate-y-1/2 text-gold/15" />
         <div className="relative mx-auto grid max-w-7xl items-center gap-14 px-4 sm:px-8 lg:grid-cols-2">
@@ -158,8 +172,10 @@ export default function Home() {
           </div>
         </div>
       </section>
+      </Suspense>
 
       {/* CONTATTI rapidi (il modulo completo è nelle pagine Contatti e Preventivo) */}
+      <Suspense>
       <section className="relative overflow-hidden border-t border-line py-16 sm:py-28" aria-labelledby="contattami">
         <Gear className="absolute -right-40 -top-20 h-[460px] w-[460px] text-gold/10" teeth={28} reverse />
         <div className="relative mx-auto max-w-7xl px-4 sm:px-8">
@@ -172,6 +188,7 @@ export default function Home() {
           </Reveal>
         </div>
       </section>
+      </Suspense>
     </>
   );
 }

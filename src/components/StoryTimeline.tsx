@@ -48,7 +48,7 @@ export default function StoryTimeline({ items, children }: { items: [string, str
         return (
           <li key={t} className="relative grid grid-cols-[2.75rem_1fr] gap-5">
             <span data-indice aria-hidden className={`indice ${acceso ? "is-on" : ""}`}>{ROMANI[i]}</span>
-            <div className={`pt-0.5 transition-opacity duration-500 ${acceso ? "opacity-100" : "opacity-45"}`}>
+            <div className="pt-0.5">
               <p className="text-xs uppercase tracking-[0.2em] text-gold">{k}</p>
               <h2 className="mt-1 font-display text-3xl font-light">{t}</h2>
               <p className="mt-2 leading-relaxed text-mute">{d}</p>

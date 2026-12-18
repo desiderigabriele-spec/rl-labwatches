@@ -19,12 +19,16 @@ const steps = [
 const pad = (n: number) => String(n).padStart(2, "0");
 
 function Defect({ i, progress }: { i: number; progress: MotionValue<number> }) {
-  const opacity = useTransform(progress, [defectAt(i) - 0.002, defectAt(i) + 0.004], [0.2, 1]);
+  // prima di essere "trovato" il difetto è grigio (mute, 5,9:1 sull'avorio), poi si accende: numero rosso, testo nero.
+  // Si cambia il colore, non l'opacità: un testo al 20% non si legge (1,4:1) e Lighthouse lo segnala.
+  const at = [defectAt(i) - 0.002, defectAt(i) + 0.004];
+  const num = useTransform(progress, at, ["#5f5a52", "#b8321f"]);
+  const txt = useTransform(progress, at, ["#5f5a52", "#141311"]);
   return (
-    <motion.li style={{ opacity }} className="grid grid-cols-[1.4rem_1fr] items-baseline gap-1 sm:grid-cols-[2rem_1fr] sm:gap-2">
-      <span className="font-mono text-xs font-semibold text-[#b8321f]">{pad(i + 1)}</span>
-      <span>{DEFECTS[i].text}</span>
-    </motion.li>
+    <li className="grid grid-cols-[1.4rem_1fr] items-baseline gap-1 sm:grid-cols-[2rem_1fr] sm:gap-2">
+      <motion.span style={{ color: num }} className="font-mono text-xs font-semibold">{pad(i + 1)}</motion.span>
+      <motion.span style={{ color: txt }}>{DEFECTS[i].text}</motion.span>
+    </li>
   );
 }
 
@@ -155,7 +159,8 @@ export default function RestorationSection() {
   const near = useOnScreen(ref, "800px 0px");
   // il quadrante d'ingresso e l'orologio finale: pronti in cache prima che la sezione arrivi (lib/warm),
   // uno alla volta nell'ordine della scena, così il quadrante usurato (il primo che si vede) arriva per primo
-  useWarm([DIAL_WORN, DIAL, PHOTO], ref, { serial: true });
+  // solo quando la sezione si avvicina (2,5 schermate): con idle=true i ~700 KB partivano appena finito il caricamento
+  useWarm([DIAL_WORN, DIAL, PHOTO], ref, { serial: true, idle: false, margin: "250% 0px" });
   const [loaded, setLoaded] = useState(false);
   useEffect(() => {
     if (near) setLoaded(true);
@@ -212,14 +217,21 @@ export default function RestorationSection() {
           <div className="relative order-1 min-h-0 lg:order-2">
             {/* lampada sul banco */}
             <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_55%_50%_at_50%_50%,rgba(250,238,212,0.5),transparent_70%)]" />
-            <IntakeStage progress={scrollYProgress} />
-            <motion.div style={{ opacity: showDone }} className="pointer-events-none absolute inset-0 p-2 sm:p-6">
-              <div className="flex h-full w-full items-center justify-center" style={{ containerType: "size" }}>
-                <motion.div style={{ scale: doneScale, width: "min(100cqw, 100cqh)" }} className="watch-done relative aspect-square">
-                  <FinalWatch active={finalOn && near} />
+            {/* quadrante d'arrivo e orologio finito montati solo con la sezione vicina (loaded, 800 px): le loro foto non
+                partono più durante il caricamento della home (il lazy del browser non basta sulle reti lente) e all'avvio
+                c'è meno da idratare. useWarm le ha già in cache quando compaiono */}
+            {loaded && (
+              <>
+                <IntakeStage progress={scrollYProgress} />
+                <motion.div style={{ opacity: showDone }} className="pointer-events-none absolute inset-0 p-2 sm:p-6">
+                  <div className="flex h-full w-full items-center justify-center" style={{ containerType: "size" }}>
+                    <motion.div style={{ scale: doneScale, width: "min(100cqw, 100cqh)" }} className="watch-done relative aspect-square">
+                      <FinalWatch active={finalOn && near} />
+                    </motion.div>
+                  </div>
                 </motion.div>
-              </div>
-            </motion.div>
+              </>
+            )}
             {/* il verbo ha la sua riga in alto; il pezzo usa solo lo spazio che resta sotto, su qualsiasi schermo */}
             <div className="pointer-events-none absolute inset-0 flex flex-col">
               <VerbBackdrop progress={scrollYProgress} />

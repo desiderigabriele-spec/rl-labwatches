@@ -90,9 +90,9 @@ export default async function ProductPage({ params }: Props) {
             )}
             {!p.sold && (
               <ul className="mt-5 grid gap-2 text-sm">
-                {f.revisionato && <li className="flex gap-2"><span aria-hidden className="text-gold-2">✓</span>Revisionato nel laboratorio di {site.owner.split(" ")[0]}</li>}
-                {(f.garanzia || f.corredo) && <li className="flex gap-2"><span aria-hidden className="text-gold-2">✓</span>{[f.garanzia, f.corredo].filter(Boolean).join(" · ")}</li>}
-                <li className="flex gap-2"><span aria-hidden className="text-gold-2">✓</span>Spedizione assicurata o ritiro a {site.address.city}</li>
+                {f.revisionato && <li className="flex gap-2"><span aria-hidden className="text-gold">✓</span>Revisionato nel laboratorio di {site.owner.split(" ")[0]}</li>}
+                {(f.garanzia || f.corredo) && <li className="flex gap-2"><span aria-hidden className="text-gold">✓</span>{[f.garanzia, f.corredo].filter(Boolean).join(" · ")}</li>}
+                <li className="flex gap-2"><span aria-hidden className="text-gold">✓</span>Spedizione assicurata o ritiro a {site.address.city}</li>
               </ul>
             )}
             {p.esempio ? (

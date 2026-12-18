@@ -88,7 +88,7 @@ export default function ContactForm({ quote = false }: { quote?: boolean }) {
   }
 
   const field =
-    "mt-2 w-full rounded-xl border border-paper-3 bg-[#fbf8f2] px-4 py-3 text-base text-fg shadow-[inset_0_1px_2px_rgb(20_19_17/0.05)] outline-none transition-colors placeholder:text-mute/60 focus:border-gold-2 focus:ring-2 focus:ring-gold-2/25";
+    "mt-2 w-full rounded-xl border border-paper-3 bg-[#fbf8f2] px-4 py-3 text-base text-fg shadow-[inset_0_1px_2px_rgb(20_19_17/0.05)] outline-none transition-colors placeholder:text-mute focus:border-gold-2 focus:ring-2 focus:ring-gold-2/25";
 
   return (
     <form onSubmit={submit} className="space-y-5">
